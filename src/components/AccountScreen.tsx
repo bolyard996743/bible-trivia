@@ -7,6 +7,7 @@ import { accountModeHref, type AccountMode } from "@/lib/account/account-mode";
 import { accountBirth, birthDateIso } from "@/lib/account/age-gate";
 import {
   CONFIRM_EMAIL_MESSAGE,
+  PASSWORD_RULE,
   passwordResetFeedback,
   RESET_EMAIL_SENT,
   signInErrorMessage,
@@ -20,6 +21,7 @@ import {
   isSupabaseConfigured,
   resendSignupConfirmation,
   sendPasswordReset,
+  signInWithGoogle,
   signInWithPassword,
   signOut,
 } from "@/lib/account/supabase";
@@ -112,10 +114,6 @@ export function AccountScreen() {
         setMessage("Your account is ready. Next, choose a mentor.");
         return;
       }
-      if (password.length < 8) {
-        setMessage("Use a password of at least 8 characters.");
-        return;
-      }
       await signInWithPassword({ email: email.trim(), password });
       const readyBirth = accountBirth();
       const meta = getSupabaseBrowserClient();
@@ -131,6 +129,18 @@ export function AccountScreen() {
       setMessage("You're signed in.");
     } catch (error) {
       setMessage(mode === "sign-in" ? signInErrorMessage(error) : signupErrorMessage(error));
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function continueWithGoogle() {
+    setSending(true);
+    setMessage(null);
+    try {
+      await signInWithGoogle();
+    } catch (error) {
+      setMessage(signInErrorMessage(error));
     } finally {
       setSending(false);
     }
@@ -178,7 +188,7 @@ export function AccountScreen() {
   }
 
   return (
-    <section className="grid gap-5">
+    <section className="grid min-w-0 gap-5 [&>*]:min-w-0">
       <h1 className="text-3xl font-semibold text-grove-deep">Account</h1>
       <p className="text-lg text-ink">
         An account keeps your path with you. You can also play on this device. A username is your name on the leaderboard, and it cannot be changed later.
@@ -213,9 +223,9 @@ export function AccountScreen() {
         </p>
       ) : null}
       {!auth.email ? (
-        <form onSubmit={submit} className="grid gap-3">
+        <form onSubmit={submit} className="grid min-w-0 gap-3 [&>*]:min-w-0">
           {mode === "sign-up" ? (
-            <label className="grid gap-2 text-lg" htmlFor="account-username">
+            <label className="grid min-w-0 gap-2 text-lg" htmlFor="account-username">
               Username
               <input
                 id="account-username"
@@ -223,7 +233,7 @@ export function AccountScreen() {
                 value={username}
                 autoComplete="username"
                 onChange={(event) => setUsername(event.target.value)}
-                className="min-h-14 rounded-2xl border border-line bg-card px-4"
+                className="min-h-14 w-full min-w-0 rounded-2xl border border-line bg-card px-4"
                 required
               />
               <span className="text-base text-ink-soft" data-testid="username-permanent">
@@ -231,7 +241,7 @@ export function AccountScreen() {
               </span>
             </label>
           ) : null}
-          <label className="grid gap-2 text-lg" htmlFor="account-email">
+          <label className="grid min-w-0 gap-2 text-lg" htmlFor="account-email">
             Email
             <input
               id="account-email"
@@ -241,11 +251,11 @@ export function AccountScreen() {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="min-h-14 rounded-2xl border border-line bg-card px-4"
+              className="min-h-14 w-full min-w-0 rounded-2xl border border-line bg-card px-4"
             />
           </label>
           {mode !== "reset" ? (
-            <label className="grid gap-2 text-lg" htmlFor="account-password">
+            <label className="grid min-w-0 gap-2 text-lg" htmlFor="account-password">
               Password
               <input
                 id="account-password"
@@ -255,8 +265,13 @@ export function AccountScreen() {
                 autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="min-h-14 rounded-2xl border border-line bg-card px-4"
+                className="min-h-14 w-full min-w-0 rounded-2xl border border-line bg-card px-4"
               />
+              {mode === "sign-up" ? (
+                <span className="text-base text-ink-soft" data-testid="password-rule">
+                  {PASSWORD_RULE}
+                </span>
+              ) : null}
             </label>
           ) : null}
           <button
@@ -278,6 +293,17 @@ export function AccountScreen() {
                   ? "Email me a reset link"
                   : "Sign in"}
           </button>
+          {mode !== "reset" ? (
+            <button
+              type="button"
+              data-testid="continue-with-google"
+              disabled={sending || !isSupabaseConfigured()}
+              onClick={() => void continueWithGoogle()}
+              className="rounded-2xl border border-line bg-card px-4 text-lg font-semibold text-ink disabled:opacity-60"
+            >
+              Continue with Google
+            </button>
+          ) : null}
           {mode === "sign-up" ? <AuthLegalNotice /> : null}
         </form>
       ) : null}

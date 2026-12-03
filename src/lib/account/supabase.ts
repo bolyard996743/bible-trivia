@@ -145,9 +145,19 @@ export async function createProfileForNewAccount(input: {
 }
 
 /**
- * Google can be added later with supabase.auth.signInWithOAuth({ provider: "google" })
- * and redirectTo: authCallbackUrl(). It is intentionally not wired up.
+ * Google sign-in and sign-up. Supabase sends the player back to /auth/callback,
+ * and that page exchanges the code with the same path email links already use.
  */
+export async function signInWithGoogle(): Promise<void> {
+  const supabase = getSupabaseBrowserClient();
+  if (!supabase) throw new Error("Sign-in is not configured.");
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: authCallbackUrl() },
+  });
+  if (error) throw error;
+}
+
 export async function signOut(): Promise<void> {
   const supabase = getSupabaseBrowserClient();
   if (!supabase) return;

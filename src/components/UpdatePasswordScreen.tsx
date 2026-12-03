@@ -7,6 +7,7 @@ import {
   PASSWORD_RULE,
   PASSWORD_UPDATED,
   RESET_LINK_NEEDED,
+  passwordMeetsRule,
   updatePasswordErrorMessage,
 } from "@/lib/account/auth-errors";
 import { completeAuthRedirect } from "@/lib/account/complete-auth";
@@ -62,7 +63,7 @@ export function UpdatePasswordScreen() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setMessage(null);
-    if (password.length < 8) {
+    if (!passwordMeetsRule(password)) {
       setMessage(PASSWORD_RULE);
       return;
     }
@@ -101,7 +102,9 @@ export function UpdatePasswordScreen() {
               onChange={(event) => setPassword(event.target.value)}
               className="min-h-14 w-full rounded-2xl border border-line bg-card px-4"
             />
-            <span className="text-base text-ink-soft">At least 8 characters.</span>
+            <span className="text-base text-ink-soft" data-testid="password-rule">
+              {PASSWORD_RULE}
+            </span>
           </label>
           <label className="grid gap-2 text-lg" htmlFor="confirm-password">
             Type it again
