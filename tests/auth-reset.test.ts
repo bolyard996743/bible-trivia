@@ -61,6 +61,17 @@ describe("password reset and confirmation links", () => {
     expect(skipsAgeGate("/home")).toBe(false);
   });
 
+  it("sends Google back through the callback that already exchanges a code", () => {
+    const supabase = readFileSync(path.join(process.cwd(), "src/lib/account/supabase.ts"), "utf8");
+    expect(supabase).toMatch(/signInWithOAuth\(\{[\s\S]*provider:\s*"google"[\s\S]*redirectTo:\s*authCallbackUrl\(\)/);
+    expect(supabase).not.toMatch(/provider:\s*"apple"/);
+    expect(planAuthCallback("?code=google-return")).toEqual({
+      kind: "exchange",
+      code: "google-return",
+      next: "/account",
+    });
+  });
+
   it("points the reset email at the update-password page and the sign-in screen at forgot password", () => {
     const supabase = readFileSync(path.join(process.cwd(), "src/lib/account/supabase.ts"), "utf8");
     const account = readFileSync(path.join(process.cwd(), "src/components/AccountScreen.tsx"), "utf8");

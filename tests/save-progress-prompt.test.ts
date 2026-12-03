@@ -118,6 +118,7 @@ describe("save prompt on the placement result", () => {
     expect(note?.parentElement).toBe(skip?.parentElement);
     expect(document.querySelector("[data-testid=save-progress-email]")).not.toBeNull();
     expect(document.querySelector("[data-testid=save-progress-password]")).not.toBeNull();
+    expect(document.querySelector("[data-testid=password-rule]")?.textContent).toBe(PASSWORD_RULE);
     expect(document.querySelector("[data-testid=save-progress-submit]")?.textContent).toBe("Create account");
     expect(skip?.textContent).toBe("Not now");
     expect(document.querySelector("[data-testid=save-progress-sign-in]")?.getAttribute("href")).toBe("/account?mode=sign-in");

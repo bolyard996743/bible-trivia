@@ -1,4 +1,25 @@
-export const PASSWORD_RULE = "Use a password of at least 8 characters.";
+/** Symbols accepted by Supabase's strongest password requirement. */
+const PASSWORD_SYMBOLS = "!@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~";
+
+export const PASSWORD_RULE =
+  "Use a password of at least 8 characters, with an uppercase letter, a lowercase letter, a number, and one symbol.";
+
+/** New passwords only. Sign-in does not use this, so an older password still works. */
+export function passwordMeetsRule(password: string): boolean {
+  if (password.length < 8) return false;
+  let upper = false;
+  let lower = false;
+  let number = false;
+  let symbol = false;
+  for (const char of password) {
+    if (char >= "A" && char <= "Z") upper = true;
+    else if (char >= "a" && char <= "z") lower = true;
+    else if (char >= "0" && char <= "9") number = true;
+    else if (PASSWORD_SYMBOLS.includes(char)) symbol = true;
+  }
+  return upper && lower && number && symbol;
+}
+
 export const USERNAME_TAKEN = "That username is already taken.";
 export const EMAIL_REGISTERED = "That email is already registered. Sign in instead.";
 export const SERVER_ERROR = "Something went wrong on our end, please try again.";

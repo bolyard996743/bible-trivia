@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CHILD_DEVICE_PROGRESS_NOTE, DEVICE_ONLY_PROGRESS_NOTE } from "@/lib/copy";
-import { CONFIRM_EMAIL_MESSAGE, signupErrorMessage } from "@/lib/account/auth-errors";
+import { CONFIRM_EMAIL_MESSAGE, PASSWORD_RULE, signupErrorMessage } from "@/lib/account/auth-errors";
 import { showCreateAccountLink } from "@/lib/account/policy";
 import { registerWithPassword } from "@/lib/account/register-account";
 import { resendSignupConfirmation } from "@/lib/account/supabase";
@@ -156,7 +156,9 @@ export function SaveProgressPrompt() {
             onChange={(event) => setPassword(event.target.value)}
             className="min-h-14 w-full rounded-2xl border border-line bg-parchment px-4"
           />
-          <span className="text-base text-ink-soft">At least 8 characters.</span>
+          <span className="text-base text-ink-soft" data-testid="password-rule">
+            {PASSWORD_RULE}
+          </span>
         </label>
         <button
           type="submit"

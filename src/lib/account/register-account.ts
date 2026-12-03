@@ -1,6 +1,6 @@
 import { loadState } from "../storage";
 import { accountBirth, birthDateIso } from "./age-gate";
-import { PASSWORD_RULE, signupErrorMessage, USERNAME_TAKEN } from "./auth-errors";
+import { PASSWORD_RULE, passwordMeetsRule, signupErrorMessage, USERNAME_TAKEN } from "./auth-errors";
 import { carryGuestProgress, clearPendingCarry, rememberPendingCarry } from "./session";
 import { createProfileForNewAccount, isUsernameAvailable, signUpWithPassword } from "./supabase";
 import { validateUsername } from "./username";
@@ -22,7 +22,7 @@ export async function registerWithPassword(input: {
   username?: string;
 }): Promise<RegisterResult> {
   const email = input.email.trim();
-  if (input.password.length < 8) {
+  if (!passwordMeetsRule(input.password)) {
     return { status: "invalid", message: PASSWORD_RULE };
   }
   const readyBirth = accountBirth();

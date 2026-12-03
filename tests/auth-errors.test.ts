@@ -4,6 +4,7 @@ import {
   EMAIL_REGISTERED,
   NETWORK_ERROR,
   PASSWORD_RULE,
+  passwordMeetsRule,
   RATE_LIMIT_MESSAGE,
   SERVER_ERROR,
   UNCONFIRMED_EMAIL,
@@ -16,6 +17,19 @@ import {
 } from "@/lib/account/auth-errors";
 import { signupUserMetadata } from "@/lib/account/signup-metadata";
 
+describe("password rule", () => {
+  it("asks for 8 characters, both letter cases, a number, and one symbol", () => {
+    expect(passwordMeetsRule("short")).toBe(false);
+    expect(passwordMeetsRule("longpassword1")).toBe(false);
+    expect(passwordMeetsRule("Longpassword")).toBe(false);
+    expect(passwordMeetsRule("LONGPASS1!")).toBe(false);
+    expect(passwordMeetsRule("Longpass!")).toBe(false);
+    expect(passwordMeetsRule("Longpass1")).toBe(false);
+    expect(passwordMeetsRule("Longpass1!")).toBe(true);
+    expect(passwordMeetsRule("Aa1!aaaa")).toBe(true);
+  });
+});
+
 describe("sign-up errors", () => {
   it("names a taken username, a weak password, a registered email, and a server failure", () => {
     expect(signupErrorMessage({ message: "duplicate key value violates unique constraint profiles_username_lower", code: "23505" })).toBe(
@@ -25,6 +39,10 @@ describe("sign-up errors", () => {
       PASSWORD_RULE,
     );
     expect(PASSWORD_RULE).toContain("8");
+    expect(PASSWORD_RULE).toContain("uppercase letter");
+    expect(PASSWORD_RULE).toContain("lowercase letter");
+    expect(PASSWORD_RULE).toContain("number");
+    expect(PASSWORD_RULE).toContain("symbol");
     expect(signupErrorMessage({ message: "User already registered", code: "user_already_exists", status: 422 })).toBe(
       EMAIL_REGISTERED,
     );

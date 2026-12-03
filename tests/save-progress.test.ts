@@ -95,12 +95,12 @@ describe("placement sign-up reuses the account path", () => {
     gate.user = { id: "user-1", email: "guest@example.com" };
     signUp.mockResolvedValue({ needsConfirmation: false });
 
-    const result = await registerWithPassword({ email: " Guest@Example.com ", password: "longpassword1" });
+    const result = await registerWithPassword({ email: " Guest@Example.com ", password: "Longpass1!" });
 
     expect(result).toEqual({ status: "ready" });
     expect(signUp).toHaveBeenCalledWith({
       email: "Guest@Example.com",
-      password: "longpassword1",
+      password: "Longpass1!",
       username: "",
       birthDate: "1991-04-09",
       ageGroup: "adult",
@@ -117,7 +117,7 @@ describe("placement sign-up reuses the account path", () => {
     seedGuest();
     signUp.mockResolvedValue({ needsConfirmation: true });
 
-    const pending = await registerWithPassword({ email: "guest@example.com", password: "longpassword1" });
+    const pending = await registerWithPassword({ email: "guest@example.com", password: "Longpass1!" });
 
     expect(pending).toEqual({ status: "confirmation", email: "guest@example.com" });
     expect(signUp.mock.calls[0][0].birthDate).toBe("1991-04-09");
@@ -144,7 +144,7 @@ describe("placement sign-up reuses the account path", () => {
 
     const result = await registerWithPassword({
       email: "river@example.com",
-      password: "longpassword1",
+      password: "Longpass1!",
       username: "River_1",
     });
 
@@ -156,10 +156,12 @@ describe("placement sign-up reuses the account path", () => {
 });
 
 describe("sign-up errors stay kind", () => {
-  it("rejects a short password before calling Supabase", async () => {
+  it("rejects a password that misses the new rule before calling Supabase", async () => {
     seedGuest();
-    const result = await registerWithPassword({ email: "guest@example.com", password: "short" });
-    expect(result).toEqual({ status: "invalid", message: PASSWORD_RULE });
+    for (const password of ["short", "longpassword1", "Longpassword", "LONGPASS1!", "Longpass!"]) {
+      const result = await registerWithPassword({ email: "guest@example.com", password });
+      expect(result).toEqual({ status: "invalid", message: PASSWORD_RULE });
+    }
     expect(signUp).not.toHaveBeenCalled();
     expect(pendingCarryEmail()).toBeNull();
   });
@@ -167,7 +169,7 @@ describe("sign-up errors stay kind", () => {
   it("explains an email that is already registered", async () => {
     seedGuest();
     signUp.mockRejectedValue({ message: "User already registered", code: "user_already_exists", status: 422 });
-    const result = await registerWithPassword({ email: "guest@example.com", password: "longpassword1" });
+    const result = await registerWithPassword({ email: "guest@example.com", password: "Longpass1!" });
     expect(result).toEqual({ status: "invalid", message: EMAIL_REGISTERED });
     expect(pendingCarryEmail()).toBeNull();
   });
@@ -175,7 +177,7 @@ describe("sign-up errors stay kind", () => {
   it("explains a weak password returned by the server", async () => {
     seedGuest();
     signUp.mockRejectedValue({ message: "Password should be at least 6 characters", code: "weak_password", status: 422 });
-    const result = await registerWithPassword({ email: "guest@example.com", password: "longpassword1" });
+    const result = await registerWithPassword({ email: "guest@example.com", password: "Longpass1!" });
     expect(result).toEqual({ status: "invalid", message: PASSWORD_RULE });
   });
 
@@ -184,7 +186,7 @@ describe("sign-up errors stay kind", () => {
     usernameAvailable.mockResolvedValue(false);
     const result = await registerWithPassword({
       email: "guest@example.com",
-      password: "longpassword1",
+      password: "Longpass1!",
       username: "River_1",
     });
     expect(result).toEqual({ status: "invalid", message: USERNAME_TAKEN });
