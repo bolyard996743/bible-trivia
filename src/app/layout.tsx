@@ -3,15 +3,32 @@ import Script from "next/script";
 import { AccountSync } from "@/components/AccountSync";
 import { RegisterSW } from "@/components/RegisterSW";
 import { Shell } from "@/components/Shell";
-import { siteOrigin } from "@/lib/site-url";
+import { PRODUCTION_ORIGIN, siteOrigin } from "@/lib/site-url";
 import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
+
+// Link-preview crawlers fetch only absolute image URLs. The picture is the
+// approved logo alone; apps draw the title and description beside it.
+const shareImage = {
+  url: `${PRODUCTION_ORIGIN}/og/noble-bereans.png`,
+  width: 1200,
+  height: 630,
+  alt: "Noble Bereans",
+  type: "image/png",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
   title: "Noble Bereans",
   description: "Noble Bereans teaches from Scripture and waits until you know the answer.",
   applicationName: "Noble Bereans",
+  openGraph: {
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [shareImage],
+  },
   appleWebApp: {
     capable: true,
     title: "Noble Bereans",
