@@ -54,7 +54,7 @@ export function DeleteAccountControl() {
   }
 
   return (
-    <section className="grid gap-3 border-t border-line pt-8" data-testid="delete-account-section">
+    <div className="grid gap-3" data-testid="delete-account-section">
       <button
         type="button"
         data-testid="delete-account"
@@ -67,6 +67,6 @@ export function DeleteAccountControl() {
         Delete account
       </button>
       {open ? <DeleteAccountDialog pending={pending} error={error} onYes={() => void confirm()} onNo={close} /> : null}
-    </section>
+    </div>
   );
 }

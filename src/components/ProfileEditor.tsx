@@ -16,6 +16,7 @@ import { createState } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { AddToHomeSettings } from "@/components/AddToHomeScreen";
 import { AuthLegalNotice } from "@/components/AuthLegalNotice";
+import { ReportProblem } from "@/components/ContactUs";
 import { DeleteAccountControl } from "@/components/DeleteAccountControl";
 import { HapticsToggle } from "@/components/HapticsToggle";
 
@@ -182,7 +183,12 @@ export function ProfileEditor({
       >
         {mode === "setup" ? "Continue" : "Save"}
       </button>
-      {mode === "settings" && auth.email ? <DeleteAccountControl /> : null}
+      {mode === "settings" ? (
+        <section className="grid gap-3 border-t border-line pt-8">
+          <ReportProblem />
+          {auth.email ? <DeleteAccountControl /> : null}
+        </section>
+      ) : null}
     </form>
   );
 }
