@@ -3,14 +3,17 @@ import os from "os";
 import path from "path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NKJV_BIBLE_ID } from "@/lib/bible/api-bible";
-import { parsePassageId } from "@/lib/bible/books";
+import { BOOKS, parsePassageId } from "@/lib/bible/books";
 import { NKJV_COPYRIGHT } from "@/lib/bible/notice";
+import { VERSES_PER_CHAPTER, verseCount } from "@/lib/bible/verse-counts";
 import { createMemoryScriptureCache } from "@/lib/bible/scripture-cache";
 import { validateDevotions } from "@/lib/content/devotions";
 import {
   chicagoDateKey,
+  devotionDayIndex,
   devotionEntries,
   devotionForDate,
+  devotionOrderForCycle,
   type DevotionEntry,
 } from "@/lib/devotion/catalog";
 import { applyLikeToggle, likeTap } from "@/lib/devotion/likes";
@@ -99,11 +102,82 @@ describe("daily devotion selection", () => {
     const first = new Date("2020-01-01T18:00:00.000Z");
     const second = new Date("2020-01-02T18:00:00.000Z");
     const beforeEpoch = new Date("2019-12-31T18:00:00.000Z");
-    expect(devotionForDate(first)?.id).toBe(devotionEntries[0]?.id);
-    expect(devotionForDate(second)?.id).toBe(devotionEntries[1]?.id);
-    expect(devotionForDate(first)?.image).not.toBe(devotionForDate(second)?.image);
-    expect(devotionForDate(beforeEpoch)?.id).toBe(devotionEntries[devotionEntries.length - 1]?.id);
+    expect(devotionDayIndex(first)).toBe(0);
+    expect(devotionDayIndex(beforeEpoch)).toBe(-1);
     expect(devotionForDate(first)?.id).toBe(devotionForDate(new Date("2020-01-01T18:00:00.000Z"))?.id);
+    expect(devotionForDate(first)?.reference).not.toBe(devotionForDate(second)?.reference);
+    expect(devotionForDate(beforeEpoch)?.reference).not.toBe(devotionForDate(first)?.reference);
+    expect(devotionEntries.some((entry) => entry.reference === devotionForDate(beforeEpoch)?.reference)).toBe(true);
+  });
+});
+
+describe("daily verse rotation", () => {
+  const epoch = new Date("2020-01-01T18:00:00.000Z");
+  const day = 86_400_000;
+
+  it("does not repeat a reference until the whole pool has been used", () => {
+    const count = devotionEntries.length;
+    const seen = new Set<string>();
+    for (let offset = 0; offset < count; offset += 1) {
+      const reference = devotionForDate(new Date(epoch.getTime() + offset * day))?.reference ?? "";
+      expect(seen.has(reference)).toBe(false);
+      seen.add(reference);
+    }
+    expect(seen).toEqual(new Set(devotionEntries.map((entry) => entry.reference)));
+  });
+
+  it("is deterministic for a given date", () => {
+    const morning = new Date("2026-11-24T12:00:00.000Z");
+    const evening = new Date("2026-11-24T23:30:00.000Z");
+    expect(chicagoDateKey(morning)).toBe("2026-11-24");
+    expect(devotionForDate(morning)?.id).toBe(devotionForDate(evening)?.id);
+    expect(devotionForDate(morning)?.reference).toBe(devotionForDate(new Date("2026-11-24T17:00:00.000Z"))?.reference);
+    expect(devotionForDate(morning)?.reference).not.toBe(devotionForDate(new Date("2026-11-25T17:00:00.000Z"))?.reference);
+  });
+
+  it("does not repeat across a cycle boundary", () => {
+    const count = devotionEntries.length;
+    const last = devotionForDate(new Date(epoch.getTime() + (count - 1) * day));
+    const next = devotionForDate(new Date(epoch.getTime() + count * day));
+    expect(last?.reference).toBeTruthy();
+    expect(next?.reference).not.toBe(last?.reference);
+
+    const laterLast = devotionForDate(new Date(epoch.getTime() + (2 * count - 1) * day));
+    const laterNext = devotionForDate(new Date(epoch.getTime() + 2 * count * day));
+    expect(laterNext?.reference).not.toBe(laterLast?.reference);
+
+    const entries: DevotionEntry[] = [
+      { id: "a", reference: "A", image: "coast.webp" },
+      { id: "b", reference: "B", image: "wheat.webp" },
+      { id: "c", reference: "C", image: "lake.webp" },
+    ];
+    const opened = devotionOrderForCycle(entries, 0, (cycle) => (cycle === 0 ? () => 0.99 : () => 0));
+    expect(opened.map((entry) => entry.reference)).toEqual(["B", "A", "C"]);
+    expect(opened[0]?.reference).not.toBe("A");
+  });
+
+  it("keeps every reference valid and unique", () => {
+    expect(devotionEntries.length).toBeGreaterThanOrEqual(365);
+    expect(VERSES_PER_CHAPTER).toHaveLength(BOOKS.length);
+    BOOKS.forEach((book, index) => {
+      expect(VERSES_PER_CHAPTER[index]?.length).toBe(book.chapterCount);
+    });
+    expect(verseCount("PSA", 119)).toBe(176);
+    expect(verseCount("PSA", 23)).toBe(6);
+    const references = devotionEntries.map((entry) => entry.reference);
+    const ids = devotionEntries.map((entry) => entry.id);
+    expect(new Set(references).size).toBe(references.length);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const entry of devotionEntries) {
+      const parsed = parsePassageId(entry.reference);
+      expect(parsed, entry.reference).not.toBeNull();
+      if (!parsed) continue;
+      const verses = verseCount(parsed.book.id, parsed.chapter);
+      expect(verses, entry.reference).not.toBeNull();
+      expect(parsed.verseStart).toBeGreaterThanOrEqual(1);
+      expect(parsed.verseEnd).toBeLessThanOrEqual(verses ?? 0);
+      expect(entry.reference).not.toMatch(/[a-z]{4,}/);
+    }
   });
 });
 
@@ -255,15 +329,14 @@ describe("devotion likes and share", () => {
 });
 
 describe("devotion content file", () => {
-  it("ships a sample list with passage ids and no stored wording", () => {
+  it("ships an approved list of passage ids and no stored wording", () => {
     const file = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/devotions/devotions.json"), "utf8")) as {
       status: string;
       note: string;
       entries: DevotionEntry[];
     };
-    expect(file.status).toBe("sample");
-    expect(file.note.toLowerCase()).toMatch(/sample|placeholder/);
-    expect(file.entries).toHaveLength(7);
+    expect(file.status).toBe("approved");
+    expect(file.entries.length).toBeGreaterThanOrEqual(365);
     for (const entry of file.entries) {
       expect(Object.keys(entry).sort()).toEqual(["id", "image", "reference"]);
       expect(parsePassageId(entry.reference)).not.toBeNull();
@@ -271,7 +344,7 @@ describe("devotion content file", () => {
     }
     const check = validateDevotions(process.cwd());
     expect(check.errors).toEqual([]);
-    expect(check.entryCount).toBe(7);
+    expect(check.entryCount).toBe(file.entries.length);
   });
 
   it("rejects duplicate ids, bad passage ids, missing images, and a thought field", () => {
@@ -312,6 +385,24 @@ describe("devotion content file", () => {
     expect(validateDevotions(dir).errors.some((error) => error.includes("thought is not part of the devotion format"))).toBe(
       true,
     );
+
+    writeFixture(dir, {
+      ...base,
+      entries: [{ id: "sample-jos-1-99", reference: "JOS.1.99", image: "coast.webp" }],
+    });
+    expect(validateDevotions(dir).errors.some((error) => error.includes("outside the chapter (JOS.1.99)"))).toBe(true);
+
+    writeFixture(dir, {
+      ...base,
+      entries: [
+        { id: "sample-jos-1-8", reference: "JOS.1.8", image: "coast.webp" },
+        { id: "sample-jos-1-8b", reference: "JOS.1.8", image: "coast.webp" },
+      ],
+    });
+    expect(validateDevotions(dir).errors.some((error) => error.includes("duplicates JOS.1.8"))).toBe(true);
+
+    writeFixture(dir, { ...base, status: "approved", note: "Ready for the home card" });
+    expect(validateDevotions(dir).errors.some((error) => error.includes("at least 365"))).toBe(true);
   });
 
   it("puts the card above the rest of home", () => {
