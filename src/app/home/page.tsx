@@ -25,10 +25,10 @@ export default async function HomePage({
   const catalog = loadCatalog();
   const [devotion, verse] = await Promise.all([loadDailyDevotion(), loadChristmasVerse(now)]);
   return (
-    <div className="grid min-w-0 gap-6">
+    <div className="grid min-w-0 gap-5">
       <DailyDevotionCard devotion={devotion} />
-      <SongOfWeekCard song={song} />
       <VerseChallengeCard />
+      <SongOfWeekCard song={song} />
       <HomeClient
         questions={questionsForDisplay(catalog.questions)}
         lines={catalog.lines}

@@ -38,7 +38,7 @@ export function VerseChallengeCard() {
   if (ready && !state?.placementComplete) return null;
 
   return (
-    <article data-testid="verse-challenge-card" aria-label={VERSE_CHALLENGE_TITLE} className="grid min-w-0 gap-3 rounded-3xl border border-line bg-card p-5">
+    <article data-testid="verse-challenge-card" aria-label={VERSE_CHALLENGE_TITLE} className="grid min-w-0 gap-3 rounded-3xl border border-line bg-card p-4">
       <h2 className="text-xl font-semibold text-grove-deep">{VERSE_CHALLENGE_TITLE}</h2>
       {phase === "done" ? (
         <div className="grid gap-1" data-testid="verse-challenge-done">

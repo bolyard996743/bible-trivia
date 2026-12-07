@@ -36,9 +36,9 @@ You can add the site to your home screen. After a production build, pages you ha
 5. Leaderboards score mastered questions. Signed out, the board is read-only and your points stay on this device. With an account, your username is listed.
 6. The Bible tab opens the NKJV one chapter at a time: book, then chapter, then the text from API.Bible. A player can highlight a verse and write a note. The note stores the reference and the player's words. It does not store the verse. NKJV is licensed for non-commercial apps with up to 5,000 monthly users.
 
-The main navigation (Home, Play, Bible, Leaderboards, Settings) stays on the page on a phone, a tablet, and a desktop.
+Home, Play, Bible, and My Verses stay on the page. Sound, Leaderboards, Settings, and Account are in the menu at the top right. Account stays hidden for a player under 13.
 
-Sound plays `public/audio/<mascot>/<line-id>.mp3` when that file is in the project, and when a line names `audio_file`. A missing recording stays silent. The words are always on screen. Turn sound off from the header or from Settings. There are no mascot animations. Hunter never says outright that he swallowed Jonah.
+Sound plays `public/audio/<mascot>/<line-id>.mp3` when that file is in the project, and when a line names `audio_file`. A missing recording stays silent. The words are always on screen. Turn sound off from the menu or from Settings. There are no mascot animations. Hunter never says outright that he swallowed Jonah.
 
 Season totals are stored apart from the Knowledge Path and are not shown as a rank.
 

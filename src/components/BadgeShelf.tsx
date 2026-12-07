@@ -68,7 +68,7 @@ export function BadgeShelf({
 
   return (
     <section className="grid min-w-0 gap-3" data-testid="badge-shelf">
-      <h2 className="text-2xl font-semibold text-grove-deep">Badge shelf</h2>
+      <h2 className="text-xl font-semibold text-grove-deep">Badge shelf</h2>
       {entries.length === 0 ? (
         <p className="text-lg text-ink" data-testid="badge-shelf-empty">
           Badges you earn will sit here.
