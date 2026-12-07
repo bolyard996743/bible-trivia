@@ -116,10 +116,11 @@
 
 html {
   font-size: 18px;
+  scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .shell-frame {
-  padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -268,6 +269,10 @@ a.tap {
   min-height: 3.25rem;
 }
 
+main :is(a.tap, button) {
+  scroll-margin-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
 :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
@@ -311,6 +316,55 @@ main h1:not(.question-prompt),
 .site-header {
   padding-bottom: 0.85rem;
   border-bottom: 1px solid color-mix(in srgb, var(--gold) 32%, var(--line));
+}
+
+.menu-button {
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.menu-cross {
+  display: block;
+  width: 24px;
+  height: 28px;
+  flex: none;
+}
+
+.app-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.app-menu-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: min(24rem, calc(100dvh - 8rem));
+  overflow-y: auto;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+@keyframes app-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .rounded-3xl.border.bg-card {
@@ -887,6 +941,10 @@ a.badge-link {
   .install-guide-dialog {
     animation: badge-fade 180ms ease both;
   }
+
+  .app-menu-panel {
+    animation: app-menu-in 160ms ease;
+  }
 }
 
 .delete-account-backdrop {
@@ -1042,7 +1100,8 @@ button.delete-account {
   .mascot-flourish,
   .ichthys-fill,
   .confetti-piece,
-  .install-guide-dialog {
+  .install-guide-dialog,
+  .app-menu-panel {
     transition: none;
     animation: none;
   }

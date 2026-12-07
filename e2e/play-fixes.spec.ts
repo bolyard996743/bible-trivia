@@ -9,6 +9,11 @@ test("a child landing and settings do not mention an account", async ({ page }) 
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Noble Bereans" })).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: "Settings" })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Account" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await expect(page.getByTestId("name-pronunciation")).toHaveText("(NO-bul buh-REE-unz)");
   await expect(page.getByTestId("name-meaning")).toHaveText(
     "The Bereans checked the Scriptures every day to see what was true. (See Acts 17:11)",
@@ -21,41 +26,38 @@ test("a child landing and settings do not mention an account", async ({ page }) 
   await expect(page.getByTestId("child-local-only")).toHaveText("Your progress is saved on this device.");
 });
 
-test("13+ navigation stays on one row at desktop widths", async ({ page }) => {
+test("play tabs stay on one row and the header menu holds the rest", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       "bible-trivia-age-gate-v1",
       JSON.stringify({ version: 1, bracket: "adult", under13: false }),
     );
   });
-  for (const width of [1024, 1280]) {
+  for (const width of [375, 1024, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Account" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Home" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Play" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Bible" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "My Verses" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Account" })).toHaveCount(0);
     const tops = await nav.getByRole("link").evaluateAll((links) =>
       links.map((link) => Math.round(link.getBoundingClientRect().top)),
     );
-    expect(tops).toHaveLength(6);
+    expect(tops).toHaveLength(4);
     expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1);
-    await expect(page.getByTestId("nav-menu")).toBeHidden();
+    const menu = page.getByRole("button", { name: "Menu" });
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    const panel = page.getByRole("dialog", { name: "Menu" });
+    await expect(panel.getByRole("link", { name: "Account" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Leaderboards" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Settings" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
   }
-});
-
-test("phone navigation stays behind a menu at 375px", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      "bible-trivia-age-gate-v1",
-      JSON.stringify({ version: 1, bracket: "adult", under13: false }),
-    );
-  });
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/");
-  const menu = page.getByTestId("nav-menu");
-  await expect(menu).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(0);
-  await menu.click();
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account" })).toBeVisible();
 });
 
 test("the stage map lists Seed topics and hides later checklists", async ({ page }) => {

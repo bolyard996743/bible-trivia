@@ -37,7 +37,7 @@ export function ChristmasSnow({ now, reducedMotion = false }: { now: Date; reduc
   );
 }
 
-/** A thin still garland on the header rule. It does not cover the logo or the sound control. */
+/** A thin still garland on the header rule. It does not cover the logo or the menu button. */
 export function ChristmasGarland({ now }: { now: Date }) {
   if (seasonFor(now) !== "christmas") return null;
   return (

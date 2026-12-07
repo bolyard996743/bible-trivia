@@ -19,11 +19,10 @@ export function DailyDevotionCard({ devotion }: { devotion: DailyDevotionView })
           className="object-cover"
         />
       </div>
-      <div className="relative z-10 flex min-h-[36rem] flex-col sm:min-h-[32rem]">
+      <div className="relative z-10 flex min-h-[20rem] flex-col sm:min-h-[24rem]">
         <header>
           <div className="bg-black/90 px-4 pt-5 pb-4 sm:px-5">
             <p className="text-sm font-medium tracking-wide">Daily Devotion</p>
-            <p className="text-sm">Verse of the Day</p>
             <p data-testid="devotion-reference" className="mt-1 text-xl font-semibold">
               {devotion.label}
             </p>
