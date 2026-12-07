@@ -332,6 +332,30 @@ main h1:not(.question-prompt),
     var(--card);
 }
 
+@keyframes christmas-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.christmas-flake {
+  position: absolute;
+  border-radius: 999px;
+  background: #fffef8;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: christmas-drift 9s ease-in-out infinite;
+}
+
+.christmas-flake-still {
+  animation: none;
+}
+
 .stage-card {
   border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
   border-top: 4px solid var(--gold);
@@ -1010,6 +1034,7 @@ button.delete-account {
   .mascot-soar,
   .season-christmas .stage-card,
   .season-easter .stage-card,
+  .christmas-flake,
   .weekly-goal-ring circle,
   .question-card,
   .mascot-lean,

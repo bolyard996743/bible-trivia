@@ -1,9 +1,12 @@
+import type { MascotId } from "@/lib/game/types";
+
 /** Turn this off to keep the stage map in its ordinary colors all year. */
 export const SEASONAL_THEMES_ENABLED = true;
 
 export type SeasonName = "none" | "christmas" | "easter";
 
-const ZONE = "America/Los_Angeles";
+/** One clock for the stage-map colors and the Christmas touches on Home. */
+export const SEASON_TIME_ZONE = "America/Chicago";
 
 export type CalendarDay = {
   year: number;
@@ -11,9 +14,9 @@ export type CalendarDay = {
   day: number;
 };
 
-export function losAngelesDate(date: Date): CalendarDay {
+export function seasonDate(date: Date, zone = SEASON_TIME_ZONE): CalendarDay {
   const format = new Intl.DateTimeFormat("en-US", {
-    timeZone: ZONE,
+    timeZone: zone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -23,6 +26,25 @@ export function losAngelesDate(date: Date): CalendarDay {
     if (part.type !== "literal") bag[part.type] = part.value;
   }
   return { year: Number(bag.year), month: Number(bag.month), day: Number(bag.day) };
+}
+
+/** Noon-safe instant for a `YYYY-MM-DD` Chicago day. Invalid text returns null. */
+export function dateFromSeasonParam(value: string | null | undefined): Date | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  if (!year || !month || !day) return null;
+  const date = new Date(Date.UTC(year, month - 1, day, 18, 0, 0));
+  const got = seasonDate(date);
+  if (got.year !== year || got.month !== month || got.day !== day) return null;
+  return date;
+}
+
+/** A caller may inject an ISO instant. Anything else uses the real clock. */
+export function seasonClock(iso?: string | null): Date {
+  if (!iso) return new Date();
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return new Date();
+  return parsed;
 }
 
 /** Easter Sunday for a Gregorian year, from the anonymous computus. */
@@ -54,12 +76,13 @@ function shift(day: CalendarDay, delta: number): CalendarDay {
 }
 
 /**
- * Christmas is December in America/Los_Angeles.
- * Easter runs from Palm Sunday through Easter Sunday.
+ * Christmas is December 1 through December 31 in America/Chicago.
+ * Easter runs from Palm Sunday through Easter Sunday on that same calendar.
+ * Pass any `Date` to test a boundary. One flag turns both seasons off.
  */
 export function seasonFor(date: Date, enabled = SEASONAL_THEMES_ENABLED): SeasonName {
   if (!enabled) return "none";
-  const today = losAngelesDate(date);
+  const today = seasonDate(date);
   if (today.month === 12) return "christmas";
   const easter = easterSunday(today.year);
   const palm = shift(easter, -7);
@@ -72,4 +95,24 @@ export function seasonClass(season: SeasonName): string {
   if (season === "christmas") return "season-christmas";
   if (season === "easter") return "season-easter";
   return "";
+}
+
+/**
+ * One universal line per guide. Home encouragement is mostly audience "all",
+ * so these stay one line each instead of child, teen, adult, and older variants.
+ */
+export const CHRISTMAS_GREETINGS: Record<MascotId, string> = {
+  judah: "Merry Christmas. God is with us, and that is a strong place to stand.",
+  agnes: "Merry Christmas, dear one. God's love came close, and you are welcome in it.",
+  shalom: "Merry Christmas. Peace has come near. Let your heart rest in that good news.",
+  zion: "Merry Christmas. Lift your eyes. The hope God promised has come.",
+  hunter: "Merry Christmas. The true Light has come, and that light is the way home.",
+};
+
+export const CHRISTMAS_GREETING_FALLBACK = "Merry Christmas. A Savior has been born, and the news is glad.";
+
+export function seasonGreeting(season: SeasonName, mascot: string | null): string | null {
+  if (season !== "christmas") return null;
+  if (mascot && mascot in CHRISTMAS_GREETINGS) return CHRISTMAS_GREETINGS[mascot as MascotId];
+  return CHRISTMAS_GREETING_FALLBACK;
 }

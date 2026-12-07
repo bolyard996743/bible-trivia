@@ -11,7 +11,7 @@ vi.mock("next/link", () => ({
 
 import { StageMap } from "@/components/StageMap";
 import { emptyProgress } from "@/lib/game/progression";
-import { SEASONAL_THEMES_ENABLED, easterSunday, seasonFor } from "@/lib/season";
+import { SEASON_TIME_ZONE, SEASONAL_THEMES_ENABLED, dateFromSeasonParam, easterSunday, seasonDate, seasonFor } from "@/lib/season";
 
 function mapOn(iso: string) {
   return renderToStaticMarkup(
@@ -62,5 +62,52 @@ describe("seasonal stage map", () => {
     expect(reduced).toContain(".season-easter .stage-card");
     expect(reduced).toContain("animation: none");
     expect(css).not.toMatch(/merry christmas|happy easter/i);
+  });
+
+  it("uses America/Chicago so Christmas is on for Dec 1, 15, and 31 and off outside that month", () => {
+    expect(SEASON_TIME_ZONE).toBe("America/Chicago");
+
+    expect(seasonDate(new Date("2026-12-01T06:00:00.000Z"))).toEqual({ year: 2026, month: 12, day: 1 });
+    expect(seasonFor(new Date("2026-12-01T06:00:00.000Z"))).toBe("christmas");
+    expect(seasonFor(new Date("2026-12-15T18:00:00.000Z"))).toBe("christmas");
+    expect(seasonDate(new Date("2026-12-31T18:00:00.000Z"))).toEqual({ year: 2026, month: 12, day: 31 });
+    expect(seasonFor(new Date("2026-12-31T18:00:00.000Z"))).toBe("christmas");
+    expect(seasonFor(dateFromSeasonParam("2026-12-01")!)).toBe("christmas");
+    expect(seasonFor(dateFromSeasonParam("2026-12-15")!)).toBe("christmas");
+    expect(seasonFor(dateFromSeasonParam("2026-12-31")!)).toBe("christmas");
+
+    expect(seasonDate(new Date("2026-11-30T18:00:00.000Z"))).toEqual({ year: 2026, month: 11, day: 30 });
+    expect(seasonFor(new Date("2026-11-30T18:00:00.000Z"))).toBe("none");
+    expect(seasonFor(new Date("2027-01-01T18:00:00.000Z"))).toBe("none");
+    expect(seasonFor(dateFromSeasonParam("2026-11-30")!)).toBe("none");
+    expect(seasonFor(dateFromSeasonParam("2027-01-01")!)).toBe("none");
+    expect(dateFromSeasonParam("2026-02-31")).toBeNull();
+    expect(dateFromSeasonParam("not-a-day")).toBeNull();
+
+    expect(seasonDate(new Date("2026-12-01T05:59:00.000Z"))).toEqual({ year: 2026, month: 11, day: 30 });
+    expect(seasonFor(new Date("2026-12-01T05:59:00.000Z"))).toBe("none");
+    expect(seasonFor(new Date("2026-12-01T05:00:00.000Z"))).toBe("none");
+    expect(seasonDate(new Date("2027-01-01T05:59:00.000Z"))).toEqual({ year: 2026, month: 12, day: 31 });
+    expect(seasonFor(new Date("2027-01-01T05:59:00.000Z"))).toBe("christmas");
+    expect(seasonDate(new Date("2027-01-01T06:00:00.000Z"))).toEqual({ year: 2027, month: 1, day: 1 });
+    expect(seasonFor(new Date("2027-01-01T06:00:00.000Z"))).toBe("none");
+
+    expect(seasonDate(new Date("2026-12-01T07:00:00.000Z"), "America/Los_Angeles")).toEqual({
+      year: 2026,
+      month: 11,
+      day: 30,
+    });
+    expect(seasonFor(new Date("2026-12-01T07:00:00.000Z"))).toBe("christmas");
+    expect(seasonDate(new Date("2027-01-01T07:00:00.000Z"), "America/Los_Angeles")).toEqual({
+      year: 2026,
+      month: 12,
+      day: 31,
+    });
+    expect(seasonFor(new Date("2027-01-01T07:00:00.000Z"))).toBe("none");
+
+    expect(mapOn("2026-12-01T06:00:00.000Z")).toContain('data-season="christmas"');
+    expect(mapOn("2026-12-01T05:59:00.000Z")).toContain('data-season="none"');
+    expect(mapOn("2027-01-01T05:59:00.000Z")).toContain("season-christmas");
+    expect(mapOn("2027-01-01T06:00:00.000Z")).not.toContain("season-christmas");
   });
 });
