@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AgeGate } from "@/components/AgeGate";
 import { AppMenu } from "@/components/AppMenu";
 import { BirthDatePrompt } from "@/components/BirthDatePrompt";
-import { ChristmasGarland } from "@/components/ChristmasDecor";
+import { ChristmasCross, ChristmasGarland } from "@/components/ChristmasDecor";
 import { MainNav } from "@/components/MainNav";
 import { SiteLogo } from "@/components/SiteLogo";
 import { ThemeSync } from "@/components/ThemeSync";
@@ -33,9 +33,12 @@ export function Shell({ children }: { children: ReactNode }) {
       <ThemeSync />
       <header className="site-header relative z-40 mb-4 flex flex-nowrap items-center justify-between gap-3" data-season={season}>
         <ChristmasGarland now={now} />
-        <Link href={state?.placementComplete ? "/home" : "/"} className="relative z-10 inline-flex min-w-0 items-center">
-          <SiteLogo />
-        </Link>
+        <div className="relative z-10 flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <Link href={state?.placementComplete ? "/home" : "/"} className="inline-flex min-w-0 items-center">
+            <SiteLogo />
+          </Link>
+          <ChristmasCross now={now} />
+        </div>
         {showNav ? <AppMenu /> : null}
       </header>
       {showNav ? <MainNav /> : null}

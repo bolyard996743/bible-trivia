@@ -30,7 +30,7 @@ vi.mock("@/lib/use-profile", () => ({
   useProfile: () => ({ state: profile.state, ready: true, save: () => undefined }),
 }));
 
-import { ChristmasGarland, ChristmasSnow } from "@/components/ChristmasDecor";
+import { ChristmasCross, ChristmasGarland, ChristmasSnow } from "@/components/ChristmasDecor";
 import { HomeClient } from "@/components/HomeClient";
 import { loadChristmasVerse } from "@/lib/christmas-verse";
 import { useSeasonNow } from "@/lib/use-season";
@@ -78,7 +78,13 @@ function home(iso: string, extras: { verse?: ChristmasVerseView | null; reducedM
 
 function Clock() {
   const now = useSeasonNow();
-  return createElement("p", { "data-testid": "season-clock" }, seasonFor(now));
+  return createElement(
+    "div",
+    null,
+    createElement("p", { "data-testid": "season-clock" }, seasonFor(now)),
+    createElement(ChristmasGarland, { now }),
+    createElement(ChristmasCross, { now }),
+  );
 }
 
 let root: Root | null = null;
@@ -167,13 +173,28 @@ describe("Christmas home", () => {
     expect(visible(june)).not.toContain("Fetched line ten.");
   });
 
-  it("draws the header garland only in December and lets clicks through", () => {
-    const on = renderToStaticMarkup(createElement(ChristmasGarland, { now: new Date(DECEMBER) }));
-    expect(on).toContain('data-testid="christmas-garland"');
-    expect(on).toContain("pointer-events-none");
-    expect(on).toContain('aria-hidden="true"');
-    const off = renderToStaticMarkup(createElement(ChristmasGarland, { now: new Date("2026-11-30T18:00:00.000Z") }));
-    expect(off).toBe("");
+  it("draws the wooden cross and pine garland only in December and lets clicks through", () => {
+    const onGarland = renderToStaticMarkup(createElement(ChristmasGarland, { now: new Date(DECEMBER) }));
+    const onCross = renderToStaticMarkup(createElement(ChristmasCross, { now: new Date(DECEMBER) }));
+    for (const on of [onGarland, onCross]) {
+      expect(on).toContain("pointer-events-none");
+      expect(on).toContain('aria-hidden="true"');
+      expect(on).toContain('focusable="false"');
+    }
+    expect(onGarland).toContain('data-testid="christmas-garland"');
+    expect(onGarland).toContain('id="christmas-pine-swag"');
+    expect(onGarland).toContain('width="72"');
+    expect(onGarland.match(/<circle /g)?.length ?? 0).toBeGreaterThanOrEqual(8);
+    expect(onCross).toContain('data-testid="christmas-cross"');
+    expect(onCross).toContain("christmas-wood-upright");
+    expect(onCross).toContain("christmas-wood-bar");
+    expect(onCross.match(/<circle /g)?.length ?? 0).toBeGreaterThanOrEqual(8);
+    expect(onCross).toContain("<line ");
+
+    for (const iso of ["2026-11-30T18:00:00.000Z", "2027-01-02T18:00:00.000Z"]) {
+      expect(renderToStaticMarkup(createElement(ChristmasGarland, { now: new Date(iso) }))).toBe("");
+      expect(renderToStaticMarkup(createElement(ChristmasCross, { now: new Date(iso) }))).toBe("");
+    }
     const snow = renderToStaticMarkup(createElement(ChristmasSnow, { now: new Date("2027-01-01T18:00:00.000Z") }));
     expect(snow).toBe("");
   });
@@ -242,7 +263,11 @@ describe("Christmas verse loading", () => {
     expect(view).toContain("FumsTrack");
     expect(view).toContain("ScriptureNotice");
     expect(page).toContain("loadChristmasVerse");
-    expect(fs.readFileSync(path.join(process.cwd(), "src/components/Shell.tsx"), "utf8")).toContain("ChristmasGarland");
+    const shell = fs.readFileSync(path.join(process.cwd(), "src/components/Shell.tsx"), "utf8");
+    expect(shell).toContain("<ChristmasGarland");
+    expect(shell).toContain("<ChristmasCross");
+    expect(shell.indexOf("<ChristmasCross")).toBeGreaterThan(shell.indexOf("<SiteLogo"));
+    expect(shell.indexOf("<ChristmasCross")).toBeLessThan(shell.indexOf("<AppMenu"));
     expect(fs.readFileSync(path.join(process.cwd(), "src/components/PathClient.tsx"), "utf8")).toContain("useSeasonNow");
   });
 });
@@ -264,6 +289,35 @@ describe("injected seasonal clock", () => {
         root?.render(createElement(Clock));
       });
       expect(container.querySelector("[data-testid=season-clock]")?.textContent).toBe(season);
+      const garland = container.querySelector("[data-testid=christmas-garland]");
+      const cross = container.querySelector("[data-testid=christmas-cross]");
+      if (season === "christmas") {
+        expect(garland?.getAttribute("aria-hidden")).toBe("true");
+        expect(cross?.getAttribute("aria-hidden")).toBe("true");
+        expect(cross?.getAttribute("focusable")).toBe("false");
+      } else {
+        expect(garland).toBeNull();
+        expect(cross).toBeNull();
+      }
+      act(() => root?.unmount());
+      root = null;
+    }
+  });
+
+  it("shows the header decorations for asOf=2026-12-15 and hides them for asOf=2027-01-02", async () => {
+    for (const [day, present] of [
+      ["2026-12-15", true],
+      ["2027-01-02", false],
+    ] as const) {
+      window.history.replaceState(null, "", `/home?asOf=${day}`);
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () => {
+        root?.render(createElement(Clock));
+      });
+      expect(Boolean(container.querySelector("[data-testid=christmas-garland]"))).toBe(present);
+      expect(Boolean(container.querySelector("[data-testid=christmas-cross]"))).toBe(present);
       act(() => root?.unmount());
       root = null;
     }
