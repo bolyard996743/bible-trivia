@@ -2,7 +2,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { gradeVerseChallengeAction, openVerseChallengeAction } from "@/app/verse-challenge/actions";
+import { gradeVerseChallengeAction, openVerseChallengeAction } from "@/app/daily/actions";
 import { VerseChallengeMiss } from "@/components/VerseChallengeClient";
 import { loadCatalog } from "@/lib/content/load";
 import { stageRank } from "@/lib/curriculum";
@@ -29,7 +29,7 @@ import {
   VERSE_CHALLENGE_TOMORROW,
 } from "@/lib/game/verse-challenge-store";
 import { WEEKLY_GOAL_KEY } from "@/lib/play/weekly-goal";
-import { createState, STORAGE_KEY } from "@/lib/storage";
+import { createState, sameStoredState, STORAGE_KEY } from "@/lib/storage";
 
 const DAY = 86_400_000;
 const EPOCH = new Date("2020-01-01T18:00:00.000Z");
@@ -183,6 +183,18 @@ describe("daily verse challenge selection", () => {
     expect(graded?.refs.length).toBeGreaterThan(0);
     expect(await gradeVerseChallengeAction("Seed", "child", "not-today", "a")).toBeNull();
     expect(await gradeVerseChallengeAction("Fruitful", "adult", opened.ask.id, wrong!.id)).toBeNull();
+  });
+});
+
+describe("daily question loading", () => {
+  it("treats a re-read of the same profile as the same object so the open request is not cancelled", () => {
+    const progress = { ...emptyProgress(), stage: "Seed" as const, points: 4 };
+    const state = { ...createState("adult", "judah"), placementComplete: true, progress };
+    const reread = JSON.parse(JSON.stringify(state)) as typeof state;
+    expect(reread).not.toBe(state);
+    expect(sameStoredState(state, reread)).toBe(true);
+    expect(sameStoredState(state, { ...state, progress: { ...progress, points: 9 } })).toBe(false);
+    expect(sameStoredState(null, state)).toBe(false);
   });
 });
 

@@ -49,7 +49,7 @@ export function VerseChallengeCard() {
         <div className="grid gap-3">
           <p className="text-lg text-ink">{VERSE_CHALLENGE_INVITE}</p>
           <Link
-            href="/verse-challenge"
+            href="/daily"
             data-testid="verse-challenge-open"
             className="tap inline-flex min-w-0 items-center justify-center rounded-2xl bg-grove px-4 text-lg font-semibold text-white"
           >

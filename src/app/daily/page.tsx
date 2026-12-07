@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { DailyChallengeClient } from "@/components/DailyChallengeClient";
+import { VerseChallengeClient } from "@/components/VerseChallengeClient";
 
 export const metadata: Metadata = {
   title: "Daily question · Noble Bereans",
 };
 
 export default function DailyPage() {
-  return <DailyChallengeClient />;
+  return <VerseChallengeClient />;
 }

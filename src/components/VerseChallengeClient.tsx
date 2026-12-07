@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { gradeVerseChallengeAction, openVerseChallengeAction } from "@/app/verse-challenge/actions";
+import { gradeVerseChallengeAction, openVerseChallengeAction } from "@/app/daily/actions";
 import { FetchedPassage } from "@/components/FetchedPassage";
 import { MascotMark } from "@/components/MascotMark";
 import { PromptText } from "@/components/PromptText";
@@ -69,6 +69,9 @@ export function VerseChallengeClient() {
   const shownAt = useRef(Date.now());
   const submitted = useRef(false);
   const today = chicagoDateKey(new Date());
+  const stage = state?.progress.stage ?? null;
+  const ageGroup = state?.ageGroup;
+  const placed = Boolean(state?.placementComplete);
 
   useEffect(() => {
     if (!ready) return;
@@ -77,7 +80,7 @@ export function VerseChallengeClient() {
   }, [ready, state, router]);
 
   useEffect(() => {
-    if (!ready || !state?.placementComplete) return;
+    if (!ready || !placed || !ageGroup) return;
     let active = true;
     let saved: VerseChallengeRecord | null = null;
     try {
@@ -91,7 +94,9 @@ export function VerseChallengeClient() {
       return;
     }
     setOpening(true);
-    void openVerseChallengeAction(state.progress.stage ?? null, state.ageGroup)
+    // Stage, age, and the Chicago day decide the question. A profile reload
+    // that does not change those must not cancel this request.
+    void openVerseChallengeAction(stage, ageGroup)
       .then((result) => {
         if (!active) return;
         setAsk(result.status === "ready" ? result.ask : null);
@@ -106,7 +111,7 @@ export function VerseChallengeClient() {
     return () => {
       active = false;
     };
-  }, [ready, state, today]);
+  }, [ready, placed, stage, ageGroup, today]);
 
   if (!ready || !state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
 

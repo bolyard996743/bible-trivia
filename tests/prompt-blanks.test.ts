@@ -166,7 +166,7 @@ describe("prompt blanks", () => {
     expect(getComputedStyle(title).backgroundSize).toMatch(/^(52px|3\.25rem) 3px$/);
     expect(getComputedStyle(prompt).backgroundSize).not.toMatch(/3px$/);
 
-    const daily = fs.readFileSync("src/components/DailyChallengeClient.tsx", "utf8");
+    const daily = fs.readFileSync("src/components/VerseChallengeClient.tsx", "utf8");
     expect(daily).toContain("<PromptText");
     expect(daily).toContain("question-prompt");
     expect(daily).not.toContain("matchTypography(ask.prompt)");
