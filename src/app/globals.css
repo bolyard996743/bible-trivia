@@ -318,6 +318,34 @@ main h1:not(.question-prompt),
   border-bottom: 1px solid color-mix(in srgb, var(--gold) 32%, var(--line));
 }
 
+.site-header[data-season="christmas"] {
+  padding-bottom: 3.15rem;
+  border-bottom-color: transparent;
+}
+
+.christmas-cross {
+  display: block;
+  height: 2.4rem;
+  width: auto;
+  flex: none;
+}
+
+.christmas-garland {
+  height: 36px;
+}
+
+@media (min-width: 24rem) {
+  .christmas-cross {
+    height: 3.25rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .christmas-cross {
+    height: 4.25rem;
+  }
+}
+
 .menu-button {
   width: 3.25rem;
   height: 3.25rem;
