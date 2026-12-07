@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { z } from "zod";
 import { parsePassageId } from "../bible/books";
+import { verseCount } from "../bible/verse-counts";
 
 const FILE = "content/devotions/devotions.json";
 
@@ -79,12 +80,27 @@ export function validateDevotions(root: string): DevotionValidation {
     errors.push(`${FILE}: a sample list must say that it is a sample or placeholder`);
   }
 
+  if (parsed.data.status === "approved" && parsed.data.entries.length < 365) {
+    errors.push(`${FILE}: an approved list needs at least 365 entries`);
+  }
+
   const seen = new Set<string>();
+  const seenRefs = new Set<string>();
   parsed.data.entries.forEach((entry, index) => {
     if (seen.has(entry.id)) errors.push(`${FILE}: entries.${index}.id duplicates ${entry.id}`);
     seen.add(entry.id);
-    if (!parsePassageId(entry.reference)) {
+    if (seenRefs.has(entry.reference)) {
+      errors.push(`${FILE}: entries.${index}.reference duplicates ${entry.reference}`);
+    }
+    seenRefs.add(entry.reference);
+    const parsedRef = parsePassageId(entry.reference);
+    if (!parsedRef) {
       errors.push(`${FILE}: entries.${index}.reference is not an API.Bible passage id (${entry.reference})`);
+    } else {
+      const verses = verseCount(parsedRef.book.id, parsedRef.chapter);
+      if (verses == null || parsedRef.verseEnd > verses) {
+        errors.push(`${FILE}: entries.${index}.reference is outside the chapter (${entry.reference})`);
+      }
     }
     const imagePath = path.join(root, "public", "devotion", entry.image);
     if (!fs.existsSync(imagePath)) {

@@ -10,4 +10,4 @@ Each entry has:
 
 Do not put verse wording in this file. The server loads NKJV text through the scripture cache. Do not add a thought field.
 
-The file shipped here is a sample of seven references (`status` is `sample`). Replace `entries` with the full list when it is ready, then set `status` to `approved`. `npm run validate-content` checks unique ids, passage ids, and that each image file exists.
+The file shipped here is an approved list of at least 365 references (`status` is `approved`). The home card shuffles that list once per cycle. The seed is the cycle number, taken from the Chicago day index since 2020-01-01, so the same date shows the same verse to every player and a reference waits until the rest of the pool has been used. `npm run validate-content` checks unique ids, unique passage ids, chapter verse ranges, and that each image file exists.

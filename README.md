@@ -58,7 +58,7 @@ npm run validate-content
 
 The validator uses Zod. It also runs inside `npm test` and `npm run build`.
 
-The home card reads `content/devotions/devotions.json`. Each entry is an id, an API.Bible passage id (`JOS.1.8` or `PRO.3.5-PRO.3.6`), and an image file in `public/devotion/`. The file in the repo is a sample of seven references. Verse wording is fetched, not stored in that file. Replace `entries` and set `status` to `approved` when the full list is ready.
+The home card reads `content/devotions/devotions.json`. Each entry is an id, an API.Bible passage id (`JOS.1.8` or `PRO.3.5-PRO.3.6`), and an image file in `public/devotion/`. The approved list has at least 365 distinct references. A Chicago date picks one of them from a shuffle seeded by the cycle, so a reference does not return until every entry has been used. Verse wording is fetched, not stored in that file.
 
 ## Accounts
 
