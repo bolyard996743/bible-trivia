@@ -274,6 +274,13 @@ export function readLocalState(storage: LocalBucket): StoredState | null {
   return merged ?? current;
 }
 
+/** True when a reload parsed the same profile. A new object with the same fields does not count as a change. */
+export function sameStoredState(left: StoredState | null, right: StoredState | null): boolean {
+  if (left === right) return true;
+  if (!left || !right) return false;
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
 export function writeLocalState(state: StoredState, storage: { setItem(key: string, value: string): void }): void {
   storage.setItem(STORAGE_KEY, JSON.stringify(withDurableBadges(state)));
 }
