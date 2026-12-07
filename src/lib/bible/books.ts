@@ -102,6 +102,17 @@ export function bookFromQuestionId(questionId: string): BibleBookSummary | undef
   return bookFromCode(code);
 }
 
+/**
+ * The previous or next chapter inside this book.
+ * Chapter counts come from the canon list. A step past the first or last chapter is null.
+ */
+export function chapterStep(book: BibleBookSummary, chapter: number, delta: -1 | 1): number | null {
+  if (!Number.isInteger(chapter) || chapter < 1 || chapter > book.chapterCount) return null;
+  const next = chapter + delta;
+  if (next < 1 || next > book.chapterCount) return null;
+  return next;
+}
+
 export function findBook(bookIdOrName: string): BibleBookSummary | undefined {
   const needle = bookIdOrName.trim().toLowerCase();
   const alias = ALIASES[needle];

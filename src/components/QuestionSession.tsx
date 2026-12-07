@@ -28,10 +28,13 @@ import { playAnswerSound } from "@/lib/play/feedback-sound";
 import { buzzAnswerHere } from "@/lib/play/haptics";
 import { playReaction, reactionMotion } from "@/lib/play/mascot-reaction";
 import { rememberMissedVersesHere } from "@/lib/play/missed-verses";
-import { recordAnsweredQuestion } from "@/lib/play/weekly-goal";
+import { recordAnsweredQuestion, type WeeklyGoalSource } from "@/lib/play/weekly-goal";
 import { badgeStreakDisplay } from "@/lib/play/streak";
 import { acceptGuardedTap, TAP_GUARD_MS } from "@/lib/play/tap-guard";
 import { MASCOTS, type AgeGroup, type AttemptState, type MascotId, type MascotLine, type Question } from "@/lib/game/types";
+
+/** How long Continue shows that the tap landed before the next question opens. */
+export const CONTINUE_PENDING_MS = 500;
 
 type MasteryResult = {
   questionId: string;
@@ -57,6 +60,7 @@ export function QuestionSession({
   missFooter = null,
   attemptCorrectIds = null,
   onAnswered,
+  goalSource = "play",
 }: {
   question: Question;
   ageGroup: AgeGroup;
@@ -78,16 +82,20 @@ export function QuestionSession({
   attemptCorrectIds?: readonly string[] | null;
   /** Called once when an answer is accepted, including a miss. */
   onAnswered?: () => void;
+  /** Placement and other sittings do not count toward the weekly goal. */
+  goalSource?: WeeklyGoalSource;
 }) {
   const [attempt, setAttempt] = useState(() => resumeAttempt(question.id, initialAttempt));
   const [submitted, setSubmitted] = useState(false);
   const [combo, setCombo] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [guardTick, setGuardTick] = useState(0);
+  const [continuePending, setContinuePending] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const submittedRef = useRef(false);
   const shownAtRef = useRef(Date.now());
   const missSubmittedRef = useRef(false);
+  const continueTimerRef = useRef<number | null>(null);
   const missShownAtRef = useRef(0);
   const revealRef = useRef<HTMLDivElement | null>(null);
   const outcomeRef = useRef<MasteryResult>({
@@ -201,6 +209,12 @@ export function QuestionSession({
   }, [guardKey]);
 
   useEffect(() => {
+    return () => {
+      if (continueTimerRef.current != null) window.clearTimeout(continueTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!autoAdvance) return;
     const onSelect = () => {
       const selection = document.getSelection();
@@ -251,7 +265,7 @@ export function QuestionSession({
     const correct = choiceId === question.answer;
     playAnswerSound(correct ? "correct" : "miss", soundOn);
     try {
-      recordAnsweredQuestion(window.localStorage, new Date());
+      recordAnsweredQuestion(window.localStorage, new Date(), goalSource);
       const nextCombo = writeCombo(window.localStorage, applyCombo(readCombo(window.localStorage), correct));
       setCombo(nextCombo);
       buzzAnswerHere(correct);
@@ -268,22 +282,31 @@ export function QuestionSession({
       shownAt: missShownAtRef.current,
       alreadySubmitted: missSubmittedRef.current,
     });
-    if (!decision.accepted) return;
+    if (!decision.accepted || continuePending) return;
     missSubmittedRef.current = true;
-    if (closeOnMiss) {
+    if (!closeOnMiss) {
+      updateAttempt(acknowledgeTeaching(attempt));
+      return;
+    }
+    setContinuePending(true);
+    continueTimerRef.current = window.setTimeout(() => {
+      continueTimerRef.current = null;
       onContinue({
         questionId: question.id,
         firstAttemptCorrect: false,
         missCount: attempt.missCount,
       });
-      return;
-    }
-    updateAttempt(acknowledgeTeaching(attempt));
+    }, CONTINUE_PENDING_MS);
   }
 
   function continueAfterCorrect() {
-    if (advancedRef.current) return;
-    skipAdvanceWait();
+    if (advancedRef.current || continuePending) return;
+    setContinuePending(true);
+    continueTimerRef.current = window.setTimeout(() => {
+      continueTimerRef.current = null;
+      if (advancedRef.current) return;
+      skipAdvanceWait();
+    }, CONTINUE_PENDING_MS);
   }
 
   function pauseForVerse(target: EventTarget | null) {
@@ -376,10 +399,13 @@ export function QuestionSession({
           <button
             type="button"
             data-testid={closeOnMiss ? "badge-miss-continue" : "ready-button"}
+            data-pending={continuePending ? "true" : "false"}
+            aria-busy={continuePending}
+            disabled={continuePending}
             onClick={continueAfterMiss}
-            className={`shrink-0 rounded-2xl bg-grove px-4 text-lg font-semibold text-white ${missGuarded ? "tap-guard" : ""}`}
+            className={`shrink-0 rounded-2xl bg-grove px-4 text-lg font-semibold text-white disabled:opacity-80 ${missGuarded ? "tap-guard" : ""}`}
           >
-            {closeOnMiss ? "Continue" : "I'm ready"}
+            {continuePending && closeOnMiss ? "Continuing…" : closeOnMiss ? "Continue" : "I'm ready"}
           </button>
         </div>
       ) : null}
@@ -421,10 +447,13 @@ export function QuestionSession({
           <button
             type="button"
             data-testid="continue-button"
+            data-pending={continuePending ? "true" : "false"}
+            aria-busy={continuePending}
+            disabled={continuePending}
             onClick={continueAfterCorrect}
-            className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white"
+            className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white disabled:opacity-80"
           >
-            Continue
+            {continuePending ? "Continuing…" : "Continue"}
           </button>
         </div>
       ) : null}

@@ -5,6 +5,7 @@ import { FumsTrack } from "@/components/FumsTrack";
 import { ScriptureNotice } from "@/components/ScriptureNotice";
 import { loadPassageCached, peekPassage } from "@/lib/bible/passage-client";
 import type { BiblePassage } from "@/lib/bible/types";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 
 /** Fetches one reference when it is shown. The bundled quotation is not rendered. */
 export function FetchedPassage({ reference }: { reference: string }) {
@@ -51,7 +52,7 @@ export function FetchedPassage({ reference }: { reference: string }) {
           {passage.verses.map((verse) => (
             <span key={`${verse.chapter}:${verse.verse}`}>
               {passage.verses.length > 1 ? <sup className="mr-1">{verse.verse}</sup> : null}
-              {verse.text}{" "}
+              {normalizeVerseText(verse.text)}{" "}
             </span>
           ))}
         </blockquote>

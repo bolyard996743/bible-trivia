@@ -1,6 +1,7 @@
 import { FumsTrack } from "@/components/FumsTrack";
 import { ScriptureNotice } from "@/components/ScriptureNotice";
 import { NKJV_COPYRIGHT } from "@/lib/bible/notice";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 import { DONATE_DISCLOSURE, DONATE_TIERS, liveDonateTiers, type DonateTier, type ShownVerse } from "@/lib/donate";
 import { donateAnchorProps } from "@/lib/donate-links";
 
@@ -31,7 +32,7 @@ export function DonateTierCard({ tier, verse }: { tier: DonateTier; verse: Shown
         <p className="text-lg text-ink">{tier.description}</p>
         {verse && tier.verse ? (
           <figure className="rounded-2xl bg-gold-soft px-4 py-3">
-            <blockquote className="text-lg text-ink">{verse.text}</blockquote>
+            <blockquote className="text-lg text-ink">{normalizeVerseText(verse.text)}</blockquote>
             <figcaption className="mt-2 text-base text-ink-soft">{tier.verse.label}</figcaption>
           </figure>
         ) : null}

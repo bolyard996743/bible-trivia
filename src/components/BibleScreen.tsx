@@ -6,7 +6,8 @@ import { FumsTrack } from "@/components/FumsTrack";
 import { ScriptureNotice } from "@/components/ScriptureNotice";
 import { getPlayerRepository } from "@/lib/account/repository";
 import { getBibleProvider } from "@/lib/bible";
-import { BOOKS } from "@/lib/bible/books";
+import { BOOKS, chapterStep } from "@/lib/bible/books";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 import {
   createVerseMarkStore,
   type HighlightColor,
@@ -34,6 +35,48 @@ function memoryStorage(initial: VerseMark[]): StorageLike {
       raw = null;
     },
   };
+}
+
+function ChapterPager({
+  book,
+  chapter,
+  onOpen,
+  placement,
+}: {
+  book: BibleBookSummary;
+  chapter: number;
+  onOpen: (chapter: number) => void;
+  placement: "start" | "end";
+}) {
+  const previous = chapterStep(book, chapter, -1);
+  const next = chapterStep(book, chapter, 1);
+  const suffix = placement === "end" ? "-end" : "";
+  return (
+    <div className="flex flex-wrap gap-2" data-testid={`chapter-nav${suffix}`}>
+      <button
+        type="button"
+        data-testid={`chapter-previous${suffix}`}
+        disabled={previous == null}
+        onClick={() => {
+          if (previous != null) onOpen(previous);
+        }}
+        className="min-w-0 flex-1 rounded-2xl border border-line bg-card px-3 text-lg text-ink disabled:opacity-45"
+      >
+        Previous chapter
+      </button>
+      <button
+        type="button"
+        data-testid={`chapter-next${suffix}`}
+        disabled={next == null}
+        onClick={() => {
+          if (next != null) onOpen(next);
+        }}
+        className="min-w-0 flex-1 rounded-2xl border border-line bg-card px-3 text-lg text-ink disabled:opacity-45"
+      >
+        Next chapter
+      </button>
+    </div>
+  );
 }
 
 function markFor(marks: VerseMark[], bookId: string, chapter: number, verse: number) {
@@ -252,6 +295,7 @@ export function BibleScreen() {
           <h2 className="text-2xl font-semibold text-grove-deep">
             {book.name} {chapterNumber}
           </h2>
+          <ChapterPager book={book} chapter={chapterNumber} onOpen={openChapter} placement="start" />
           {chapterState.status === "loading" ? <p className="text-lg text-ink-soft">Opening this chapter…</p> : null}
           {chapterState.status === "error" ? (
             <p data-testid="bible-unavailable" className="rounded-3xl border border-line bg-card p-5 text-lg text-ink">
@@ -281,7 +325,7 @@ export function BibleScreen() {
                       >
                         <span className="sr-only">{mark ? "Edit highlight. " : "Highlight. "}</span>
                         <sup className="mr-1 text-gold">{verse.verse}</sup>
-                        {verse.text}{" "}
+                        {normalizeVerseText(verse.text)}{" "}
                       </button>
                       {showNote ? (
                         <button
@@ -353,6 +397,7 @@ export function BibleScreen() {
               <FumsTrack tokens={[chapterState.chapter.fumsToken]} />
             </div>
           ) : null}
+          <ChapterPager book={book} chapter={chapterNumber} onOpen={openChapter} placement="end" />
         </div>
       ) : null}
     </section>

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { STARTING_REASSURANCE } from "@/lib/copy";
 import type { MascotLine, Question } from "@/lib/game/types";
 import { fetchAroundScore, fetchSignedInBoards, fetchTopBoard, fetchWeeklyBoard, type PublicBoardRow } from "@/lib/account/leaderboard";
 import { useAgeGate, useSignedIn } from "@/lib/account/use-access";
@@ -106,7 +105,6 @@ export function LeaderboardClient({ questions, lines }: { questions: Question[];
   return (
     <section className="grid gap-5" data-questions={questions.length} data-lines={lines.length}>
       <h1 className="text-3xl font-semibold text-grove-deep">Leaderboards</h1>
-      <p className="text-lg text-ink">{STARTING_REASSURANCE}</p>
       <p className="text-base text-ink-soft">
         A first-try correct answer is 10 points, a correct answer after the verse is 5, and a later try is 2. Review of a question you already learned is 0. Placement does not add points.
       </p>

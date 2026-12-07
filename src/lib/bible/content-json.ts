@@ -1,4 +1,5 @@
 import type { BibleVerse } from "./types";
+import { normalizeVerseText } from "./verse-text";
 
 type ContentNode = {
   type?: string;
@@ -21,7 +22,7 @@ export type VerseFallback = {
 };
 
 function clean(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
+  return normalizeVerseText(text);
 }
 
 /**

@@ -88,6 +88,7 @@ export function PlacementClient({
       audioFiles={audioFiles}
       progressLabel={`Placement ${index + 1} of ${quiz.length}`}
       difficultyLabel={markers.difficulty}
+      goalSource="placement"
       onContinue={({ firstAttemptCorrect, missCount }) => {
         const nextAttempts = [
           ...attempts,
