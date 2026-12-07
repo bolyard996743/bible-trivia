@@ -5,6 +5,12 @@ import { useCallback, useEffect, useState } from "react";
 import { getPlayerRepository, savePlayerState } from "./account/repository";
 import { sameStoredState, type StoredState } from "./storage";
 
+/**
+ * A save bumps this. A profile reload that started earlier must not
+ * replace the question the player just continued to.
+ */
+let profileRevision = 0;
+
 export function useProfile() {
   const pathname = usePathname();
   const [state, setState] = useState<StoredState | null>(null);
@@ -15,10 +21,11 @@ export function useProfile() {
     let request = 0;
     const read = () => {
       const id = ++request;
+      const seen = profileRevision;
       void getPlayerRepository()
         .load()
         .then((next) => {
-          if (!active || id !== request) return;
+          if (!active || id !== request || seen !== profileRevision) return;
           // Account sync, focus, and storage events re-read this profile often.
           // Replacing it with an equal copy restarts effects that are waiting on it.
           setState((current) => (sameStoredState(current, next) ? current : next));
@@ -38,6 +45,7 @@ export function useProfile() {
   }, [pathname]);
 
   const save = useCallback((next: StoredState) => {
+    profileRevision += 1;
     setState(next);
     savePlayerState(next);
   }, []);

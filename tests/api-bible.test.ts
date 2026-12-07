@@ -5,8 +5,9 @@ import { GET as getChapter } from "@/app/api/bible/chapter/route";
 import { GET as getPassage } from "@/app/api/bible/passage/route";
 import { API_BIBLE_ROOT, NKJV_BIBLE_ID, loadChapter, loadPassage } from "@/lib/bible/api-bible";
 import { createMemoryScriptureCache } from "@/lib/bible/scripture-cache";
-import { parseReference } from "@/lib/bible/books";
+import { chapterStep, findBook, parseReference } from "@/lib/bible/books";
 import { versesFromContent } from "@/lib/bible/content-json";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 import { createHttpBibleProvider } from "@/lib/bible/http";
 import {
   ACCOUNT_SCRIPTURE_DELETE_WITHIN_MS,
@@ -66,6 +67,41 @@ describe("API.Bible NKJV client", () => {
       { bookId: "GEN", chapter: 1, verse: 2, text: "Second sample line." },
     ]);
     expect(JSON.stringify(verses)).not.toContain("Skip this note");
+  });
+
+  it("closes the space before punctuation in 1 Chronicles 16:34", () => {
+    const spaced = "Oh, give thanks to the Lord , for He is good! For His mercy endures forever.";
+    expect(normalizeVerseText(spaced)).toBe(
+      "Oh, give thanks to the Lord, for He is good! For His mercy endures forever.",
+    );
+    expect(normalizeVerseText(spaced)).toContain("the Lord, for");
+    expect(normalizeVerseText(spaced)).not.toContain("Lord ,");
+    expect(normalizeVerseText(NKJV_COPYRIGHT)).toContain("New King James Version");
+    expect(normalizeVerseText("Scripture from API.Bible")).toBe("Scripture from API.Bible");
+
+    const verses = versesFromContent(
+      [
+        { type: "text", text: "Oh, give thanks to the Lord", attrs: { verseId: "1CH.16.34" } },
+        { type: "text", text: ", for He is good! For His mercy endures forever.", attrs: { verseId: "1CH.16.34" } },
+      ],
+      { bookId: "1CH", chapter: 16, verseStart: 34, verseEnd: 34 },
+    );
+    expect(verses[0]?.text).toContain("the Lord, for");
+    expect(verses[0]?.text).not.toContain("Lord ,");
+    expect(verses[0]?.text).toBe("Oh, give thanks to the Lord, for He is good! For His mercy endures forever.");
+
+    const chronicles = findBook("1CH");
+    const obadiah = findBook("OBA");
+    const revelation = findBook("REV");
+    if (!chronicles || !obadiah || !revelation) throw new Error("missing canon book");
+    expect(chapterStep(chronicles, 1, -1)).toBeNull();
+    expect(chapterStep(chronicles, 1, 1)).toBe(2);
+    expect(chapterStep(chronicles, chronicles.chapterCount, 1)).toBeNull();
+    expect(chapterStep(chronicles, chronicles.chapterCount, -1)).toBe(chronicles.chapterCount - 1);
+    expect(chapterStep(obadiah, 1, -1)).toBeNull();
+    expect(chapterStep(obadiah, 1, 1)).toBeNull();
+    expect(chapterStep(revelation, revelation.chapterCount, 1)).toBeNull();
+    expect(revelation.chapterCount).toBe(22);
   });
 
   it("calls API.Bible on the server and keeps the key out of the result", async () => {

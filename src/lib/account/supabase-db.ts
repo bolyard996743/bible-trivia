@@ -54,21 +54,31 @@ export function createSupabasePlayerRepository(client: AccountClient | SupabaseC
     },
     async save(state: StoredState): Promise<void> {
       const profile = profileToRow(userId, state);
-      const saved = await db.from("profiles").upsert(profile);
-      if (saved.error && isMissingBadgeRetriesColumn(saved.error.message)) {
-        const withoutRetries: ProfileRow = { ...profile };
-        delete withoutRetries.badge_retries;
-        const retry = await db.from("profiles").upsert(withoutRetries);
-        if (retry.error) throw new Error(retry.error.message);
-      } else if (saved.error) {
-        throw new Error(saved.error.message);
-      }
-      const removed = await db.from("question_progress").delete().eq("user_id", userId);
-      if (removed.error) throw new Error(removed.error.message);
       const rows = questionsToRows(userId, state.progress);
-      if (rows.length === 0) return;
-      const written = await db.from("question_progress").upsert(rows);
-      if (written.error) throw new Error(written.error.message);
+      // Profile and question rows go out together. Deleting every question
+      // row first was an extra round trip and left the account empty until
+      // the insert finished. Upsert matches the primary key.
+      const profileWrite = (async () => {
+        const saved = await db.from("profiles").upsert(profile);
+        if (saved.error && isMissingBadgeRetriesColumn(saved.error.message)) {
+          const withoutRetries: ProfileRow = { ...profile };
+          delete withoutRetries.badge_retries;
+          const retry = await db.from("profiles").upsert(withoutRetries);
+          if (retry.error) throw new Error(retry.error.message);
+          return;
+        }
+        if (saved.error) throw new Error(saved.error.message);
+      })();
+      const questionWrite = (async () => {
+        if (rows.length === 0) {
+          const removed = await db.from("question_progress").delete().eq("user_id", userId);
+          if (removed.error) throw new Error(removed.error.message);
+          return;
+        }
+        const written = await db.from("question_progress").upsert(rows);
+        if (written.error) throw new Error(written.error.message);
+      })();
+      await Promise.all([profileWrite, questionWrite]);
     },
     async loadMarks(): Promise<VerseMark[]> {
       const result = await db.from("verse_marks").select("*").eq("user_id", userId);

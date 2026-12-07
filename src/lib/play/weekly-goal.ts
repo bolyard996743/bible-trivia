@@ -47,11 +47,20 @@ export function readWeeklyCount(storage: { getItem(key: string): string | null }
   }
 }
 
-/** Counts one answered question. A new Los Angeles week starts again at zero. */
+/** Regular path play counts. Placement and other sittings do not. */
+export type WeeklyGoalSource = "play" | "placement" | "other";
+
+export function countsTowardWeeklyGoal(source: WeeklyGoalSource): boolean {
+  return source === "play";
+}
+
+/** Counts one answered question from regular play. A new Los Angeles week starts again at zero. */
 export function recordAnsweredQuestion(
   storage: { getItem(key: string): string | null; setItem(key: string, value: string): void },
   now: Date,
+  source: WeeklyGoalSource = "play",
 ): number {
+  if (!countsTowardWeeklyGoal(source)) return readWeeklyCount(storage, now);
   try {
     const week = weeklyGoalWeek(now);
     const saved = parseWeekCount(storage.getItem(WEEKLY_GOAL_KEY));

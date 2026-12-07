@@ -41,7 +41,7 @@ vi.mock("@/components/FetchedPassage", () => ({
 }));
 
 import { BadgeEarnedBar } from "@/components/BadgeEarnedBar";
-import { QuestionSession } from "@/components/QuestionSession";
+import { CONTINUE_PENDING_MS, QuestionSession } from "@/components/QuestionSession";
 
 const lines: MascotLine[] = [
   {
@@ -270,6 +270,12 @@ describe("mis-tap guard", () => {
     expect(container.querySelector("[data-testid='ichthys-timer']")).toBeNull();
 
     clickTwice(container, "badge-miss-continue");
+    expect(onContinue).not.toHaveBeenCalled();
+    expect(button(container, "badge-miss-continue").textContent).toBe("Continuing…");
+    expect(button(container, "badge-miss-continue").getAttribute("aria-busy")).toBe("true");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(CONTINUE_PENDING_MS);
+    });
     expect(onContinue).toHaveBeenCalledTimes(1);
     expect(onContinue.mock.calls[0]?.[0]).toMatchObject({ firstAttemptCorrect: false, missCount: 1 });
   });
@@ -460,6 +466,13 @@ describe("correct-answer advance", () => {
     click(container, "choice-b");
     click(container, "continue-button");
     click(container, "continue-button");
+    expect(onContinue).not.toHaveBeenCalled();
+    expect(button(container, "continue-button").textContent).toBe("Continuing…");
+    expect(button(container, "continue-button").getAttribute("aria-busy")).toBe("true");
+    expect(button(container, "continue-button").disabled).toBe(true);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(CONTINUE_PENDING_MS);
+    });
     expect(onContinue).toHaveBeenCalledTimes(1);
 
     act(() => root?.unmount());

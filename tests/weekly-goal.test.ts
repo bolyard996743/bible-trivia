@@ -24,6 +24,7 @@ import { weekStartLosAngeles } from "@/lib/account/week";
 import {
   WEEKLY_GOAL,
   WEEKLY_GOAL_KEY,
+  countsTowardWeeklyGoal,
   goalFill,
   readWeeklyCount,
   recordAnsweredQuestion,
@@ -99,6 +100,52 @@ describe("weekly goal ring", () => {
     const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
     expect(reduced).toContain(".weekly-goal-ring circle");
     expect(reduced).toContain("transition: none");
+  });
+
+  it("counts regular play and leaves placement and other attempts at zero", async () => {
+    const storage = memory();
+    const now = new Date("2026-11-04T18:00:00.000Z");
+    expect(countsTowardWeeklyGoal("play")).toBe(true);
+    expect(countsTowardWeeklyGoal("placement")).toBe(false);
+    expect(countsTowardWeeklyGoal("other")).toBe(false);
+    expect(recordAnsweredQuestion(storage, now, "placement")).toBe(0);
+    expect(recordAnsweredQuestion(storage, now, "other")).toBe(0);
+    expect(readWeeklyCount(storage, now)).toBe(0);
+    expect(storage.getItem(WEEKLY_GOAL_KEY)).toBeNull();
+    expect(recordAnsweredQuestion(storage, now, "play")).toBe(1);
+    expect(readWeeklyCount(storage, now)).toBe(1);
+
+    vi.useFakeTimers();
+    const realStorage = window.localStorage;
+    const placed = memory();
+    Object.defineProperty(window, "localStorage", { configurable: true, value: placed });
+    try {
+      const view = mount(
+        createElement(QuestionSession, {
+          question: sampleQuestion(),
+          ageGroup: "adult",
+          mascot: "judah",
+          lines: [],
+          soundOn: false,
+          audioFiles: [],
+          goalSource: "placement",
+          onContinue: () => undefined,
+        }),
+      );
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(TAP_GUARD_MS);
+      });
+      const choice = view.querySelector('[data-testid="choice-a"]');
+      if (!(choice instanceof HTMLButtonElement)) throw new Error("missing choice");
+      act(() => {
+        choice.click();
+      });
+      expect(placed.getItem(WEEKLY_GOAL_KEY)).toBeNull();
+      expect(readWeeklyCount(placed, new Date())).toBe(0);
+    } finally {
+      Object.defineProperty(window, "localStorage", { configurable: true, value: realStorage });
+      vi.useRealTimers();
+    }
   });
 
   it("still submits the answer when storage throws", async () => {

@@ -4,6 +4,7 @@ import { DevotionActions } from "@/components/DevotionActions";
 import { FumsTrack } from "@/components/FumsTrack";
 import { ScriptureNotice } from "@/components/ScriptureNotice";
 import type { DailyDevotionView } from "@/lib/devotion/types";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 
 export function DailyDevotionCard({ devotion }: { devotion: DailyDevotionView }) {
   return (
@@ -37,7 +38,7 @@ export function DailyDevotionCard({ devotion }: { devotion: DailyDevotionView })
                 data-testid="devotion-verse"
                 className="font-serif text-[1.45rem] leading-snug break-words text-white min-[24rem]:text-[1.65rem] sm:text-3xl"
               >
-                {devotion.text}
+                {normalizeVerseText(devotion.text)}
               </blockquote>
             ) : (
               <p data-testid="devotion-fallback" className="text-lg text-white">

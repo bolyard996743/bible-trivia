@@ -32,12 +32,12 @@ function MusicNoteIcon() {
 export function SiteFooter() {
   return (
     <footer
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card pb-[max(0.35rem,env(safe-area-inset-bottom))]"
+      className="site-footer fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       data-testid="site-footer"
     >
       <nav
         aria-label="Footer"
-        className="mx-auto flex w-full max-w-3xl flex-nowrap items-center gap-2 px-2 [&>a]:shrink-0"
+        className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 px-2 [&>a]:shrink-0"
       >
         {FOOTER_LINKS.map((link) => (
           <Link

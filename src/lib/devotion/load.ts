@@ -1,5 +1,6 @@
 import "server-only";
 import { loadPassage } from "@/lib/bible/api-bible";
+import { normalizeVerseText } from "@/lib/bible/verse-text";
 import { parsePassageId } from "@/lib/bible/books";
 import { sharedScriptureCache, type ScriptureCache } from "@/lib/bible/scripture-cache";
 import { chicagoDateKey, devotionForDate, devotionImageAlt, devotionImageSrc } from "./catalog";
@@ -50,10 +51,12 @@ export async function loadDailyDevotion(now = new Date(), deps?: PassageDeps): P
     if (!parsed) return view;
     const result = await loadPassage(parsed.ref, deps ?? { cache: sharedScriptureCache() });
     if (!result.ok) return view;
-    const text = result.data.verses
-      .map((verse) => verse.text.trim())
-      .filter((verse) => verse.length > 0)
-      .join(" ");
+    const text = normalizeVerseText(
+      result.data.verses
+        .map((verse) => verse.text.trim())
+        .filter((verse) => verse.length > 0)
+        .join(" "),
+    );
     if (!text) return view;
     return {
       ...view,
