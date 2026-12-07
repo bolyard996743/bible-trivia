@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { AgeGate } from "@/components/AgeGate";
 import { BirthDatePrompt } from "@/components/BirthDatePrompt";
+import { ChristmasGarland } from "@/components/ChristmasDecor";
 import { MainNav } from "@/components/MainNav";
 import { SiteLogo } from "@/components/SiteLogo";
 import { ThemeSync } from "@/components/ThemeSync";
@@ -13,6 +14,8 @@ import { useAgeGate } from "@/lib/account/use-access";
 import { useProfile } from "@/lib/use-profile";
 import { savePlayerState } from "@/lib/account/repository";
 import { skipsAgeGate } from "@/lib/shell-routes";
+import { seasonFor } from "@/lib/season";
+import { useSeasonNow } from "@/lib/use-season";
 import { SiteFooter } from "@/components/SiteFooter";
 import { usePathname } from "next/navigation";
 
@@ -20,6 +23,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const { state, ready } = useProfile();
   const gate = useAgeGate();
   const pathname = usePathname();
+  const now = useSeasonNow();
+  const season = seasonFor(now);
   const openWithoutBirthday = skipsAgeGate(pathname || "/");
 
   function toggleSound() {
@@ -30,11 +35,12 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="shell-frame mx-auto flex min-h-screen w-full max-w-3xl min-w-0 flex-col px-4 pt-4 sm:px-6">
       <ThemeSync />
-      <header className="site-header mb-6 flex flex-nowrap items-center justify-between gap-3">
-        <Link href={state?.placementComplete ? "/home" : "/"} className="inline-flex min-w-0 items-center">
+      <header className="site-header relative mb-6 flex flex-nowrap items-center justify-between gap-3" data-season={season}>
+        <ChristmasGarland now={now} />
+        <Link href={state?.placementComplete ? "/home" : "/"} className="relative z-10 inline-flex min-w-0 items-center">
           <SiteLogo />
         </Link>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="relative z-10 flex shrink-0 items-center gap-2">
           {ready && state ? (
             <button
               type="button"
