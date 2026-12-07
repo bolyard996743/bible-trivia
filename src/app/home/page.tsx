@@ -1,11 +1,13 @@
 import { DailyDevotionCard } from "@/components/DailyDevotionCard";
 import { HomeClient } from "@/components/HomeClient";
+import { SongOfWeekCard } from "@/components/SongOfWeekCard";
 import { VerseChallengeCard } from "@/components/VerseChallengeCard";
 import { questionsForDisplay } from "@/lib/bible/present";
 import { loadChristmasVerse } from "@/lib/christmas-verse";
 import { loadCatalog } from "@/lib/content/load";
 import { loadDailyDevotion } from "@/lib/devotion/load";
 import { dateFromSeasonParam } from "@/lib/season";
+import { selectSongOfWeek } from "@/lib/song/select";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -19,11 +21,13 @@ export default async function HomePage({
   const account = Array.isArray(params.account) ? params.account[0] : params.account;
   const asOf = Array.isArray(params.asOf) ? params.asOf[0] : params.asOf;
   const now = dateFromSeasonParam(asOf) ?? new Date();
+  const song = selectSongOfWeek(now);
   const catalog = loadCatalog();
   const [devotion, verse] = await Promise.all([loadDailyDevotion(), loadChristmasVerse(now)]);
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <DailyDevotionCard devotion={devotion} />
+      <SongOfWeekCard song={song} />
       <VerseChallengeCard />
       <HomeClient
         questions={questionsForDisplay(catalog.questions)}

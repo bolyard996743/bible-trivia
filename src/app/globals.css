@@ -1064,3 +1064,31 @@ button.delete-account {
     animation: badge-fade 180ms ease both;
   }
 }
+
+/* Spotify's player needs about 340px before the title stays whole. Narrow phones scale that layout down so it fits. */
+.song-embed {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 100%;
+}
+
+.song-embed iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+}
+
+@container (max-width: 339px) {
+  .song-embed-scale {
+    height: calc(152 * 100cqi / 340);
+    overflow: hidden;
+  }
+
+  .song-embed iframe {
+    width: 340px;
+    max-width: none;
+    transform: scale(calc(100cqi / 340px));
+    transform-origin: top left;
+  }
+}
