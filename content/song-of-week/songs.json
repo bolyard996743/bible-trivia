@@ -1,0 +1,3769 @@
+{
+  "artist": "Bolyard Garage",
+  "generated": "2026-12-06",
+  "sources": "Verbatim Suno lyric sheets in /workspace/song-bible-map/lyrics (exported from Chris's Suno page); Spotify IDs from public album/track pages on open.spotify.com, confirmed by page title or oEmbed title match.",
+  "kindLegend": {
+    "Q": "quoted/near-quote",
+    "R": "retells/alludes",
+    "M": "quoted/near-quote + retells/alludes"
+  },
+  "songs": [
+    {
+      "title": "4 in the Fire (Daniel)",
+      "book": "Daniel",
+      "mainPassage": "Daniel 2–3; 5–7; 12:4",
+      "storySummary": "Stories from Daniel: the three friends in the furnace with a fourth figure, the writing on the wall, Daniel in the lions' den, and the visions of beasts and an everlasting kingdom.",
+      "sections": [
+        {
+          "name": "Part 1 (Daniel 3)",
+          "lyricExcerpt": "The king said, \"Bow to the image I made, or into the fire you fly!\" / But the king looked down and started to shake, 'cause he suddenly counted four!",
+          "references": [
+            "Daniel 3:1–7",
+            "Daniel 3:16–18",
+            "Daniel 3:19–27"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus (Daniel 5)",
+          "lyricExcerpt": "Mene, Mene, Tekel, Upharsin! / The hand is writing on the palace wall!",
+          "references": [
+            "Daniel 5:5",
+            "Daniel 5:25–28",
+            "Daniel 5:30"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 2 (Daniel 6)",
+          "lyricExcerpt": "But the exile opened his window wide / The angel came and he shut their mouths",
+          "references": [
+            "Daniel 6:7–10",
+            "Daniel 6:16–23"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Part 3 (visions)",
+          "lyricExcerpt": "I saw the four winds churning the sea... / Then I saw a stone that was cut without hands!",
+          "references": [
+            "Daniel 7:2–7",
+            "Daniel 7:9–14",
+            "Daniel 2:34–35",
+            "Daniel 2:44–45"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Seal up the book!",
+          "references": [
+            "Daniel 12:4"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand; release not confirmed.",
+      "notes": "The 'stone cut without hands' is Daniel 2 (Nebuchadnezzar's dream), not Daniel 7. Sheet blends them.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "A Grateful Christian Son",
+      "book": "(no single book)",
+      "mainPassage": "No single passage. Themes: Ephesians 2:8–9; Hebrews 6:19; Matthew 5:14–16",
+      "storySummary": "A country-road song of gratitude: a believer taught by his father, trusting God through the road's highs and lows.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Taught by my daddy, got it by the word",
+          "references": [
+            "Proverbs 22:6",
+            "2 Timothy 1:5",
+            "2 Timothy 3:14–15"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "I'm just a small town sinner saved by grace",
+          "references": [
+            "Ephesians 2:8–9",
+            "Romans 5:8"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "But I find all my riches when I speak His holy name / I'm carrying a light that's always gonna shine",
+          "references": [
+            "Mark 8:36",
+            "Matthew 5:14–16"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "He's the anchor in the storm",
+          "references": [
+            "Hebrews 6:19",
+            "Psalm 18:2"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Walking in the light",
+          "references": [
+            "1 John 1:7"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "May not be released yet (Apple Music single exists 2026-03-27; Spotify link not on hand).",
+      "notes": "Not Scripture-based; themes only.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Be Strong (Joshua)",
+      "book": "Joshua",
+      "mainPassage": "Joshua 1; 3–6; 10:12–13; 24:14–15",
+      "storySummary": "After Moses dies, Joshua leads Israel across the Jordan, meets the Commander of the Lord's army, and Jericho falls. The sun stands still at Gibeon. Joshua calls the people to choose whom they will serve.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "The old man died up on the mountain, now the staff is in my hand / The priests stepped out in the muddy water, and the river split in two",
+          "references": [
+            "Joshua 1:1–2",
+            "Joshua 3:14–17",
+            "Joshua 5:9–12"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, be strong! Be courageous! Don't you turn to the left or right!",
+          "references": [
+            "Joshua 1:6–9",
+            "Joshua 1:7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Met a Man outside of Jericho with a drawn sword in His hand / We marched around those city walls six days in the desert heat",
+          "references": [
+            "Joshua 5:13–15",
+            "Joshua 6:3–5",
+            "Joshua 6:15–20"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I told the sun, \"Stand still over Gibeon!\" / Throw away the idols your fathers served on the other side of the lake!",
+          "references": [
+            "Joshua 10:12–13",
+            "Joshua 24:14–15"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Choose this day who you're gonna serve! As for me and my house... / We will serve the Lord!",
+          "references": [
+            "Joshua 24:15"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/05KwlvBp1lOQzfA8WRzJeI",
+      "status": "Released on Spotify as a single (Jul 31, 2026). The Suno sheet has no line breaks; sections were divided by the labeled tags in the file.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Belly of the Deep (Jonah)",
+      "book": "Jonah",
+      "mainPassage": "Jonah 1–4",
+      "storySummary": "Jonah runs from God's call to Nineveh, is thrown overboard in a storm, swallowed by a great fish, prays, and is delivered. Nineveh repents. Jonah is angry at God's mercy and learns compassion from a withered plant.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "The word came softly in the wind, \"To Nineveh you'll go,\" / But I was just a frightened man, and so I answered \"No.\"",
+          "references": [
+            "Jonah 1:1–3",
+            "Jonah 1:4–7"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "So heave me over, haul away, and let the waters roll!",
+          "references": [
+            "Jonah 1:11–15",
+            "Jonah 2:3–6"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The great leviathan came up, and swallowed me alive, / Three days of weeping in the dark",
+          "references": [
+            "Jonah 1:17",
+            "Jonah 2:1–10",
+            "Jonah 3:1–10"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "He grew a vine to shade my head, then let it fade and die",
+          "references": [
+            "Jonah 4:5–11"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "A hundred and twenty thousand souls... / And many cattle, too.",
+          "references": [
+            "Jonah 4:11"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3siYFsYgO5XjcMspqoNoC3",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Lyric says 'great leviathan'; the Bible says 'great fish' (Jonah 1:17). Study can explain.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Bloody Wheel (Judges)",
+      "book": "Judges",
+      "mainPassage": "Judges 2:11–19; 6–7; 15–16; 21:25",
+      "storySummary": "Israel forgets the Lord, falls under its enemies, cries out, and is rescued, then forgets again. Gideon, Samson, and other judges appear, and the book closes with everyone doing what is right in their own eyes.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "We forgot the River Jordan, we forgot the parting sea / Now the Midianite is riding and the Philistine is near",
+          "references": [
+            "Judges 2:10–19",
+            "Judges 6:1–6",
+            "Judges 13:1"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Round and round the bloody wheel goes / When everybody does what's right in their own eyes.",
+          "references": [
+            "Judges 2:18–19",
+            "Judges 21:25",
+            "Judges 17:6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Send a man with a fleece, send a man with a horn / Got jawbones swinging and the temple coming down",
+          "references": [
+            "Judges 6:36–40",
+            "Judges 7:16–22",
+            "Judges 15:15–17",
+            "Judges 16:29–30"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "But the peace don't last, and the memory fades",
+          "references": [
+            "Judges 2:18–19",
+            "Judges 8:33–34"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "In their own eyes.",
+          "references": [
+            "Judges 21:25"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/4hfbFcqEn9SpLQVUeJH2sG",
+      "status": "Released on Spotify EP The Shepherd's Crown (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Carried the Day (Romans)",
+      "book": "Romans",
+      "mainPassage": "Romans 3:9–26; 5:6–11; 7:14–25; 8:1–39; 12:1–2",
+      "storySummary": "All have sinned and cannot earn righteousness; God justifies freely through Christ's blood; the believer struggles with sin but there is now no condemnation; nothing can separate us from God's love.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "There is no one righteous, no, not even one / We've all fallen short of the glory",
+          "references": [
+            "Romans 3:10",
+            "Romans 3:23",
+            "Romans 1:25",
+            "Romans 6:23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "We are justified freely by the grace of the King / While we were still sinners",
+          "references": [
+            "Romans 3:24",
+            "Romans 5:8",
+            "Romans 5:9",
+            "Romans 6:23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Oh, wretched man that I am in the fight! / If the Maker is for us, then who can be against?",
+          "references": [
+            "Romans 7:15–24",
+            "Romans 8:1–2",
+            "Romans 8:31",
+            "Ephesians 2:14 (the wall)"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "For I am convinced... that neither death nor life...",
+          "references": [
+            "Romans 8:38–39"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Offer your bodies. / As a living sacrifice.",
+          "references": [
+            "Romans 12:1–2"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/6D51hn1BSizrxQ3Dpm1zlt",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026). This is the newer listing; use this URL for the embed.",
+      "notes": "Heaviest 'quote' density of the catalog, a good doctrine week.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Charge It to My Ledger (Philemon)",
+      "book": "Philemon",
+      "mainPassage": "Philemon 1–25",
+      "storySummary": "Paul asks Philemon to take back his runaway servant Onesimus as a brother and puts any debt on Paul's account.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I always thank my God when I remember you in prayer / Onesimus the runaway",
+          "references": [
+            "Philemon 4–5",
+            "Philemon 8–11"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Don't take him as a slave, take a brother in the Lord! / Just write it on my ledger, man, and charge it up to me!",
+          "references": [
+            "Philemon 15–17",
+            "Philemon 16",
+            "Philemon 18–19"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "I would have gladly kept him here to serve me in the chains / Perhaps the reason he was gone and separated for a while",
+          "references": [
+            "Philemon 13–15"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I know that you will do even more than what I ask... / Refresh my heavy heart in Christ",
+          "references": [
+            "Philemon 21",
+            "Philemon 20",
+            "Philemon 22"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/454VmhRq8N4LlHqEjzHGxQ",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "Final chorus on the sheet cuts off after 'So'. Chris may want to check the sheet.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Chariot of Ashes (Kings 2)",
+      "book": "2 Kings",
+      "mainPassage": "2 Kings 2; 17; 22–25",
+      "storySummary": "Elijah is taken up in a whirlwind and Elisha takes his mantle. Despite prophets and a few good kings (Hezekiah, Josiah), Israel and Judah keep sliding into idolatry; Assyria and then Babylon take the people into exile.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "It started with a whirlwind and a chariot of fire",
+          "references": [
+            "2 Kings 2:1–14",
+            "2 Kings 17:7–18"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Now the Assyrian arrows are blocking the sun / And the Babylon marching has already begun",
+          "references": [
+            "2 Kings 17:5–6",
+            "2 Kings 24:10–16",
+            "2 Kings 25:13–17"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Hezekiah prayed to heaven, bought 'em fifteen extra years / Josiah found the Book of Law",
+          "references": [
+            "2 Kings 20:1–6",
+            "2 Kings 22:8–20",
+            "2 Kings 21:1–16",
+            "2 Kings 25:1–7"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Seventy years by the river we'll weep",
+          "references": [
+            "2 Kings 25:7, 11",
+            "Jeremiah 25:11–12",
+            "Psalm 137:1"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "We're walking away.",
+          "references": [
+            "2 Kings 25:21"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/42c88xrsL27NHTSfE32GKL",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Good sequel to Fire on the Mountain. Wide sweep of history, so a heavier study than Jonah or Ruth.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Chasing after the Wind (Ecclesiastes)",
+      "book": "Ecclesiastes",
+      "mainPassage": "Ecclesiastes 1–3; 12:13–14",
+      "storySummary": "The Preacher tests pleasure, wealth, and wisdom 'under the sun' and finds them empty without God; there is a season for everything; the conclusion is to fear God and keep His commandments.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "The wind blows south and it turns to the north / All the rivers run right into the sea",
+          "references": [
+            "Ecclesiastes 1:2–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, it’s all just a chasing after the wind! / But the wise man dies just the same as the fool",
+          "references": [
+            "Ecclesiastes 1:14",
+            "Ecclesiastes 2:4–8",
+            "Ecclesiastes 2:14–16",
+            "Ecclesiastes 1:2"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The more that you know, the more that you grieve / You leave all your labor to a stranger behind",
+          "references": [
+            "Ecclesiastes 1:13–18",
+            "Ecclesiastes 2:1–2",
+            "Ecclesiastes 2:18–21"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "There is a season for everything under the sky... / A time to be born, and a time to die...",
+          "references": [
+            "Ecclesiastes 3:1–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Here is the end of the matter. / Fear the Maker. Keep the commands.",
+          "references": [
+            "Ecclesiastes 12:13–14"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3cu44Cs8SuRHCK6w2u0z98",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Outro line on the sheet breaks off mid-phrase ('It's the whole duty of'); that matches Eccl 12:13.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Children of the Day (1&2 Thessalonians)",
+      "book": "1 & 2 Thessalonians",
+      "mainPassage": "1 Thessalonians 4:13–5:11; 2 Thessalonians 2:1–12; 3:6–10",
+      "storySummary": "Paul comforts believers about those who have died, describes the Lord's return, warns about the man of lawlessness, and encourages them to stay awake and work.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I don't want you to be ignorant about the ones who sleep / It's coming like a thief into the middle of the night",
+          "references": [
+            "1 Thessalonians 4:13–14",
+            "1 Thessalonians 5:1–3"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, the Lord Himself will come down from the heavens with a shout! / Then we who are still living will be caught up in the clouds",
+          "references": [
+            "1 Thessalonians 4:16–17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "That Day won't come until the heavy rebel takes his seat / And if a man refuses work, don't let him eat",
+          "references": [
+            "2 Thessalonians 2:1–4",
+            "2 Thessalonians 2:8",
+            "2 Thessalonians 3:10"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "But you are not in darkness, you are children of the day...",
+          "references": [
+            "1 Thessalonians 5:4–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Therefore encourage one another. / Build each other up.",
+          "references": [
+            "1 Thessalonians 5:11"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/4OAcvTeXK3F5PsGkGSdpCb",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Climbing the Watchtower (Habakkuk)",
+      "book": "Habakkuk",
+      "mainPassage": "Habakkuk 1–3",
+      "storySummary": "Habakkuk asks why God allows violence and why He would use Babylon (the Chaldeans) as His tool. God says to wait for the vision; the righteous live by faith. The prophet ends in joy even if everything fails.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "How long, O Maker, must I cry out for Your ear? / I'm raising up the Chaldeans",
+          "references": [
+            "Habakkuk 1:2–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Are You not from everlasting, my Holy and my True? / I’m climbing up the watchtower, I’m standing on the post",
+          "references": [
+            "Habakkuk 1:12–17",
+            "Habakkuk 2:1"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Write the vision down, carve it plain upon the stone / The righteous live by faith",
+          "references": [
+            "Habakkuk 2:2–4",
+            "Habakkuk 2:5–8",
+            "Habakkuk 2:20"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Even though the fig tree doesn't blossom...",
+          "references": [
+            "Habakkuk 3:17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Final Chorus",
+          "lyricExcerpt": "Yet I will rejoice in the Maker of my soul! / He makes my feet like the deer upon the height",
+          "references": [
+            "Habakkuk 3:18–19"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/36uJmVxS7Nzr9rIhs0Dfic",
+      "status": "Released on Spotify.",
+      "notes": "Strong candidate for a faith-through-hard-times week.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Come on Home (Hosea)",
+      "book": "Hosea",
+      "mainPassage": "Hosea 1–3; 11",
+      "storySummary": "God tells Hosea to marry Gomer, who leaves him for other lovers. Hosea buys her back, a picture of God's faithful love for unfaithful Israel.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Said, \"Go and take a wife who isn't gonna treat you right. / \"Not Loved\" and \"Not My People,",
+          "references": [
+            "Hosea 1:2–9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "But the valley of your trouble is a door of hope to me",
+          "references": [
+            "Hosea 2:2–13",
+            "Hosea 2:14–15"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "So I walked up to the auction and I stared into the crowd / And I bought my own wife back",
+          "references": [
+            "Hosea 2:5–7",
+            "Hosea 3:1–3"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Fifteen shekels of silver... a homer and a half of grain... / I will betroth you in my faithfulness",
+          "references": [
+            "Hosea 3:2",
+            "Hosea 2:19–20"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "You are my people. / And I am your God.",
+          "references": [
+            "Hosea 2:23"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2VvZikZupXaXsI6HGqX73p",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "Mature theme (unfaithful spouse); fine in Scripture, tell it gently for kids.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Consider Your Ways (Haggi)",
+      "book": "Haggai",
+      "mainPassage": "Haggai 1–2",
+      "storySummary": "The returned exiles neglect rebuilding the temple while building their own homes. Haggai tells them to consider their ways; they start building and God promises greater glory and peace.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "You say the time hasn't come to build the Maker's place / But the bag is full of holes",
+          "references": [
+            "Haggai 1:2–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Consider your ways! / Go up to the mountain and bring the timber down!",
+          "references": [
+            "Haggai 1:5",
+            "Haggai 1:7–8",
+            "Haggai 1:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Zerubbabel the governor, and Joshua the priest / My Spirit is among you",
+          "references": [
+            "Haggai 2:2–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "In a little while, I'm gonna shake the heavens and the earth... / the glory of this present house will be greater than before!",
+          "references": [
+            "Haggai 2:6–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "I will make you like a signet ring.",
+          "references": [
+            "Haggai 2:23"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3YGFV7JYcaXIVl7sVqLSaM",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Count em up. (Numbers)",
+      "book": "Numbers",
+      "mainPassage": "Numbers 1; 11; 13–14; 20:7–12; 21:8–9",
+      "storySummary": "Israel is counted and marches from Sinai, then complains, fears the giants, and wanders forty years. Moses strikes the rock; the bronze serpent is lifted up; a new generation will enter the land.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Count ‘em up by the tribe, count ‘em up by the name / Crying for the garlic and the onions we left behind",
+          "references": [
+            "Numbers 1:1–3",
+            "Numbers 10:11–12",
+            "Numbers 11:4–6",
+            "Numbers 20:11"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "We’re walking in circles beneath a brazen sky / Forty long years just watching the days go by",
+          "references": [
+            "Numbers 14:33–34",
+            "Numbers 13:31–33"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Sent twelve spies across the river to see / Only Caleb and Joshua keeping the faith alive.",
+          "references": [
+            "Numbers 13:23–33",
+            "Numbers 14:6–10",
+            "Numbers 14:28–35"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Moses hit the rock when he should’ve just spoke / Look up at the bronze serpent when the vipers bite",
+          "references": [
+            "Numbers 20:7–12",
+            "Numbers 21:6–9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Just walking in circles. / Forty years of circles.",
+          "references": [
+            "Numbers 14:33–34"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2B7GdlO9CWMucPVtKVCaDl",
+      "status": "Released on Spotify EP Written in the Dust (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Faith and the Fire (James)",
+      "book": "James",
+      "mainPassage": "James 1–5",
+      "storySummary": "James calls believers to count trials as joy, be doers of the word, and show living faith by works. He warns about the tongue, about empty religion, and about the rich, and he calls the church to draw near to God.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Count it joy, my brothers, when the floor begins to break / But don't you be the fool who sees his face inside the glass",
+          "references": [
+            "James 1:2–4",
+            "James 1:23–24",
+            "James 2:15–16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, faith without the works is just a corpse inside a shroud / The demons know the Name of God—they’re trembling in their skin",
+          "references": [
+            "James 2:17",
+            "James 2:19",
+            "James 2:13"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Look at the bit inside the mouth, the rudder in the gale / That little tongue’s a fire, boy, it’s poison in the well",
+          "references": [
+            "James 3:3–8",
+            "James 3:9–12",
+            "James 3:17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Come now, you rich men… go and weep for what you’ve sold / Draw near to the Father! And He’ll draw near to you!",
+          "references": [
+            "James 5:1–4",
+            "James 4:8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Be doers of the Word. / Not hearers only.",
+          "references": [
+            "James 1:22",
+            "James 5:16"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/5wfxr6MCRUg600c41bonAI",
+      "status": "Released on Spotify as a single (Jun 26, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Falling From Sela (Obahdia)",
+      "book": "Obadiah",
+      "mainPassage": "Obadiah 1–21",
+      "storySummary": "Edom, proud in its rocky strongholds, gloated and joined in when Jerusalem fell. God says Edom will be brought down and Israel restored.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "You built your nest high on starry, jagged rock / You laughed when Jacob took the beating in the rain",
+          "references": [
+            "Obadiah 3–4",
+            "Obadiah 10–14"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, Edom, you are falling from the clefts of Sela's stone! / As you have done to others, it'll be done to you alone",
+          "references": [
+            "Obadiah 3",
+            "Obadiah 5–7",
+            "Obadiah 15"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "You blocked the road at the crossroads, cut the runners off / Every wise man in the mountains is gonna lose his head",
+          "references": [
+            "Obadiah 7–9",
+            "Obadiah 12–14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Jacob is a fire, Joseph is a flame / Esau is the stubble",
+          "references": [
+            "Obadiah 18",
+            "Obadiah 21"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "The kingdom is His.",
+          "references": [
+            "Obadiah 21"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2Wr0JJPHQZctc57F4LiIYj",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Finger on Stone (Deuteronomy)",
+      "book": "Deuteronomy",
+      "mainPassage": "Deuteronomy 29–31; 32:48–52; 30:15–20; 8:2–4",
+      "storySummary": "Moses, on the banks of the Jordan, tells a new generation to choose life, keep the covenant, and be strong. He climbs Mount Nebo and looks at the land he will not enter.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Here we stand on the banks of the Jordan / Written by His finger on the stone.",
+          "references": [
+            "Deuteronomy 1:1–3",
+            "Deuteronomy 9:10",
+            "Exodus 31:18"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "I have set before you life, I have set before you death / Choose life, my children, so your days are long",
+          "references": [
+            "Deuteronomy 30:15–20",
+            "Deuteronomy 6:5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Joshua, step up and take the mantle / Be strong, be brave, and don't you be afraid / Your clothes ain't worn out, your shoes are still brand new",
+          "references": [
+            "Deuteronomy 31:7–8",
+            "Deuteronomy 31:23",
+            "Deuteronomy 8:4",
+            "Deuteronomy 1:31"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I'm climbing up Mount Nebo to look across the plains / I ain't crossing over, but my heart is at peace",
+          "references": [
+            "Deuteronomy 32:48–52",
+            "Deuteronomy 34:1–5"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Choose life.",
+          "references": [
+            "Deuteronomy 30:19"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/7K0m2uL4Uad9o7uoUHDEwm",
+      "status": "Released on Spotify EP Written in the Dust (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Fire on the Mountain (Kings 1)",
+      "book": "1 Kings",
+      "mainPassage": "1 Kings 11–18 (centerpiece: 1 Kings 18:17–39)",
+      "storySummary": "Solomon's divided heart (idols and foreign wives) leads God to tear the kingdom in two under Rehoboam and Jeroboam. Evil kings follow, then Ahab and Jezebel. Elijah calls Israel to Mount Carmel to choose between the LORD and Baal; Baal's 450 prophets fail, Elijah drenches the altar, and the LORD answers by fire.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Solomon built a house of cedar and gold",
+          "references": [
+            "1 Kings 6–7",
+            "1 Kings 11:1–8",
+            "1 Kings 11:9–13",
+            "1 Kings 11:26–40"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Tear it down the middle / Cut the nation in two",
+          "references": [
+            "1 Kings 11:11–13",
+            "1 Kings 12:16–20",
+            "1 Kings 16:29–33",
+            "1 Kings 18:38"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Elijah said meet me up on Carmel's peak / Four hundred fifty prophets dance around the wood",
+          "references": [
+            "1 Kings 16:29–33",
+            "1 Kings 18:19–29"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Elijah said pour the water on the sacrifice do it three times",
+          "references": [
+            "1 Kings 18:30–37"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Fire falling down / Look at Ahab run",
+          "references": [
+            "1 Kings 18:38",
+            "1 Kings 18:44–46"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/5uWPYpCCO78N1ud8jDBJBa",
+      "status": "Released (Apple + Spotify). Official lyric video on YouTube.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Fragile Jars of Clay(2nd Corinthians)",
+      "book": "2 Corinthians",
+      "mainPassage": "2 Corinthians 1:3–11; 4:7–16; 11:23–28; 12:7–10",
+      "storySummary": "Paul writes from weakness: crushed in Asia, a treasure in jars of clay, a list of sufferings, and a thorn in the flesh. The Lord's answer is, 'My grace is sufficient for you.'",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I wrote to you in sorrow, I wrote to you in tears / But the Father of compassion, the God of all relief",
+          "references": [
+            "2 Corinthians 2:4",
+            "2 Corinthians 1:8–10",
+            "2 Corinthians 1:3–4"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "'Cause we hold this heavy treasure in fragile jars of clay! / We are hard-pressed on every side, but not crushed to the dust",
+          "references": [
+            "2 Corinthians 4:7–10"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Five times I took the lashes, three times I caught the rod / I was shipwrecked on the ocean for the gospel of my God",
+          "references": [
+            "2 Corinthians 11:23–28",
+            "2 Corinthians 4:16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "A thorn inside the flesh was given, sharp and deep and keen... / \"My grace is sufficient for you... My power is perfect in the weak!\"",
+          "references": [
+            "2 Corinthians 12:7–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "When I am weak. / Then I am truly strong.",
+          "references": [
+            "2 Corinthians 12:10"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/7mOJqDCM4EZCbL2GbRWrYs",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026). Suno title has no space before the parenthesis.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "God is Love (John1,2,3 & Jude)",
+      "book": "1 John & Jude",
+      "mainPassage": "1 John 1–5; Jude 12–25",
+      "storySummary": "Walk in the light, confess sin, God's love, love one another, beware of false teachers, and keep yourselves in God's love.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "That which was from the very start / If we claim we have no sin",
+          "references": [
+            "1 John 1:1–5",
+            "1 John 1:8–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Look at the love! Look at the grace! / GOD IS LOVE! Stand in the light! / LOVE IS LIFE! Cast out the fear!",
+          "references": [
+            "1 John 3:1",
+            "1 John 4:8, 16",
+            "1 John 4:18",
+            "1 John 3:18"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3 (Jude)",
+          "lyricExcerpt": "Jude warned us 'bout the sneak attack / Snatch your brothers right out of the fire",
+          "references": [
+            "Jude 12–13",
+            "Jude 20–23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 4",
+          "lyricExcerpt": "To the One who keeps us from the fall! / Keep from the idols!",
+          "references": [
+            "Jude 24–25",
+            "1 John 5:21"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "Little from 2 and 3 John appears in the lyrics.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Healing in His Hands (Luke)",
+      "book": "Luke",
+      "mainPassage": "Luke 2; 4:18; 5:31–32; 10:25–37; 15; 19:1–10; 23:32–43; 24:13–35",
+      "storySummary": "A walk through Luke's Gospel: the birth announced to shepherds, Jesus seeking the lost (lost sheep, Good Samaritan, prodigal son), Zacchaeus and the sinful woman, forgiveness from the cross, and the Emmaus road.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I looked into the history right from the very start / To write it down for you, my friend",
+          "references": [
+            "Luke 1:1–4",
+            "Luke 2:7–14",
+            "Luke 5:31–32"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "He’s leaving the ninety-nine to see what He can find / He’s bringing the good news to the poor and sight unto the blind",
+          "references": [
+            "Luke 15:3–7",
+            "Luke 4:18",
+            "Luke 15:1–2",
+            "Luke 9:51"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The priest and Levite walked away / And a younger son who took the wealth and wasted every dime",
+          "references": [
+            "Luke 10:25–37",
+            "Luke 15:11–32"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Zacchaeus in the sycamore tree / Said, \"Father, please forgive them, they don't know what they do!\"",
+          "references": [
+            "Luke 19:1–10",
+            "Luke 7:36–50",
+            "Luke 23:34",
+            "Luke 23:43"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Did not our hearts burn within us?",
+          "references": [
+            "Luke 24:13–35 (v. 32)"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/1ETOGQZtFW85F6YrEtm2Hl",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Sheet spells 'Shepard' (shepherd). Christmas-week fit via Luke 2.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Heavy is the Broken Crown (Samuel 2)",
+      "book": "2 Samuel",
+      "mainPassage": "2 Samuel 5–7; 11–12; 15–18; Psalm 51",
+      "storySummary": "David unites the tribes, brings up the ark, and is promised an everlasting house. Then he sins with Bathsheba, Nathan confronts him, and the sword does not leave his house. Absalom's revolt breaks the father's heart.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "The shepherd took the crown and he united all the tribes / He danced before the Ark while the trumpets blew so loud",
+          "references": [
+            "2 Samuel 5:1–3",
+            "2 Samuel 5:7–9",
+            "2 Samuel 6:14–15",
+            "2 Samuel 7:11–16"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "When you're staring from the rooftop at the choices that you make / Put an arrow through a loyal man and shattered his own heart",
+          "references": [
+            "2 Samuel 11:2–17"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Saw a beauty in the water, let the devil in his head / 'Til the prophet Nathan walked right up and pointed at the throne.",
+          "references": [
+            "2 Samuel 11:1–15",
+            "2 Samuel 12:1–7"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Have mercy on me, Lord, wash away my bloody stain / Create in me a clean heart, let me feel the joy again",
+          "references": [
+            "Psalm 51:1–11",
+            "2 Samuel 12:10–11",
+            "2 Samuel 18:33"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Wash me in the water. / Have mercy on the king.",
+          "references": [
+            "Psalm 51:1–2",
+            "Psalm 51:7"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3V6naruRtzwjANboetiOHY",
+      "status": "Released on Spotify EP The Shepherd's Crown (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Here am I, Send Me (Isaiah)",
+      "book": "Isaiah",
+      "mainPassage": "Isaiah 6:1–8; 9:2–7; 40:28–31; 53:2–5; 11:6",
+      "storySummary": "Isaiah sees the LORD in the temple, is cleansed, and answers 'Here am I, send me.' The song then travels through Isaiah's promises of the coming child, the suffering servant, renewed strength, and peace.",
+      "sections": [
+        {
+          "name": "Part 1 (the call)",
+          "lyricExcerpt": "In the year King Uzziah died, I saw the Lord on the throne, / And I whispered, \"Here am I, send me! Here am I, send me!\"",
+          "references": [
+            "Isaiah 6:1–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus (unlabeled)",
+          "lyricExcerpt": "Singing Holy, Holy, Holy is the Lord of the angel host, / To eyes that will not see and ears that haven't heard.",
+          "references": [
+            "Isaiah 6:3",
+            "Isaiah 6:9–10"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3 (the child)",
+          "lyricExcerpt": "The people walking in darkness have seen a blinding light, / A Wonderful Counselor, a Mighty God, a Prince of endless peace",
+          "references": [
+            "Isaiah 9:2",
+            "Isaiah 9:6–7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 4 (the servant)",
+          "lyricExcerpt": "He was pierced for our transgressions, crushed for all our sin,",
+          "references": [
+            "Isaiah 53:2–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 5 (strength)",
+          "lyricExcerpt": "Have you not known? Have you not heard? / Those who wait upon the Lord will rise on wings—",
+          "references": [
+            "Isaiah 40:28–31"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Mount up with wings like eagles! / The wolf will live with the lamb...",
+          "references": [
+            "Isaiah 40:31",
+            "Isaiah 11:6"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "Sheet says 'Who will go for Me?'; NKJV Isaiah 6:8 reads 'Who will go for Us?'",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Hold Back the Water (Exodus)",
+      "book": "Exodus",
+      "mainPassage": "Exodus 1–16; 19–20; 32",
+      "storySummary": "Israel's slavery in Egypt, Moses at the burning bush, the plagues and the Passover, the Red Sea, manna in the wilderness, the golden calf, and the law on the mountain.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Four hundred years in the mud and the clay / Then a fire in the bush on a mountain so high",
+          "references": [
+            "Exodus 1:11–14",
+            "Exodus 12:40–41",
+            "Exodus 3:2–5",
+            "Exodus 3:10–14",
+            "Exodus 4:17"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Hold back the water, roll back the tide! / There's a pillar of fire gonna be our guide",
+          "references": [
+            "Exodus 14:21–22",
+            "Exodus 13:21–22",
+            "Exodus 3:14",
+            "Exodus 7:20–21"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Frogs in the bed and locusts in the wheat / Death in the doorway, blood on the street / Got manna in the morning, quail in the night",
+          "references": [
+            "Exodus 8:3–6",
+            "Exodus 10:12–15",
+            "Exodus 12:23",
+            "Exodus 14:23–28",
+            "Exodus 16:13–15"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Trading the glory for a calf made of gold / Thunder on the mountain and writing on the stone",
+          "references": [
+            "Exodus 32:1–8",
+            "Exodus 19:16–19",
+            "Exodus 31:18",
+            "Exodus 16:35"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Out of Egypt!",
+          "references": [
+            "Exodus 20:2"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/1xiMtizSPVJBw3xpjhrR4N",
+      "status": "Released on Spotify EP Written in the Dust (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "In My Side Car",
+      "book": "(instrumental)",
+      "mainPassage": "No lyrics",
+      "storySummary": "The Suno sheet lists this as an instrumental (style notes only).",
+      "sections": [],
+      "spotifyUrl": null,
+      "status": "May not be released yet (Apple single 2026-05-22). Instrumental.",
+      "notes": "No lyrics to map.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Jesus Is The Greater (Hebrews)",
+      "book": "Hebrews",
+      "mainPassage": "Hebrews 1; 3–4; 7–13",
+      "storySummary": "Jesus is greater than prophets, angels, Moses, and the old priesthood; He is the perfect High Priest; we are to run with faith like the heroes of Hebrews 11.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "In the ancient days the Maker spoke through prophets in the land, / The radiance of glory and the image of His face",
+          "references": [
+            "Hebrews 1:1–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, Jesus is the Greater! The High Priest of the soul! / The blood of goats and bulls could never pay the heavy price!",
+          "references": [
+            "Hebrews 4:14",
+            "Hebrews 8:6",
+            "Hebrews 9:12",
+            "Hebrews 10:4",
+            "Hebrews 10:19–20"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Moses was a servant, but the Son is over all, / So let us boldly travel to the throne of heavy grace",
+          "references": [
+            "Hebrews 3:1–6",
+            "Hebrews 4:15–16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "By faith they shut the lions' mouths and quenched the fiery flame... / For the joy that lay before Him, He endured the heavy cross!",
+          "references": [
+            "Hebrews 11:33–34",
+            "Hebrews 11:10, 16",
+            "Hebrews 12:1–2"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "He is the same yesterday. / The Great Shepherd of the sheep.",
+          "references": [
+            "Hebrews 13:8",
+            "Hebrews 13:20"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Keep the Fire Burning (Leviticus)",
+      "book": "Leviticus",
+      "mainPassage": "Leviticus 6:12–13; 10:1–3; 16; 17:11",
+      "storySummary": "The Lord gives Israel a holy way to live in the wilderness: keep the altar fire burning, offer a spotless lamb, and on the Day of Atonement send the scapegoat into the wild.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Gotta keep the fire burning 'til the break of dawn / Don't bring the strange fire, don't step out of line",
+          "references": [
+            "Leviticus 6:12–13",
+            "Leviticus 16:4",
+            "Leviticus 10:1–3"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Bring the spotless lamb, lay your hands upon its head / 'Cause without the altar, the spirit is dead",
+          "references": [
+            "Leviticus 1:3–4",
+            "Leviticus 17:11"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Two goats waiting when the autumn rolls around / Send that scapegoat walking out into the wild",
+          "references": [
+            "Leviticus 16:7–10",
+            "Leviticus 16:15–16",
+            "Leviticus 16:21–22"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "It's a matter of the blood, it ain't just idle talk",
+          "references": [
+            "Leviticus 17:11",
+            "Leviticus 19:2"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Keep the fire burning. / Don't let the ashes go cold.",
+          "references": [
+            "Leviticus 6:12–13"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2FaCBiZYYaBAREPIgpbFXS",
+      "status": "Released on Spotify EP Written in the Dust (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Kicking Down the Gallows",
+      "book": "(Chris's testimony)",
+      "mainPassage": "No single passage. Themes: Psalm 40:1–3; 2 Corinthians 12:9; Galatians 5:1",
+      "storySummary": "Chris's own story of addiction and anger, and being pulled out by grace. There is no direct Scripture quotation; Bible themes are rescue from the pit, grace, and new life.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Found a bottle on the nightstand / Counting out the milligrams",
+          "references": [
+            "Ephesians 5:18 (theme)"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Now I'm kicking down the gallows / But grace is breathing air into the bottom of my lungs",
+          "references": [
+            "Psalm 40:1–3",
+            "2 Corinthians 5:17",
+            "2 Corinthians 12:9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "But God reached through the darkness and showed me all the stars",
+          "references": [
+            "Psalm 18:16–19",
+            "Psalm 107:10–14"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "'Cause I know he has plans for me yet",
+          "references": [
+            "Jeremiah 29:11",
+            "Philippians 1:6"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/28WUWYcvwieYuQPZUtcPop",
+      "status": "Released (Apple + Spotify + Deezer).",
+      "notes": "TESTIMONY SONG with themes of substance abuse. Chris should decide whether it belongs in a weekly kids-friendly feature (kids' mode under 13). Not mapped to a passage by the lyrics.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Kingdom Standing in the Light (Mathew)",
+      "book": "Matthew",
+      "mainPassage": "Matthew 1–4; 5–7; 13; 21; 26–28",
+      "storySummary": "A tour of Matthew: Jesus' genealogy and birth, the Sermon on the Mount, parables, the triumphal entry, the cross, resurrection, and the Great Commission.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Fourteen generations through the shadow and the cold / Out of Egypt called the Son",
+          "references": [
+            "Matthew 1:17",
+            "Matthew 2:1–12",
+            "Matthew 2:15",
+            "Matthew 3:13–17"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Repent, for the Kingdom is standing in the light! / Blessed are the humble, blessed are the poor",
+          "references": [
+            "Matthew 4:17",
+            "Matthew 5:3–5",
+            "Matthew 14:25–33",
+            "Matthew 27:51"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Told ’em 'bout the mustard seed, the treasure in the field / Riding on a donkey",
+          "references": [
+            "Matthew 5–7",
+            "Matthew 13:31–33, 44",
+            "Matthew 26:3–5",
+            "Matthew 21:1–9"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Thirty silver coins... betrayed with a kiss... / All power and authority belong unto the Son!",
+          "references": [
+            "Matthew 26:15",
+            "Matthew 26:48–49",
+            "Matthew 27:11–14",
+            "Matthew 27:45–54",
+            "Matthew 28:2–6",
+            "Matthew 28:18"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "All authority in heaven and earth. / Go and make disciples of all nations.",
+          "references": [
+            "Matthew 28:18–20"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Listen Here My Son (Proverbs)",
+      "book": "Proverbs",
+      "mainPassage": "Proverbs 1–4, 6, 9, 14–16, 22, 26–27",
+      "storySummary": "A father's advice to his son, a collage of Proverbs: fear of the LORD, guarding the heart, hard work, kind words, a good name, and trusting God instead of your own understanding.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Listen here my son, pull up a rocking chair / Now Lady Wisdom's calling from the corner of the street",
+          "references": [
+            "Proverbs 1:8",
+            "Proverbs 1:20–21",
+            "Proverbs 9:13–18",
+            "Proverbs 6:9–11",
+            "Proverbs 4:5–7"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "'Cause the fear of the Almighty is the start of it all! / So guard your heart my boy, it’s the wellspring of your life",
+          "references": [
+            "Proverbs 1:7",
+            "Proverbs 16:18",
+            "Proverbs 4:23",
+            "Proverbs 18:22",
+            "Proverbs 27:17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Go and look at the little ant, you sluggish heavy soul / A soft and gentle answer turns the blazing wrath away",
+          "references": [
+            "Proverbs 6:6–8",
+            "Proverbs 15:1",
+            "Proverbs 22:1",
+            "Proverbs 26:27",
+            "Proverbs 16:28"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "There's a way that seems right to a man on the road / Trust in the Maker with all of your mind",
+          "references": [
+            "Proverbs 14:12",
+            "Proverbs 3:5–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Iron sharpens iron, son. / Trust in the Lord.",
+          "references": [
+            "Proverbs 27:17",
+            "Proverbs 3:5"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/6q4mf1nrkTPo86RRy3vhUA",
+      "status": "Released on Spotify.",
+      "notes": "Spotify ID was confirmed from the listing title.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Living Hope (Peter 1,&2)",
+      "book": "1 & 2 Peter",
+      "mainPassage": "1 Peter 1–2; 4–5",
+      "storySummary": "Peter encourages scattered believers: a living hope, joy through trials, a chosen people, and standing firm against the devil.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "To the displaced believers scattered far across the sea, / A living hope in Jesus",
+          "references": [
+            "1 Peter 1:1–3",
+            "1 Peter 1:6–7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "You’re a chosen generation, royal priests before the King! / You’re outsiders and nomads in a world that’s not your home",
+          "references": [
+            "1 Peter 1:13",
+            "1 Peter 2:9",
+            "1 Peter 2:11"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "He took the wounds upon Himself to heal us through His pain. / Cast every single care upon the God who holds your hand",
+          "references": [
+            "1 Peter 2:21–25",
+            "1 Peter 4:12",
+            "1 Peter 5:7–9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "After you have suffered for a little while below, / He will restore and strengthen you",
+          "references": [
+            "1 Peter 5:9–11"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "Very little from 2 Peter (only 'morning light' echoes 2 Peter 1:19).",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Mark Me Like a Seal (Song of Songs)",
+      "book": "Song of Songs",
+      "mainPassage": "Song of Songs 1–2; 3:1–4; 4; 5:2–6; 8:6–7",
+      "storySummary": "A love poem between a bride and bridegroom, praising married love that is as strong as death.",
+      "sections": [
+        {
+          "name": "Verses 1–3",
+          "lyricExcerpt": "Let me feel you close and kiss me, say my name out loud / My beloved is mine, and I am yours",
+          "references": [
+            "Song of Songs 1:2",
+            "Song of Songs 1:5",
+            "Song of Songs 2:1–2",
+            "Song of Songs 2:14",
+            "Song of Songs 2:16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Mark me like a seal on your hand, keep me near your chest / No flood can wash this kind of love away",
+          "references": [
+            "Song of Songs 8:6–7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 4",
+          "lyricExcerpt": "You are beautiful, my love, and I mean that plain",
+          "references": [
+            "Song of Songs 4:1–3",
+            "Song of Songs 4:9–12"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I lay there half asleep, then a call came at the gate",
+          "references": [
+            "Song of Songs 5:2–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Wake now, north wind / Come now, south wind",
+          "references": [
+            "Song of Songs 4:16"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/5ZiLjMdNXyd9OG2fLvo6ES",
+      "status": "Released on Spotify EP Words for the Weary (Oct 9, 2026).",
+      "notes": "Romantic and sensual imagery; likely not for a kids' feature. Suggest skipping or saving for an adult study.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Mercy Unrelenting",
+      "book": "(devotional, no single book)",
+      "mainPassage": "No single passage. Themes: Lamentations 3:22–23; Ephesians 2:8–9; Luke 18:13",
+      "storySummary": "A personal prayer of repentance and gratitude: striving and falling short, asking for patience, strength and love, and trusting God's mercy that does not quit.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "So long I’ve Strived and fallen short. / Your grace redeems my effort.",
+          "references": [
+            "Romans 3:23",
+            "Ephesians 2:8–9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "The mercy of God is unrelenting / Jesus I don’t deserve your gift",
+          "references": [
+            "Lamentations 3:22–23",
+            "Romans 6:23",
+            "Exodus 34:6"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "I prayed for patience, and you gave me tests.",
+          "references": [
+            "James 1:2–4",
+            "Romans 5:3–5"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 3",
+          "lyricExcerpt": "You sacrificed your son. / To wash my soul.",
+          "references": [
+            "John 3:16",
+            "Hebrews 9:14",
+            "Revelation 1:5"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Lord I’m not worthy.",
+          "references": [
+            "Luke 7:6–7",
+            "Luke 18:13"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Final",
+          "lyricExcerpt": "Yahweh, your mercy",
+          "references": [
+            "Exodus 34:6–7"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/5GjI7nvKxKxp3End66E91C",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Devotional song; no direct quotes, only themes. Use as a worship/reflection week, not a story week.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Moses’s Song",
+      "book": "Exodus",
+      "mainPassage": "Exodus 15:1–18",
+      "storySummary": "The Song of Moses sung after crossing the Red Sea.",
+      "sections": [
+        {
+          "name": "Whole song",
+          "lyricExcerpt": "I will sing unto the Lord, for he hath triumphed gloriously: the horse and his rider hath he thrown into the sea.",
+          "references": [
+            "Exodus 15:1–18"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "May not be released yet. Spotify link not on hand.",
+      "notes": "The sheet is a KJV-style text of Exodus 15:1–18, not NKJV. The app should not display it as NKJV.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Music of the Heart (Psalms)",
+      "book": "Psalms",
+      "mainPassage": "Psalms 23; 40; 42; 51; 100; 139; 150",
+      "storySummary": "A walk through the Psalms: crying from the depths, thirsting like a deer, the Shepherd, a new song, and a broken and contrite heart. It ends with 'Let everything that has breath praise the Lord.'",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "Out of the depths I cry to You, in the middle of the night / As the deer pants for the water, so my soul is thirsting too",
+          "references": [
+            "Psalm 130:1",
+            "Psalm 42:3",
+            "Psalm 42:1",
+            "Psalm 40:2"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Refrain",
+          "lyricExcerpt": "So sing a new song to the Maker, let the cymbals crash and ring! / But a broken and a contrite spirit is the music of the heart!",
+          "references": [
+            "Psalm 96:1",
+            "Psalm 150:3–5",
+            "Psalm 23:4",
+            "Psalm 136:1",
+            "Psalm 19:1",
+            "Psalm 51:17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "The Lord is my gentle shepherd, I have everything I need / He makes me lie in pastures green, along the path He leads",
+          "references": [
+            "Psalm 23:1–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 4",
+          "lyricExcerpt": "Praise Him with the trumpet, praise Him with the lute! / Search me, O God, and know my anxious thoughts today",
+          "references": [
+            "Psalm 150:3–4",
+            "Psalm 139:23–24"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Let everything that has breath... / Praise the Lord.",
+          "references": [
+            "Psalm 150:6"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2B1BD4teahrzNqJgAb9IhK",
+      "status": "Released on Spotify EP Words for the Weary (Oct 9, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Not By Might (Zechariah)",
+      "book": "Zechariah",
+      "mainPassage": "Zechariah 1–4; 9:9; 12:10; 13:1; 14:9, 20–21",
+      "storySummary": "Zechariah's night visions encourage the returned exiles rebuilding the temple. Joshua is cleansed, the temple is built 'not by might nor by power but by My Spirit,' and the coming humble King rides on a donkey.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I looked up in the night and saw a King in red / Your Spirit whispered low, “What do you see?”",
+          "references": [
+            "Zechariah 1:7–11 (rider on a red horse)",
+            "Zechariah 4:2",
+            "Zechariah 2:1–5"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "It’s not by might, it’s not by power / But by Your Spirit in this hour",
+          "references": [
+            "Zechariah 4:6",
+            "Zechariah 4:9–10",
+            "Zechariah 6:12–13"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "But the Spirit stepped in, tore those old robes away / Put a clean white garment on this day",
+          "references": [
+            "Zechariah 3:1–5",
+            "Zechariah 4:11–14"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Here comes the righteous One, the humble coming King / Riding on a donkey, gentle, strong, and true",
+          "references": [
+            "Zechariah 9:9",
+            "Zechariah 12:10",
+            "Zechariah 13:1",
+            "Zechariah 14:9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Holy to the Lord",
+          "references": [
+            "Zechariah 14:20–21"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/10FBOqszgqWyfGWzjOAidQ",
+      "status": "On Spotify album 'Before the Silence'. Two Spotify IDs both title it Not By Might: 10FBOqsz… and 1N1HnJc9f3U06ZGIxLUmXv.",
+      "notes": "Sheet says 'Cedar trees' where Zechariah 1:8 has myrtle trees. Chris should confirm whether he meant myrtle.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Philosophic Mesh (Colossians)",
+      "book": "Colossians",
+      "mainPassage": "Colossians 1:15–20; 2:8–19; 3:1–15",
+      "storySummary": "Christ is supreme over all creation; don't be taken captive by empty philosophy or rule-keeping; set your mind on things above.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "He is the image of the Maker that the human eye can't see! / The firstborn over all creation",
+          "references": [
+            "Colossians 1:15–17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, the King is supreme in the center of the ring! / All the fullness of the Deity is dwelling in the flesh",
+          "references": [
+            "Colossians 1:18",
+            "Colossians 2:9",
+            "Colossians 2:8",
+            "Colossians 2:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "Don't let 'em judge you by your diet or the festival you keep / They worship all the angels",
+          "references": [
+            "Colossians 2:16–19"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "So put to death the earthly nature / He disarmed the heavy powers",
+          "references": [
+            "Colossians 3:5–15",
+            "Colossians 2:15"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Set your minds on things above.",
+          "references": [
+            "Colossians 3:1–3"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/47jBESZKs9vxPtD0nvAp4y",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Rend your heart (Joel)",
+      "book": "Joel",
+      "mainPassage": "Joel 1–3 (esp. 2:12–13, 2:25, 2:28–32)",
+      "storySummary": "A locust plague and the coming Day of the LORD lead to a call to repent with the whole heart. God promises to restore the lost years and to pour out His Spirit on all people.",
+      "sections": [
+        {
+          "name": "Part 1 (opening, unlabeled)",
+          "lyricExcerpt": "Wake up, you drunkards, and weep for the vine / What the cutter left, the swarm came to take",
+          "references": [
+            "Joel 1:4–5",
+            "Joel 1:10–12",
+            "Joel 1:16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 2 (call)",
+          "lyricExcerpt": "Blow the trumpet in Zion, sound the alarm / So tear up your hearts, don’t just tear your clothes",
+          "references": [
+            "Joel 2:1–11",
+            "Joel 2:10",
+            "Joel 2:12–13",
+            "Joel 2:31"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3 (promise)",
+          "lyricExcerpt": "But I will pay back the years the locust ate / I will pour out My Spirit on all flesh in the land",
+          "references": [
+            "Joel 2:25",
+            "Joel 2:28–29",
+            "Acts 2:16–18"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Gather in the valley / The Valley of Decision",
+          "references": [
+            "Joel 3:2",
+            "Joel 3:14"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/0aYkkAzDf4qTb8hOQkQM1F",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "Joel 2:28 is quoted in Acts 2, so it pairs with The Fire Is Falling.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Son of Man (Mark)",
+      "book": "Mark",
+      "mainPassage": "Mark 1; 4–6; 8; 16",
+      "storySummary": "Mark's fast-moving Gospel: John the Baptist, the call of the fishermen, the storm stilled, healings and bread, Peter's confession, the cross ahead, and the empty tomb.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "There's a man in the sand / With a camel hair coat / Says drop the nets boys give the boat a rest",
+          "references": [
+            "Mark 1:4–8",
+            "Mark 1:9–13",
+            "Mark 1:16–18",
+            "Mark 1:10–12"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh keep it a secret don't you dare tell a soul / I'm the son of man and I'm taking control / Who is this man that the hurricane fears",
+          "references": [
+            "Mark 1:34",
+            "Mark 8:29–30",
+            "Mark 10:45",
+            "Mark 4:41",
+            "Isaiah 53:3–4"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Now the boat's taking water and the storm's acting tough / He's healing the hem he's multiplying the bread",
+          "references": [
+            "Mark 4:35–39",
+            "Mark 5:25–34",
+            "Mark 6:41–44",
+            "Mark 5:39–42"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Who do they say I am he asked with a wink / Get behind me Peter you're thinking too small",
+          "references": [
+            "Mark 8:27–33",
+            "Mark 8:31"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "The stone is gone / The tomb is bare / But they didn't say a word",
+          "references": [
+            "Mark 16:6–8"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/14S48oJ0kTg0LuRMUxpQOe",
+      "status": "Released on Spotify as a single (Apr 24, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Stand Your Heavy Ground (Ephesians)",
+      "book": "Ephesians",
+      "mainPassage": "Ephesians 1–2; 4; 6:10–18",
+      "storySummary": "Chosen and saved by grace, one new family in Christ, and called to stand in God's armor.",
+      "sections": [
+        {
+          "name": "Part 1 (chosen)",
+          "lyricExcerpt": "Before He laid the earth down, before He sparked the sun / He chose us in the mystery",
+          "references": [
+            "Ephesians 1:4–5",
+            "Ephesians 2:1–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "For it is by grace you have been saved, through the heavy gift of faith! / We are the Maker's handiwork",
+          "references": [
+            "Ephesians 2:8–10",
+            "Ephesians 2:14",
+            "Ephesians 2:20"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3 (one family)",
+          "lyricExcerpt": "Remember you were aliens, excluded from the land / There is one Lord and one faith",
+          "references": [
+            "Ephesians 2:12–19",
+            "Ephesians 4:1–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "So put on the full armor, stand your heavy ground! / Take up the shield of faith",
+          "references": [
+            "Ephesians 6:12–18"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Awake, O sleeper. / Rise from the dead.",
+          "references": [
+            "Ephesians 5:14"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/25S8Rb6BRetjosrLsDyuLt",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Edge of the Light (Chronicles 2)",
+      "book": "2 Chronicles",
+      "mainPassage": "2 Chronicles 5–7; 29–35; 36",
+      "storySummary": "Solomon builds and dedicates the temple; fire falls and God promises to heal the land if His people humble themselves. Later kings drift, the city falls, and Cyrus sends the captives home.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Solomon stood on Moriah's height / The fire came down and consumed the wood",
+          "references": [
+            "2 Chronicles 3:1",
+            "2 Chronicles 5:13–14",
+            "2 Chronicles 7:1–3"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "\"If My people will humble their hearts and pray, / Seek My face and turn from their wicked way, / I will hear from heaven, I will heal their land!\"",
+          "references": [
+            "2 Chronicles 7:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Hezekiah prayed and Josiah read the scroll / The walls came crashing and the gates were burned",
+          "references": [
+            "2 Chronicles 30:18–20",
+            "2 Chronicles 34:14–19",
+            "2 Chronicles 36:17–20"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Then the King of Persia sent out a decree! / Let the captives go, let the builders depart!",
+          "references": [
+            "2 Chronicles 36:21–23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "We're going home!",
+          "references": [
+            "2 Chronicles 36:23"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/4Yhbp0unp5piow1tz2foTC",
+      "status": "Released on Spotify single Out of the Ashes (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Fire Is Falling (Acts)",
+      "book": "Acts",
+      "mainPassage": "Acts 1–2; 3; 7; 9; 27–28",
+      "storySummary": "The ascension and Pentecost, the early church's growth, Stephen, Saul's conversion, and Paul's journeys to Rome.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "He stood upon the mountain and He gave the final word / A fire sat on every head",
+          "references": [
+            "Acts 1:8–11",
+            "Acts 2:1–4"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "From Jerusalem, Judea, to Samaria and Rome / the Word of God is running like the blood inside our veins!",
+          "references": [
+            "Acts 1:8",
+            "Acts 2:17",
+            "2 Timothy 2:9",
+            "Acts 12:24"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Peter stood up boldly / They stoned the martyr Stephen",
+          "references": [
+            "Acts 2:14–41",
+            "Acts 3:1–10",
+            "Acts 7:54–60",
+            "Acts 8:1–4"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Saul was breathing murder, riding hard up to the gate... / \"Why are you persecuting Me?!\"",
+          "references": [
+            "Acts 9:1–9",
+            "Acts 9:4"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Shipwrecks and snakebites. / Unstoppable and unhindered.",
+          "references": [
+            "Acts 27:41",
+            "Acts 28:3–6",
+            "Acts 28:31"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "'Gates of hell' in verse 2 echoes Matthew 16:18.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "The Foolishness of Babylon (Corinthians)",
+      "book": "1 Corinthians",
+      "mainPassage": "1 Corinthians 1–3; 6; 8; 11–15",
+      "storySummary": "Paul corrects a divided, showy church: unity, the cross as God's wisdom, spiritual gifts used in love, the Lord's table, the resurrection.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "You're splitting up the crew / Saying, \"I follow Apollos!\" or \"I belong to Paul!\"",
+          "references": [
+            "1 Corinthians 1:11–12",
+            "1 Corinthians 6:1–8",
+            "1 Corinthians 1:18–24"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, don't you know you are the temple of the Lord?! / You’re puffing up your chest with the knowledge in your head",
+          "references": [
+            "1 Corinthians 3:16",
+            "1 Corinthians 12:12–27",
+            "1 Corinthians 8:1"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The rich are getting drunk while the poor are getting less! / The eye is telling the hand, \"I don't need you anymore!\"",
+          "references": [
+            "1 Corinthians 11:17–22",
+            "1 Corinthians 12:15–21",
+            "1 Corinthians 12:11",
+            "1 Corinthians 14:40"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "If I speak with the tongues of men and angels... / Death is swallowed up!",
+          "references": [
+            "1 Corinthians 13:1–4",
+            "1 Corinthians 15:51–55"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Love never fails. / Where, O death, is your sting?",
+          "references": [
+            "1 Corinthians 13:8",
+            "1 Corinthians 15:55",
+            "1 Corinthians 16:14"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3TE4k7wm2TRcdBLXQGRejK",
+      "status": "Released on Spotify.",
+      "notes": "'Babylon' is Chris's framing; it isn't in 1 Corinthians.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Grand Design (John)",
+      "book": "John",
+      "mainPassage": "John 1:1–14; 2; 3–4; 6–15; 19:30; 20:24–29",
+      "storySummary": "John's Gospel through the 'I AM' statements: the Word became flesh, water into wine, new birth, Lazarus, foot washing, the cross, and Thomas.",
+      "sections": [
+        {
+          "name": "Intro",
+          "lyricExcerpt": "In the beginning was the Word, the universe and breath, / The light became the living flesh",
+          "references": [
+            "John 1:1–5",
+            "John 1:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "He turned the water into wine / \"You must be born again,\"",
+          "references": [
+            "John 2:1–11",
+            "John 3:1–7",
+            "John 4:10–14",
+            "John 4:1–42"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "I AM the Bread of Life! I AM the guiding Light! / Before the world began—I AM the Grand design!",
+          "references": [
+            "John 6:35",
+            "John 8:12",
+            "John 10:9",
+            "John 10:11",
+            "John 11:25",
+            "John 14:6",
+            "John 15:1",
+            "John 8:58",
+            "John 17:5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "He stood before the rocky tomb where Lazarus was laid / \"It is finished,\" said the King",
+          "references": [
+            "John 11:1–44 (v. 35)",
+            "John 13:3–17",
+            "John 19:2",
+            "John 19:30"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Put your finger here... / My Lord and my God.",
+          "references": [
+            "John 20:24–29"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Released on Apple Music. Spotify link not on hand.",
+      "notes": "'First of seven signs' is a common reading of John's signs, not a verse.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "The Great Day (Zephaniah)",
+      "book": "Zephaniah",
+      "mainPassage": "Zephaniah 1–3",
+      "storySummary": "God warns Judah of the coming Day of the LORD, calls the humble to seek Him, and promises a remnant. The book ends with God rejoicing over His people with singing.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I move through the streets with a lamp in my fist / “Yahweh won’t act, He won’t bless, He won’t judge”",
+          "references": [
+            "Zephaniah 1:2–4",
+            "Zephaniah 1:12"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Yeah, the great Day is coming, heavy at the gate / Seek the Lord, you humble, while mercy is near",
+          "references": [
+            "Zephaniah 1:14–18",
+            "Zephaniah 2:3"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Gaza goes hollow, Ashkelon lies low / But the Lord within her is righteous and true",
+          "references": [
+            "Zephaniah 1:16",
+            "Zephaniah 2:4–9",
+            "Zephaniah 3:1–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "But leave a few behind, low, broken, and afraid / Your King is in your midst",
+          "references": [
+            "Zephaniah 3:12–15"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 3 / Outro",
+          "lyricExcerpt": "The Lord your God is with you, mighty to save / He will rejoice over you with singing",
+          "references": [
+            "Zephaniah 3:17–20"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/41Zi71FRDxgCnRbaPtn8GH",
+      "status": "Released on Spotify.",
+      "notes": "Dark first half (judgment); best framed around the 3:17 ending for kids.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Hammer and the Scroll (Ezra)",
+      "book": "Ezra",
+      "mainPassage": "Ezra 1–6; 9–10",
+      "storySummary": "Cyrus sends the exiles home. Zerubbabel rebuilds the temple through opposition, and Ezra brings the law and calls the people to cleanse their lives.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "King Cyrus signed the paper and he sent us to the light / Zerubbabel is leading with the remnant in his hand",
+          "references": [
+            "Ezra 1:1–4",
+            "Ezra 2:1–2",
+            "Ezra 2:64–67",
+            "Ezra 3:1–3"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "So swing the hammer, lay the heavy stone! / There’s a shout of joy ringing, there’s a weeping in the crowd",
+          "references": [
+            "Ezra 3:10–13",
+            "Ezra 5:1–2"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Now the neighbors are complaining, trying to stop the work we do / Then Ezra brought the scroll, brought the teaching and the law",
+          "references": [
+            "Ezra 4:1–5",
+            "Ezra 4:11–24",
+            "Ezra 5:1–2",
+            "Ezra 7:10",
+            "Ezra 9:3–4"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "The old men remember how it used to shine so bright... / Tears of sorrow, tears of joy, mixing in the clay",
+          "references": [
+            "Ezra 3:12–13"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Lay the stone. / Read the scroll.",
+          "references": [
+            "Ezra 3:10",
+            "Ezra 7:10"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/6xi7ls6AZN1FaGbRAdVl6Q",
+      "status": "Released on Spotify single Out of the Ashes (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Heavy Prize (Pilippians)",
+      "book": "Philippians",
+      "mainPassage": "Philippians 1:12–21; 2:5–11; 3:7–14; 4:4–13",
+      "storySummary": "Paul, in prison, writes about joy, humility like Christ, pressing toward the prize, and contentment.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "I am writing you this letter from the middle of the chains / To live is only Jesus, and to die is only gain!",
+          "references": [
+            "Philippians 1:12–14",
+            "Philippians 1:20–21",
+            "Philippians 2:17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Rejoice in the Maker, I will say it to you twice! / Don't you worry 'bout a thing, but in everything you pray",
+          "references": [
+            "Philippians 4:4–7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "Let your attitude be like the One who stepped right off the throne / So every knee is gonna bow",
+          "references": [
+            "Philippians 2:5–11"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 4",
+          "lyricExcerpt": "I consider it all garbage just to know the rising King... / I can do all things through Him",
+          "references": [
+            "Philippians 3:8",
+            "Philippians 3:13–14",
+            "Philippians 4:12–13"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Whatever is true. / Whatever is noble.",
+          "references": [
+            "Philippians 4:8"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/3A6lzouNqBKOTVkFL35lL9",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The House of the Lord (Chronicles )",
+      "book": "1 Chronicles",
+      "mainPassage": "1 Chronicles 1–9; 15–16; 22; 28–29",
+      "storySummary": "The genealogies remember what God has done. David longs to build a house for the Lord, prepares the materials and the Levites for Solomon, and the singers give thanks.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Adam to Seth, down the family tree / A list of the fathers, a list of the sons",
+          "references": [
+            "1 Chronicles 1:1",
+            "1 Chronicles 1–9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "So gather the timber, bring in the stone! / We're building a house for the Holy Throne",
+          "references": [
+            "1 Chronicles 22:2–5",
+            "1 Chronicles 15:16",
+            "1 Chronicles 16:4–7"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The king had a vision of a temple so grand / But there was too much blood upon his hand",
+          "references": [
+            "1 Chronicles 22:7–10",
+            "1 Chronicles 28:2–6",
+            "1 Chronicles 22:14–16"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Give thanks to the Lord, for His love endures",
+          "references": [
+            "1 Chronicles 16:34",
+            "1 Chronicles 25:1–6"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/17eM5KESnYfYSrJVUDlejN",
+      "status": "Released on Spotify single Out of the Ashes (Jul 31, 2026). Suno title keeps a space before the parenthesis.",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Lion from the South (Amos)",
+      "book": "Amos",
+      "mainPassage": "Amos 1–8",
+      "storySummary": "Amos, a shepherd and fig-tree farmer from Tekoa, is sent north to warn rich, unjust Israel. God demands justice and rejects empty worship.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I ain't no prophet, never wore a priest's robe / Trimming up the sycamores",
+          "references": [
+            "Amos 7:14–15",
+            "Amos 1:1–2",
+            "Amos 3:8"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "You’re trading out the needy for a pair of silver shoes! / AND LET JUSTICE ROLL DOWN LIKE A MIGHTY RUSHING STREAM!",
+          "references": [
+            "Amos 2:6",
+            "Amos 6:4",
+            "Amos 5:21–24"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Fat cows of Bashan, living high up on the hill / The Lord dropped a plumb line right against the wall",
+          "references": [
+            "Amos 4:1",
+            "Amos 5:11",
+            "Amos 7:7–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "A basket of summer fruit... rotting in the sun... / a famine for the truth that the Almighty said!",
+          "references": [
+            "Amos 8:1–3",
+            "Amos 8:11"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Let it roll down... / The lion has roared!",
+          "references": [
+            "Amos 5:24",
+            "Amos 3:8"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/5wZUhu5nHmBPwxLTLRND4f",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "Good justice theme.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Lord Came Against You (Naham)",
+      "book": "Nahum",
+      "mainPassage": "Nahum 1–3",
+      "storySummary": "God, jealous and powerful, judges Nineveh (Assyria) for its cruelty. Nineveh falls.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "The Lord's got a jealous heart, He's riding in the storm, / Carmel is fading out, the hills begin to shake",
+          "references": [
+            "Nahum 1:2–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "You can hear the crack of the whip, the rumble of the wheel / The lions are starving, the den is laid bare, / The Lord came against you...",
+          "references": [
+            "Nahum 3:2–3",
+            "Nahum 2:11–13",
+            "Nahum 3:5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The shields of the strong are painted bloody red, / The leaders are in the dirt, the shepherds fast asleep",
+          "references": [
+            "Nahum 2:3–7",
+            "Nahum 3:15–18"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "There ain't no healing up a wound this deep...",
+          "references": [
+            "Nahum 3:19"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "The gates are wide open. / The fire burns through.",
+          "references": [
+            "Nahum 3:13"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/0a95ZlEqQ8hcRlE0BWuMPH",
+      "status": "On Spotify album 'Before the Silence'. Chris confirmed this (not 'Nineveh Hears Its Own Tomb') is the released Nahum song.",
+      "notes": "Violent imagery; lighter for kids if framed with Nahum 1:7 (the LORD is good, a stronghold), which the song does not include.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Lord Gives and Takes (Job)",
+      "book": "Job",
+      "mainPassage": "Job 1–2; 19:25; 38–42",
+      "storySummary": "Job loses his children, his wealth, and his health. His friends blame him; he holds to his Redeemer and asks to plead his case. The Lord answers from the whirlwind, and Job repents in dust and ashes.",
+      "sections": [
+        {
+          "name": "Verse 1 (unlabeled)",
+          "lyricExcerpt": "But the accuser went a-walking, roaming up and down the earth / Now the wind has torn my house apart, the fire took my sheep",
+          "references": [
+            "Job 1:6–19",
+            "Job 1:10"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Oh, the Lord He gives, and the Lord He takes away / I’m scraping off these bitter boils in the ashes and the clay",
+          "references": [
+            "Job 1:21",
+            "Job 2:7–8",
+            "Job 2:11–13"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Eliphaz and Bildad, and Zophar make it three / I know my Redeemer liveth, and He’ll stand upon the dust",
+          "references": [
+            "Job 2:9–10",
+            "Job 4:7–8",
+            "Job 19:25–26"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "He spoke out of the whirlwind, \"Who is this that darkens my door?! / Can you pull Leviathan out with a hook, or tame the Behemoth's might?",
+          "references": [
+            "Job 38:1–4",
+            "Job 40:7",
+            "Job 40:15",
+            "Job 41:1"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "I lay my hand over my mouth. / I repent in dust and ashes.",
+          "references": [
+            "Job 40:4",
+            "Job 42:6",
+            "Job 1:21"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/1Ix6bkwjR9SYGFyrotFsvw",
+      "status": "Released on Spotify EP Words for the Weary (Oct 9, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Road From Eden",
+      "book": "Genesis",
+      "mainPassage": "Genesis 1–3; 6–9; 12; 37–50",
+      "storySummary": "Creation, the fall, and the long road that follows: the flood, Abraham's promise, Joseph, and a coffin in Egypt, with the promise still burning.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "He stooped to form the dust, a vessel for His breath,",
+          "references": [
+            "Genesis 1:1–5",
+            "Genesis 2:7",
+            "Genesis 2:8–9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "But the fruit tasted sweet and the shadow grew long / Now there’s thorns in the pasture and sweat on the brow",
+          "references": [
+            "Genesis 3:6",
+            "Genesis 3:17–19",
+            "Genesis 3:23–24"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Now the rain’s coming down and the timber’s on the move / And Abraham’s staring at a sky full of heirs / It’s a story of brothers and a coat of many dyes",
+          "references": [
+            "Genesis 6:14–22",
+            "Genesis 7:11–12",
+            "Genesis 15:5",
+            "Genesis 37:3",
+            "Genesis 37:23–28"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "In a coffin in Egypt, far away from home / But the seed’s in the soil and the promise is a flame...",
+          "references": [
+            "Genesis 50:24–26",
+            "Genesis 12:2–3"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Yeah, Genesis is calling out your name.",
+          "references": [
+            "Genesis 1:1"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/0P6yeda3dS6U044zzWBKOV",
+      "status": "Released on Spotify EP Written in the Dust (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "The Throne of the Lamb (Revelations)",
+      "book": "Revelation",
+      "mainPassage": "Revelation 1; 4–6; 12; 19:6; 21–22",
+      "storySummary": "John's vision: the risen Christ, the throne and worship of the Lamb, judgment events, the defeat of the dragon, the new heaven and earth, and 'Come, Lord Jesus.'",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "I was on the island in the Spirit on the Lord's own day / I was dead but I'm alive",
+          "references": [
+            "Revelation 1:9–20",
+            "Revelation 4:1, 6–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Worthy is the Lamb who was slain to receive the power! / Alleluia! The Lord God Omnipotent reigns!",
+          "references": [
+            "Revelation 5:9–13",
+            "Revelation 19:6",
+            "Revelation 1:7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "I saw the Four Horsemen riding out across the shaking earth / The Accuser has been hurled down by the blood of the Lamb!",
+          "references": [
+            "Revelation 6:1–17",
+            "Revelation 12:3–11"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I saw a New Heaven... and I saw a New Earth... / The Spirit and the Bride say, \"Come!\"",
+          "references": [
+            "Revelation 21:1–4",
+            "Revelation 22:17, 20"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "I am the Alpha and the Omega.",
+          "references": [
+            "Revelation 22:13",
+            "Revelation 22:20"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "Sheet title says 'Revelations'; the book is 'Revelation'.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "The Wall of Bones (Nehemiah)",
+      "book": "Nehemiah",
+      "mainPassage": "Nehemiah 1–6; 8",
+      "storySummary": "Nehemiah hears that Jerusalem's walls are down, gets the king's leave, and rebuilds with a trowel in one hand and a sword in the other. In fifty-two days the wall is finished, and Ezra reads the law.",
+      "sections": [
+        {
+          "name": "Verse 1 (unlabeled)",
+          "lyricExcerpt": "The gates of the city were burned to the ground / So I rode to the rubble in the dead of the night!",
+          "references": [
+            "Nehemiah 1:1–4",
+            "Nehemiah 2:1–8",
+            "Nehemiah 2:11–18"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Got a trowel in the right hand, a sword in the left! / Sanballat is mocking, Tobiah's throwing stones",
+          "references": [
+            "Nehemiah 4:17–18",
+            "Nehemiah 4:1–3",
+            "Nehemiah 4:20"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "We divided the labor by the family name / From the Sheep Gate down to the ashes and flame",
+          "references": [
+            "Nehemiah 3:1–32",
+            "Nehemiah 3:5",
+            "Nehemiah 4:21–23"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Fifty-two days and the wall is complete... / Now Ezra is reading the law from the throne!",
+          "references": [
+            "Nehemiah 6:15–16",
+            "Nehemiah 8:1–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Lock the gates! / Stand your ground!",
+          "references": [
+            "Nehemiah 7:3"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand; not found on the public album pages checked.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "The Weeping Prophet (Jeremiah)",
+      "book": "Jeremiah",
+      "mainPassage": "Jeremiah 1; 13; 19–20; 29:10; 31:31–34; 38",
+      "storySummary": "Jeremiah is called as a young man, warns of Babylon, is mocked and imprisoned, and also announces the new covenant.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "Before I was formed in the belly of the dark / I see a boiling pot tipping over from the north",
+          "references": [
+            "Jeremiah 1:5–6",
+            "Jeremiah 1:13–14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "They’re shouting \"Peace, peace!\" when there is no peace to find / But the word is like a fire shut up inside my bones!",
+          "references": [
+            "Jeremiah 6:14",
+            "Jeremiah 8:11",
+            "Jeremiah 20:9",
+            "Jeremiah 9:1"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "I bought a linen belt and I hid it in the rocks / I took a clay jar and I smashed it on the ground",
+          "references": [
+            "Jeremiah 13:1–11",
+            "Jeremiah 20:1–2",
+            "Jeremiah 19:1–11",
+            "Jeremiah 38:6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Seventy years in the Babylonian chain... / Gonna make a new covenant, write it on your heart...",
+          "references": [
+            "Jeremiah 29:10",
+            "Jeremiah 31:31–34"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "The Yoke of Freedom (Galatians)",
+      "book": "Galatians",
+      "mainPassage": "Galatians 1:6–9; 2:20–21; 3:1–3, 24–29; 5:1, 13–25",
+      "storySummary": "Paul warns the Galatians not to go back to law-keeping for salvation. Christ made us free; walk by the Spirit.",
+      "sections": [
+        {
+          "name": "Spoken word / Verse 1",
+          "lyricExcerpt": "I am absolutely shocked how fast you’re turning away. / You foolish, foolish Galatians",
+          "references": [
+            "Galatians 1:6",
+            "Galatians 1:7–9",
+            "Galatians 3:1–3"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Pre-Chorus",
+          "lyricExcerpt": "Then Jesus died for nothing in the middle of the land!",
+          "references": [
+            "Galatians 5:2–4",
+            "Galatians 2:21"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "It was for freedom that the King was crucified!",
+          "references": [
+            "Galatians 5:1"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "The law was just a tutor, a warden for the night / No slave, no free, no male, no female in the line",
+          "references": [
+            "Galatians 3:23–29",
+            "Galatians 4:9"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "The fruit of the Spirit is love and the joy",
+          "references": [
+            "Galatians 5:13",
+            "Galatians 5:16",
+            "Galatians 5:22–23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "I am crucified with Christ.",
+          "references": [
+            "Galatians 2:20"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/1FuVonvxMM9YRpVODmKM7f",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026).",
+      "notes": "Verse 1 has a harsh line ('let him wither up and die'); Galatians 1:8–9 says 'accursed.' Soften for kids.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Timothy 1&2 Titus",
+      "book": "1 & 2 Timothy, Titus",
+      "mainPassage": "Titus 1–2; 1 Timothy 4; 2 Timothy 1–4",
+      "storySummary": "Paul's letters to Titus and Timothy: appoint blameless leaders, hold to sound doctrine, fan the gift into flame, keep preaching, and finish the race.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "I left you down in Crete to put the broken things in place / Don't let 'em look down on your youth",
+          "references": [
+            "Titus 1:5",
+            "Titus 2:2",
+            "1 Timothy 4:12",
+            "Titus 1:7–9",
+            "1 Timothy 1:4"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "So preach the word when it is easy, preach it when it's hard! / For God did not give us a spirit made of fear and shame",
+          "references": [
+            "2 Timothy 4:2",
+            "2 Timothy 2:3",
+            "2 Timothy 2:22",
+            "2 Timothy 1:6–7"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "They'll gather up the teachers who will scratch their itching ears / All Scripture is God-breathed",
+          "references": [
+            "1 Timothy 4:1",
+            "2 Timothy 4:3–4",
+            "2 Timothy 3:14–16"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I have fought the heavy battle, I have finished up the race!",
+          "references": [
+            "2 Timothy 4:6–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Bring my heavy cloak. / And bring the heavy scrolls.",
+          "references": [
+            "2 Timothy 4:13",
+            "2 Timothy 4:22"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/1xu3F30r43innAqtMLvvXY",
+      "status": "Released on Spotify album 13 Letters (Aug 25, 2026). Spotify title is \"Preach The Word (Timothy 1&2, Titus)\". Game Plan title \"Fan the Flame\" is still unconfirmed.",
+      "notes": "Spotify lists this as \"Preach The Word (Timothy 1&2, Titus)\". The Game Plan still says \"Fan the Flame\"; confirm the official title with Chris.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Useless Bronze (Samuel 1)",
+      "book": "1 Samuel",
+      "mainPassage": "1 Samuel 8–10; 16–19; 24",
+      "storySummary": "Israel asks for a king and Saul is chosen, but the Spirit leaves him. David, the shepherd, faces Goliath with a sling, then flees Saul's spears and waits for the promise.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "They cried out for a monarch to lead 'em in the fight / Picked a man named Saul 'cause he stood a head in height",
+          "references": [
+            "1 Samuel 8:4–7",
+            "1 Samuel 9:2",
+            "1 Samuel 16:13–14",
+            "1 Samuel 17:4–11"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "'Cause man looks at the armor, man looks at the sword / But the heart is all that matters to the eyes of the Lord!",
+          "references": [
+            "1 Samuel 16:7",
+            "1 Samuel 17:45–50"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "Here comes a little shepherd bringing bread and some cheese / Five smooth stones pulled right out of the brook",
+          "references": [
+            "1 Samuel 17:17–18",
+            "1 Samuel 17:38–40",
+            "1 Samuel 17:49–50"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Now the women are singing that David killed his tens of thousands / Throwing spears at the harpist, chasing ghosts in the night",
+          "references": [
+            "1 Samuel 18:6–11",
+            "1 Samuel 19:9–10",
+            "1 Samuel 22:1",
+            "1 Samuel 16:13"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Just a boy and a sling.",
+          "references": [
+            "1 Samuel 17:49–50"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/2Iz19A9Zq44eo6a9RRbD1G",
+      "status": "Released on Spotify EP The Shepherd's Crown (Jul 31, 2026).",
+      "notes": "",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Walk Humbly (Micah)",
+      "book": "Micah",
+      "mainPassage": "Micah 3; 5:1–5; 6:1–8; 7:18–20",
+      "storySummary": "God brings a case against His people. Leaders are corrupt, yet a ruler will come from Bethlehem. What God requires is justice, mercy, and a humble walk; He pardons and casts sins into the sea.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "Listen, says the Almighty, stand up, plead your case! / Let mountains hear your argument",
+          "references": [
+            "Micah 6:1–4"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Pre-Chorus",
+          "lyricExcerpt": "But Jacob's heads judge for bribes, priests teach for pay, / Prophets tell you only what you want to hear them say.",
+          "references": [
+            "Micah 3:11",
+            "Micah 3:9–10",
+            "Micah 2:1–2"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "What shall I bring to the mountain, before the throne? / Do justice, love true mercy, / Walk humbly with the Maker",
+          "references": [
+            "Micah 6:6–8"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "But from small Bethlehem, a dusty town, / The Ancient One is stepping down!",
+          "references": [
+            "Micah 5:1–2",
+            "Matthew 2:1–6"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "Who is a God like You, pardoning guilt? / Hurl wicked failures to the bottom of the deep!",
+          "references": [
+            "Micah 7:18–19"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/4Zczv1Q1nSnUQSwsLMcyX5",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "Bethlehem line works for Christmas season.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Walk into the Abyys (Esther)",
+      "book": "Esther",
+      "mainPassage": "Esther 2–8",
+      "storySummary": "Esther, hidden in the Persian court, learns of Haman's plot. She fasts, walks unbidden into the throne room, and is used 'for such a time as this.' Haman hangs on his own gallows.",
+      "sections": [
+        {
+          "name": "Verse 1 (unlabeled)",
+          "lyricExcerpt": "Behind the velvet curtains in the citadel of Susa / My uncle Mordecai is weeping in the sackcloth",
+          "references": [
+            "Esther 1:2–4",
+            "Esther 2:10",
+            "Esther 3:5–7",
+            "Esther 4:1–3"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "And the gallows have been built at fifty cubits on the tree! / Maybe you were made for such a time as this.",
+          "references": [
+            "Esther 5:14",
+            "Esther 4:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "You can’t walk into the throne room unless you hear the calling / So fast for three days, don't eat and don't you drink",
+          "references": [
+            "Esther 4:11",
+            "Esther 4:13–16"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "He extends the golden scepter! / The villain's gonna hang on the rope that he had strung!",
+          "references": [
+            "Esther 5:1–2",
+            "Esther 7:9–10"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "If I perish, I perish.",
+          "references": [
+            "Esther 4:16"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand; not found on the public album pages checked.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Weight of the Ashes (Lamentations)",
+      "book": "Lamentations",
+      "mainPassage": "Lamentations 1–5 (key: 3:22–23)",
+      "storySummary": "Grief over the destruction of Jerusalem, and the hope that God's mercies are new every morning.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "How lonely sits the city that once was full of men",
+          "references": [
+            "Lamentations 1:1–2",
+            "Lamentations 1:4–5"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 2",
+          "lyricExcerpt": "Oh, the gold has lost its luster, and the stones are scattered down / We are drinking from the bitter cup, the wormwood and the gall",
+          "references": [
+            "Lamentations 4:1",
+            "Lamentations 3:15",
+            "Lamentations 2:18–19"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "The jackals feed their young, but my people cannot eat / The Lord has bent His mighty bow",
+          "references": [
+            "Lamentations 4:3–5",
+            "Lamentations 3:1",
+            "Lamentations 3:7",
+            "Lamentations 3:12"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Turn (hope)",
+          "lyricExcerpt": "The steadfast love of the Maker never ceases in the night! / They are new every morning",
+          "references": [
+            "Lamentations 3:19–23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Restore us, O Lord, and we will be restored",
+          "references": [
+            "Lamentations 5:21–22"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Wheels in wheels (Ezikiel)",
+      "book": "Ezekiel",
+      "mainPassage": "Ezekiel 1; 3; 11; 36–37; 47",
+      "storySummary": "Ezekiel's vision of God's glory and wheels, his watchman duty, God's glory leaving the temple, a new heart, the valley of dry bones, and the river from the temple.",
+      "sections": [
+        {
+          "name": "Part 1",
+          "lyricExcerpt": "Down by the river Chebar, looking up into the sky / Four living creatures",
+          "references": [
+            "Ezekiel 1:1–28"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "I’m the watchman on the wall, blowing on the horn! / The glory of the Maker has departed from the land!",
+          "references": [
+            "Ezekiel 3:17",
+            "Ezekiel 3:1–3",
+            "Ezekiel 3:14",
+            "Ezekiel 11:22–23"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Part 3",
+          "lyricExcerpt": "He set me in a valley full of dry and dusty bone / And an army stood upon its feet, breathing once again!",
+          "references": [
+            "Ezekiel 37:1–10"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "I’m gonna take that heart of stone, and rip it from your chest... / Put My Spirit right inside you",
+          "references": [
+            "Ezekiel 36:26–27",
+            "Ezekiel 47:1–12"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Breath from the four winds",
+          "references": [
+            "Ezekiel 37:9"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": null,
+      "status": "Spotify link not on hand.",
+      "notes": "Sheet spells 'Ezikiel'. 'Psychedelic dream' is a lyric flourish.",
+      "hasSpotifyLink": false
+    },
+    {
+      "title": "Where You Go, I Will Go (Ruth)",
+      "book": "Ruth",
+      "mainPassage": "Ruth 1–4 (key verses 1:16–17; 2:12; 3:9; 4:13–22)",
+      "storySummary": "Naomi, widowed in Moab, returns to Bethlehem; Ruth refuses to leave her. Ruth gleans in Boaz's field, Boaz becomes her kinsman-redeemer, and their line leads to King David.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "There’s three widows weeping on the dusty Moab road / Naomi said, \"Go back, my girls,",
+          "references": [
+            "Ruth 1:1–13",
+            "Ruth 1:14–19"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Where you go, I will go, where you stay, I will stay / Your God will be my God",
+          "references": [
+            "Ruth 1:16–17",
+            "Ruth 1:22"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "I saw her in the barley field, gleaning in the heat / Underneath the wings of the Lord she's come to hide",
+          "references": [
+            "Ruth 2:2–17",
+            "Ruth 2:12",
+            "Ruth 2:20"
+          ],
+          "kind": "quoted/near-quote + retells/alludes"
+        },
+        {
+          "name": "Bridge (unlabeled)",
+          "lyricExcerpt": "Down at the threshing floor, underneath the starry night / He spread his cloak across me and he promised to redeem",
+          "references": [
+            "Ruth 3:1–15",
+            "Ruth 3:9"
+          ],
+          "kind": "retells/alludes"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "From the gleaner in the field to the lineage of a king.",
+          "references": [
+            "Ruth 4:13–22",
+            "Matthew 1:5–6"
+          ],
+          "kind": "retells/alludes"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/6AbMpxreWvR6cwxtISukZv",
+      "status": "Released (Apple + Spotify).",
+      "notes": "Sheet has a female and male vocal. Gentle, good for family audience.",
+      "hasSpotifyLink": true
+    },
+    {
+      "title": "Windows of the Heavens (Malachi)",
+      "book": "Malachi",
+      "mainPassage": "Malachi 1–4",
+      "storySummary": "God confronts careless worship and withheld tithes, promises to refine His people, remembers those who fear Him, and points to the coming Sun of Righteousness and the sending of Elijah.",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "lyricExcerpt": "You ask Me, \"How have You loved us?\" while bringing the blind and the lame, / Offering sick on the altar",
+          "references": [
+            "Malachi 1:2",
+            "Malachi 1:6–8",
+            "Malachi 1:14"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Chorus",
+          "lyricExcerpt": "Who can endure when He enters the room?! / Bring the whole tithe, watch the heavens roll down",
+          "references": [
+            "Malachi 3:2–3",
+            "Malachi 3:10"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Verse 2",
+          "lyricExcerpt": "You rob Me in tithes and in offerings / A father will spare his own son who serves him",
+          "references": [
+            "Malachi 3:8–9",
+            "Malachi 3:14–17"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Bridge",
+          "lyricExcerpt": "But Sun of Righteousness rises, healing the souls of the just! / Leap from the stall like calves in the spring!",
+          "references": [
+            "Malachi 4:1–3"
+          ],
+          "kind": "quoted/near-quote"
+        },
+        {
+          "name": "Outro",
+          "lyricExcerpt": "Remember the law. / Elijah is sent.",
+          "references": [
+            "Malachi 4:4–6"
+          ],
+          "kind": "quoted/near-quote"
+        }
+      ],
+      "spotifyUrl": "https://open.spotify.com/track/4mAha7GypA3TeVCVayMNHM",
+      "status": "On Spotify album 'Before the Silence'.",
+      "notes": "Last book of the Old Testament; Elijah link back to Week 1.",
+      "hasSpotifyLink": true
+    }
+  ],
+  "suggestedOrder": [
+    {
+      "week": 1,
+      "startsAround": "Dec 7",
+      "title": "Fire on the Mountain (Kings 1)",
+      "mainPassage": "1 Kings 11–18",
+      "why": "Chris's chosen starter; Elijah on Carmel; 4 of the 5 sections are clear retellings; Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/5uWPYpCCO78N1ud8jDBJBa"
+    },
+    {
+      "week": 2,
+      "startsAround": "Dec 14",
+      "title": "Belly of the Deep (Jonah)",
+      "mainPassage": "Jonah 1–4",
+      "why": "Short, vivid story with all four chapters in the song; easy 5-day study; Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/3siYFsYgO5XjcMspqoNoC3"
+    },
+    {
+      "week": 3,
+      "startsAround": "Dec 21",
+      "title": "Healing in His Hands (Luke)",
+      "mainPassage": "Luke 2; 15; 19; 23–24",
+      "why": "Christmas week: starts with the shepherds and angels (Luke 2); Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/1ETOGQZtFW85F6YrEtm2Hl"
+    },
+    {
+      "week": 4,
+      "startsAround": "Dec 28",
+      "title": "Carried the Day (Romans)",
+      "mainPassage": "Romans 3, 5, 7–8, 12",
+      "why": "Matches the Dec 28 Romans ad; the most direct quotations; Spotify link confirmed (two IDs, see notes).",
+      "spotifyUrl": "https://open.spotify.com/track/6D51hn1BSizrxQ3Dpm1zlt"
+    },
+    {
+      "week": 5,
+      "startsAround": "Jan 4",
+      "title": "Chasing after the Wind (Ecclesiastes)",
+      "mainPassage": "Ecclesiastes 1–3; 12",
+      "why": "New Year reflection ('a time for everything'); Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/3cu44Cs8SuRHCK6w2u0z98"
+    },
+    {
+      "week": 6,
+      "startsAround": "Jan 11",
+      "title": "Where You Go, I Will Go (Ruth)",
+      "mainPassage": "Ruth 1–4",
+      "why": "Gentle four-chapter story with a clear chorus quote (Ruth 1:16–17); ends at David's family tree; Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/6AbMpxreWvR6cwxtISukZv"
+    },
+    {
+      "week": 7,
+      "startsAround": "Jan 18",
+      "title": "Come on Home (Hosea)",
+      "mainPassage": "Hosea 1–3",
+      "why": "Story of faithful love; tell gently for kids; Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/2VvZikZupXaXsI6HGqX73p"
+    },
+    {
+      "week": 8,
+      "startsAround": "Jan 25",
+      "title": "Walk Humbly (Micah)",
+      "mainPassage": "Micah 5–6; 7:18–19",
+      "why": "Micah 6:8 is a strong memory verse and the Bethlehem verse ties back to Christmas; Spotify link confirmed.",
+      "spotifyUrl": "https://open.spotify.com/track/4Zczv1Q1nSnUQSwsLMcyX5"
+    }
+  ],
+  "alternates": [
+    "Chariot of Ashes (Kings 2) (natural sequel to week 1)",
+    "Climbing the Watchtower (Habakkuk)",
+    "Not By Might (Zechariah) (Palm Sunday/Christmas link; fix 'Cedar' vs myrtle first)",
+    "Windows of the Heavens (Malachi) (ends with Elijah, links to week 1)",
+    "The Great Day (Zephaniah) (ends on 3:17)",
+    "Consider Your Ways (Haggai)",
+    "Listen Here My Son (Proverbs)",
+    "The Foolishness of Babylon (1 Corinthians) (1 Cor 13 love)",
+    "Rend Your Heart (Joel) (pair with Acts)",
+    "The Lion from the South (Amos) (justice)"
+  ],
+  "lyricsNeededFromChris": [],
+  "alsoNoSheetNotInTheParentList": [],
+  "flags": {
+    "notReleasedOrUnconfirmed": [
+      "Moses’s Song",
+      "A Grateful Christian Son",
+      "In My Side Car"
+    ],
+    "excludedFromWeeklyOrder": [
+      "Moses’s Song (KJV text, maybe unreleased)",
+      "A Grateful Christian Son (not Scripture-based)",
+      "In My Side Car (instrumental)",
+      "Kicking Down the Gallows (testimony, substance-abuse themes; Chris's call)",
+      "Mark Me Like a Seal (romantic imagery; not kid-friendly)",
+      "Mercy Unrelenting (devotional, no story)"
+    ]
+  },
+  "noConfirmedSpotifyLink": [
+    "4 in the Fire (Daniel)",
+    "A Grateful Christian Son",
+    "God is Love (John1,2,3 & Jude)",
+    "Here am I, Send Me (Isaiah)",
+    "In My Side Car",
+    "Jesus Is The Greater (Hebrews)",
+    "Kingdom Standing in the Light (Mathew)",
+    "Living Hope (Peter 1,&2)",
+    "Moses’s Song",
+    "The Fire Is Falling (Acts)",
+    "The Grand Design (John)",
+    "The Throne of the Lamb (Revelations)",
+    "The Wall of Bones (Nehemiah)",
+    "The Weeping Prophet (Jeremiah)",
+    "Walk into the Abyys (Esther)",
+    "Weight of the Ashes (Lamentations)",
+    "Wheels in wheels (Ezikiel)"
+  ]
+}
