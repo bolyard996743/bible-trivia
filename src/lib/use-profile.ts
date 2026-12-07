@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { getPlayerRepository, savePlayerState } from "./account/repository";
-import type { StoredState } from "./storage";
+import { sameStoredState, type StoredState } from "./storage";
 
 /**
  * A save bumps this. A profile reload that started earlier must not
@@ -26,7 +26,9 @@ export function useProfile() {
         .load()
         .then((next) => {
           if (!active || id !== request || seen !== profileRevision) return;
-          setState(next);
+          // Account sync, focus, and storage events re-read this profile often.
+          // Replacing it with an equal copy restarts effects that are waiting on it.
+          setState((current) => (sameStoredState(current, next) ? current : next));
           setReady(true);
         });
     };

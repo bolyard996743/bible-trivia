@@ -1,5 +1,6 @@
 import { DailyDevotionCard } from "@/components/DailyDevotionCard";
 import { HomeClient } from "@/components/HomeClient";
+import { VerseChallengeCard } from "@/components/VerseChallengeCard";
 import { questionsForDisplay } from "@/lib/bible/present";
 import { loadCatalog } from "@/lib/content/load";
 import { loadDailyDevotion } from "@/lib/devotion/load";
@@ -19,6 +20,7 @@ export default async function HomePage({
   return (
     <div className="grid gap-6">
       <DailyDevotionCard devotion={devotion} />
+      <VerseChallengeCard />
       <HomeClient
         questions={questionsForDisplay(catalog.questions)}
         lines={catalog.lines}
