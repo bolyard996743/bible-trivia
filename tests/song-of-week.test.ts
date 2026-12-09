@@ -109,10 +109,12 @@ describe("song of the week selection", () => {
       const song = selectSongOfWeek(onDay(day));
       expect(song.weekStart).toBe("2026-12-21");
       expect(song.title).toBe(CHRISTMAS_TITLE);
+      expect(song.hasStudy).toBe(true);
     }
     const later = selectSongOfWeek(onDay("2028-12-25"));
     expect(later.weekStart).toBe("2028-12-25");
     expect(later.title).toBe(CHRISTMAS_TITLE);
+    expect(later.hasStudy).toBe(true);
     expect(schedule[3]?.title).not.toBe(CHRISTMAS_TITLE);
   });
 
@@ -122,9 +124,11 @@ describe("song of the week selection", () => {
       const song = selectSongOfWeek(onDay(day));
       expect(song.weekStart).toBe("2027-03-22");
       expect(song.title).toBe(EASTER_TITLE);
+      expect(song.hasStudy).toBe(false);
     }
     const later = selectSongOfWeek(onDay("2028-04-10"));
     expect(later.title).toBe(EASTER_TITLE);
+    expect(later.hasStudy).toBe(false);
     expect(later.weekStart).toBe("2028-04-10");
     expect(schedule[18]?.title).not.toBe(EASTER_TITLE);
     const before = selectSongOfWeek(onDay("2026-04-05"));
@@ -196,8 +200,14 @@ describe("song of the week selection", () => {
       "Something to think about",
       "Trivia",
     ]);
+    const studied = new Set([
+      "Fire on the Mountain (Kings 1)",
+      "Belly of the Deep (Jonah)",
+      "Healing in His Hands (Luke)",
+      "Carried the Day (Romans)",
+    ]);
     for (const entry of schedule) {
-      if (entry.title === "Fire on the Mountain (Kings 1)") expect(studyForTitle(entry.title)).not.toBeNull();
+      if (studied.has(entry.title)) expect(studyForTitle(entry.title)?.title).toBe(entry.title);
       else expect(studyForTitle(entry.title)).toBeNull();
     }
     const song = selectSongOfWeek(onDay("2026-12-07"));
@@ -260,13 +270,31 @@ describe("song of the week selection", () => {
   });
 
   it("hides the study button on weeks that have no study", () => {
-    for (const day of ["2026-12-14", "2026-12-21", "2027-03-22", "2026-11-30"]) {
+    for (const day of ["2027-01-04", "2027-03-22", "2026-11-30"]) {
       const song = selectSongOfWeek(onDay(day));
-      expect(song.title).not.toBe("Fire on the Mountain (Kings 1)");
       expect(song.hasStudy).toBe(false);
       const markup = renderToStaticMarkup(createElement(SongOfWeekCard, { song }));
       expect(markup).not.toContain("Study this song");
       expect(markup).not.toContain("song-study-link");
+    }
+  });
+
+  it("shows the study button for the song selected by ?asOf=", () => {
+    const cases = [
+      { day: "2026-12-10", title: "Fire on the Mountain (Kings 1)", href: "/song/2026-12-07" },
+      { day: "2026-12-15", title: "Belly of the Deep (Jonah)", href: "/song/2026-12-14" },
+      { day: "2026-12-22", title: "Healing in His Hands (Luke)", href: "/song/2026-12-21" },
+      { day: "2026-12-29", title: "Carried the Day (Romans)", href: "/song/2026-12-28" },
+    ];
+    for (const item of cases) {
+      const date = dateFromSeasonParam(item.day);
+      if (!date) throw new Error(item.day);
+      const song = selectSongOfWeek(date);
+      expect(song.title).toBe(item.title);
+      expect(song.hasStudy).toBe(true);
+      const markup = renderToStaticMarkup(createElement(SongOfWeekCard, { song }));
+      expect(markup).toContain("Study this song");
+      expect(markup).toContain(`href="${item.href}"`);
     }
   });
 
@@ -312,6 +340,29 @@ describe("song of the week selection", () => {
     expect(easter).toContain("Study coming soon");
     expect(easter).not.toContain("The story behind the song");
 
+    const week2 = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2" }) }));
+    expect(week2).toContain("Belly of the Deep (Jonah)");
+    expect(week2).toContain("The word came softly in the wind");
+    expect(week2).toContain("The story behind the song");
+    expect(week2).not.toContain("Study coming soon");
+
+    const week3 = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "3" }) }));
+    expect(week3).toContain("Healing in His Hands (Luke)");
+    expect(week3).toContain("Oh, the Shepard is walking through the middle of the street!");
+    expect(week3).toContain("New King James Version");
+    expect(week3).not.toContain("Study coming soon");
+
+    const week4 = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "4" }) }));
+    expect(week4).toContain("Carried the Day (Romans)");
+    expect(week4).toContain("I looked at the law and it showed me the stain");
+    expect(week4).toContain("Thomas Nelson");
+    expect(week4).not.toContain("Study coming soon");
+
+    const christmas = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2028-12-25" }) }));
+    expect(christmas).toContain("Healing in His Hands (Luke)");
+    expect(christmas).toContain("Oh, the Shepard is walking through the middle of the street!");
+    expect(christmas).not.toContain("Study coming soon");
+
     const cardSource = fs.readFileSync(path.join(process.cwd(), "src/components/SongOfWeekCard.tsx"), "utf8");
     const playerSource = fs.readFileSync(path.join(process.cwd(), "src/components/SongPlayer.tsx"), "utf8");
     expect(cardSource + playerSource).not.toMatch(/songs\.json|schedule\.json|API_BIBLE|selectSongOfWeek/);
@@ -345,6 +396,9 @@ describe("song of the week selection", () => {
       .map((name) => fs.readFileSync(path.join(questionsDir, name), "utf8"))
       .join("\n");
     expect(scored).not.toContain("sotw01-1ki-0001");
+    expect(scored).not.toContain("sotw02-");
+    expect(scored).not.toContain("sotw03-");
+    expect(scored).not.toContain("sotw04-");
     expect(scored).not.toContain("On Mount Carmel Elijah asked the people");
   });
 });
