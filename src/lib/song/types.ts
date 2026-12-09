@@ -1,16 +1,58 @@
-/** One part of a song, tied to the NKJV passages it points to. */
-export type SongStudySection = {
-  /** Verse, chorus, or other part name. */
-  part: string;
-  /** NKJV passage references for this part. These are never invented. */
-  passages: string[];
-  /** Study text that connects the part to those passages. */
+/** NKJV verse quoted in a study. The words are the approved text. */
+export type SongStudyVerse = {
+  ref: string;
   text: string;
 };
 
+/** A lyric line, with the NKJV verses quoted under it. */
+export type SongStudyLine = {
+  lyric: string;
+  verses: SongStudyVerse[];
+};
+
+/** Verse, chorus, bridge, or outro inside the song section. */
+export type SongStudyMovement = {
+  name: string;
+  lines: SongStudyLine[];
+  connects: string;
+  teaching: string;
+  /** Verses quoted with the teaching, not under a lyric line. */
+  teachingVerses?: SongStudyVerse[];
+};
+
 /**
- * Weekly study for one song title. A study is ready only when it has
- * sections, and every section has a part, at least one passage, and text.
+ * A study question. It is not part of the scored game.
+ * The answer stays hidden until the reader asks to see it.
+ */
+export type SongStudyTriviaItem = {
+  prompt: string;
+  choices: { id: string; text: string }[];
+  /** Choice id. Used only after the reader taps to reveal the answer. */
+  answer: string;
+  verses: SongStudyVerse[];
+  takeaway: string;
+};
+
+/**
+ * One part of a study. A plain part still has a name, passage references,
+ * and text. Song movements and trivia are optional, so a week with only
+ * those three fields keeps working.
+ */
+export type SongStudySection = {
+  /** Section or song-part name. */
+  part: string;
+  /** NKJV passage references for this part. These are never invented. */
+  passages: string[];
+  /** Study text. Empty when the section is carried by movements or trivia. */
+  text: string;
+  movements?: SongStudyMovement[];
+  trivia?: SongStudyTriviaItem[];
+};
+
+/**
+ * Weekly study for one song title. A study is ready when it has sections,
+ * and every section has a part plus story text, song movements, or trivia.
+ * Weeks with no ready study stay on the placeholder.
  */
 export type SongStudy = {
   /** Exact title from the song schedule. */
