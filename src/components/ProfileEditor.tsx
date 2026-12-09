@@ -90,7 +90,8 @@ export function ProfileEditor({
   });
 
   return (
-    <form onSubmit={save} className="grid gap-8">
+    <div className="grid gap-8">
+      <form onSubmit={save} className="grid gap-8">
       <div className="grid gap-3">
         <h1 className="text-3xl font-semibold text-grove-deep">
           {mode === "setup" ? "Choose a mentor" : "Settings"}
@@ -183,12 +184,13 @@ export function ProfileEditor({
       >
         {mode === "setup" ? "Continue" : "Save"}
       </button>
+    </form>
       {mode === "settings" ? (
         <section className="grid gap-3 border-t border-line pt-8">
           <ReportProblem />
           {auth.email ? <DeleteAccountControl /> : null}
         </section>
       ) : null}
-    </form>
+    </div>
   );
 }

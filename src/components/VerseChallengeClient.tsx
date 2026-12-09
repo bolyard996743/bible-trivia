@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { gradeVerseChallengeAction, openVerseChallengeAction } from "@/app/daily/actions";
 import { FetchedPassage } from "@/components/FetchedPassage";
+import { prefetchPassages } from "@/lib/bible/passage-client";
 import { MascotMark } from "@/components/MascotMark";
 import { PromptText } from "@/components/PromptText";
 import { chicagoDateKey } from "@/lib/devotion/date";
@@ -113,6 +114,12 @@ export function VerseChallengeClient() {
     };
   }, [ready, placed, stage, ageGroup, today]);
 
+  const askRefs = ask?.refs.join("\n") ?? "";
+  useEffect(() => {
+    if (!askRefs) return;
+    prefetchPassages(askRefs.split("\n"));
+  }, [askRefs]);
+
   if (!ready || !state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
 
   const done = record?.day === today ? record : null;
@@ -127,6 +134,7 @@ export function VerseChallengeClient() {
     if (!decision.accepted) return;
     submitted.current = true;
     setBusy(true);
+    if (ask.refs.length > 0) prefetchPassages(ask.refs);
     const graded = await gradeVerseChallengeAction(state.progress.stage ?? null, state.ageGroup, ask.id, choiceId);
     if (!graded) {
       submitted.current = false;

@@ -3,7 +3,7 @@ import { act, createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AgeGate } from "@/lib/account/age-gate";
-import { buildContactMailto } from "@/components/ContactUs";
+import { REPORT_SAVED } from "@/lib/report/problem";
 
 const access = vi.hoisted(() => ({
   age: { version: 1, bracket: "child", under13: true } as AgeGate,
@@ -46,10 +46,11 @@ afterEach(() => {
   act(() => root?.unmount());
   root = null;
   document.body.innerHTML = "";
+  vi.unstubAllGlobals();
 });
 
 describe("report a problem", () => {
-  it("sits above Delete account for a child and keeps the address off the page", () => {
+  it("sits above Delete account for a child and keeps the address off the page", async () => {
     const address = hiddenAddress();
     access.age = { version: 1, bracket: "child", under13: true };
     access.email = "player@example.com";
@@ -75,20 +76,50 @@ describe("report a problem", () => {
     expect(view.innerHTML).not.toContain(address.split("@")[0] ?? "");
     expect(view.innerHTML).not.toContain("mailto:");
     expect(view.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(view.querySelector("[data-testid=report-problem-form]")).toBeNull();
 
     const assigned: string[] = [];
     const assign = vi.spyOn(window.location, "assign").mockImplementation((url) => {
       assigned.push(String(url));
     });
+    const calls: { url: string; body: string }[] = [];
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url: String(url), body: String(init?.body ?? "") });
+      return { ok: true, json: async () => ({ ok: true }) };
+    });
+    vi.stubGlobal("fetch", fetchMock);
     act(() => {
       report.click();
     });
-    expect(assigned).toEqual([buildContactMailto("Noble Bereans problem")]);
-    expect(assigned[0]).toBe(`mailto:${address}?subject=Noble%20Bereans%20problem`);
-    expect(buildContactMailto()).toBe(`mailto:${address}?subject=Noble%20Bereans`);
+    const form = view.querySelector("[data-testid=report-problem-form]");
+    const area = view.querySelector("[data-testid=report-problem-message]");
+    expect(form).toBeInstanceOf(HTMLFormElement);
+    expect(area).toBeInstanceOf(HTMLTextAreaElement);
+    expect(view.textContent).toContain("You do not need to share your name.");
+    expect(area?.getAttribute("placeholder")).toBeNull();
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+      setter?.call(area, "The verse page looked stuck.");
+      area?.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const send = [...view.querySelectorAll("button")].find((button) => button.textContent === "Send");
+    expect(send).toBeInstanceOf(HTMLButtonElement);
+    await act(async () => {
+      (send as HTMLButtonElement).click();
+    });
+    expect(assigned).toEqual([]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.url).toBe("/api/report-problem");
+    const sent = JSON.parse(calls[0]?.body ?? "{}") as { topic?: string; message?: string; page?: string };
+    expect(sent.topic).toBe("problem");
+    expect(sent.message).toBe("The verse page looked stuck.");
+    expect(sent).not.toHaveProperty("email");
+    expect(JSON.stringify(sent)).not.toContain(address);
+    expect(view.textContent).toContain(REPORT_SAVED);
     expect(view.innerHTML).not.toContain(address);
     expect(view.innerHTML).not.toContain("mailto:");
     assign.mockRestore();
+    vi.unstubAllGlobals();
 
     act(() => root?.unmount());
     root = null;

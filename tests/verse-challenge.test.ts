@@ -151,8 +151,11 @@ describe("daily verse challenge selection", () => {
     const adult = toVerseAsk(sample, "adult");
     expect(child.prompt).toBe("Child prompt wording");
     expect(adult.prompt).toBe("Adult prompt wording");
+    expect(child.refs).toEqual(["John 11:35"]);
+    expect(adult.refs).toEqual(child.refs);
     expect(child).not.toHaveProperty("answer");
     expect(JSON.stringify(child)).not.toMatch(/"answer"/);
+    expect(JSON.stringify(child)).not.toContain("Jesus wept.");
     const missed = gradeVerseChoice(sample, "b", "child");
     expect(missed.correct).toBe(false);
     expect(missed.explanation).toBe("This verse is short and kind.");

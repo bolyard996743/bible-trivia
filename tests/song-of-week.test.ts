@@ -205,6 +205,10 @@ describe("song of the week selection", () => {
       "Belly of the Deep (Jonah)",
       "Healing in His Hands (Luke)",
       "Carried the Day (Romans)",
+      "Chasing after the Wind (Ecclesiastes)",
+      "Where You Go, I Will Go (Ruth)",
+      "Come on Home (Hosea)",
+      "Walk Humbly (Micah)",
     ]);
     for (const entry of schedule) {
       if (studied.has(entry.title)) expect(studyForTitle(entry.title)?.title).toBe(entry.title);
@@ -270,9 +274,9 @@ describe("song of the week selection", () => {
   });
 
   it("hides the study button on weeks that have no study", () => {
-    for (const day of ["2027-01-04", "2027-03-22", "2026-11-30"]) {
+    for (const day of ["2027-02-01", "2027-02-08", "2027-03-22"]) {
       const song = selectSongOfWeek(onDay(day));
-      expect(song.hasStudy).toBe(false);
+      expect([day, song.title, song.hasStudy]).toEqual([day, song.title, false]);
       const markup = renderToStaticMarkup(createElement(SongOfWeekCard, { song }));
       expect(markup).not.toContain("Study this song");
       expect(markup).not.toContain("song-study-link");
@@ -285,6 +289,10 @@ describe("song of the week selection", () => {
       { day: "2026-12-15", title: "Belly of the Deep (Jonah)", href: "/song/2026-12-14" },
       { day: "2026-12-22", title: "Healing in His Hands (Luke)", href: "/song/2026-12-21" },
       { day: "2026-12-29", title: "Carried the Day (Romans)", href: "/song/2026-12-28" },
+      { day: "2027-01-04", title: "Chasing after the Wind (Ecclesiastes)", href: "/song/2027-01-04" },
+      { day: "2027-01-11", title: "Where You Go, I Will Go (Ruth)", href: "/song/2027-01-11" },
+      { day: "2027-01-18", title: "Come on Home (Hosea)", href: "/song/2027-01-18" },
+      { day: "2027-01-25", title: "Walk Humbly (Micah)", href: "/song/2027-01-25" },
     ];
     for (const item of cases) {
       const date = dateFromSeasonParam(item.day);
@@ -325,6 +333,10 @@ describe("song of the week selection", () => {
     expect(page).toContain("Trivia");
     expect(page).toContain("Fire on the Mountain (Kings 1)");
     expect(page).toContain("Bolyard Garage");
+    expect(page).toContain("Back to Home");
+    expect(page).toContain('href="/home"');
+    expect(page).toContain('data-testid="song-week-label"');
+    expect(page).toContain("Week 1");
     expect(page).not.toContain("Study coming soon");
 
     const dated = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2026-12-07" }) }));
@@ -357,6 +369,38 @@ describe("song of the week selection", () => {
     expect(week4).toContain("I looked at the law and it showed me the stain");
     expect(week4).toContain("Thomas Nelson");
     expect(week4).not.toContain("Study coming soon");
+
+    const laterWeeks = [
+      { week: "5", day: "2027-01-04", title: "Chasing after the Wind (Ecclesiastes)" },
+      { week: "6", day: "2027-01-11", title: "Where You Go, I Will Go (Ruth)" },
+      { week: "7", day: "2027-01-18", title: "Come on Home (Hosea)" },
+      { week: "8", day: "2027-01-25", title: "Walk Humbly (Micah)" },
+    ];
+    for (const item of laterWeeks) {
+      const study = studyForTitle(item.title);
+      const lyric = study?.sections[1]?.movements?.[0]?.lines[0]?.lyric;
+      const verse = study?.sections[1]?.movements?.[0]?.lines[0]?.verses[0]?.text;
+      if (!lyric || !verse) throw new Error(item.title);
+      const song = selectSongOfWeek(onDay(item.day));
+      expect(song.weekNumber).toBe(Number(item.week));
+      expect(song.weekStart).toBe(item.day);
+      expect(song.hasStudy).toBe(true);
+      const markup = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: item.week }) }));
+      expect(markup).toContain(item.title);
+      expect(markup).toContain(lyric);
+      expect(markup).toContain(verse);
+      expect(markup).toContain("The story behind the song");
+      expect(markup).toContain("New King James Version");
+      expect(markup).toContain("Thomas Nelson");
+      expect(markup).toContain("API.Bible");
+      expect(markup).toContain("Back to Home");
+      expect(markup).toContain(`Week ${item.week}`);
+      expect(markup).not.toContain("Study coming soon");
+      const dated = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: item.day }) }));
+      expect(dated).toContain(lyric);
+      expect(dated).toContain(`Week ${item.week}`);
+      expect(dated).toContain('href="/home"');
+    }
 
     const christmas = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2028-12-25" }) }));
     expect(christmas).toContain("Healing in His Hands (Luke)");
@@ -399,6 +443,10 @@ describe("song of the week selection", () => {
     expect(scored).not.toContain("sotw02-");
     expect(scored).not.toContain("sotw03-");
     expect(scored).not.toContain("sotw04-");
+    expect(scored).not.toContain("sotw05-");
+    expect(scored).not.toContain("sotw06-");
+    expect(scored).not.toContain("sotw07-");
+    expect(scored).not.toContain("sotw08-");
     expect(scored).not.toContain("On Mount Carmel Elijah asked the people");
   });
 });

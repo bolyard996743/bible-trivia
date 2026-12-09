@@ -6,7 +6,6 @@ import { createRoot, type Root } from "react-dom/client";
 import { act } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NKJV_COPYRIGHT } from "@/lib/bible/notice";
-import { buildContactMailto } from "@/components/ContactUs";
 import {
   CONTACT_LINE,
   FOOTER_LINKS,
@@ -180,7 +179,10 @@ describe("legal pages", () => {
 
     const legalText = `${PRIVACY_INTRO} ${joined(PRIVACY_SECTIONS)} ${TERMS_INTRO} ${joined(TERMS_SECTIONS)}`;
     expect(legalText).not.toContain(address);
-    expect(readSourceTree(path.join(process.cwd(), "src"))).not.toContain(address);
+    const source = readSourceTree(path.join(process.cwd(), "src"));
+    expect(source).not.toContain(address);
+    expect(source).not.toContain("mailto:");
+    expect(source).not.toContain(address.split("@")[0] ?? "");
 
     const assigned: string[] = [];
     const assign = vi.spyOn(window.location, "assign").mockImplementation((url) => {
@@ -199,9 +201,11 @@ describe("legal pages", () => {
     act(() => {
       (control as HTMLButtonElement).click();
     });
-    expect(assigned).toEqual([buildContactMailto()]);
-    expect(assigned[0]).toBe(`mailto:${address}?subject=Noble%20Bereans`);
+    expect(assigned).toEqual([]);
+    expect(view.querySelector("[data-testid=contact-us-form]")).not.toBeNull();
+    expect(view.querySelector("[data-testid=contact-us-message]")).toBeInstanceOf(HTMLTextAreaElement);
     expect(view.innerHTML).not.toContain(address);
+    expect(view.innerHTML).not.toContain("mailto:");
     assign.mockRestore();
   });
 });
