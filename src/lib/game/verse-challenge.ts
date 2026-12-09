@@ -13,6 +13,8 @@ export type VerseAsk = {
   id: string;
   prompt: string;
   choices: { id: string; text: string }[];
+  /** NKJV references for this question. The choice text is not included. */
+  refs: string[];
 };
 
 export type VerseGrade = {
@@ -91,12 +93,20 @@ export function selectVerseChallenge(
   return questionOnDay(verseChallengePool(questions, stage, path), date);
 }
 
-/** Prompt and choices only. The answer id is not included. */
+function nkjvRefs(question: Question): string[] {
+  return question.teaching.verses
+    .filter((verse) => verse.translation === "NKJV")
+    .map((verse) => verse.ref.trim())
+    .filter((ref) => ref.length > 0);
+}
+
+/** Prompt, choices, and verse references. The answer id and verse wording are not included. */
 export function toVerseAsk(question: Question, age: AgeGroup): VerseAsk {
   return {
     id: question.id,
     prompt: pickWording(question.prompt, age),
     choices: question.choices.map((choice) => ({ id: choice.id, text: choice.text })),
+    refs: nkjvRefs(question),
   };
 }
 
@@ -108,10 +118,7 @@ export function gradeVerseChoice(question: Question, choiceId: string, age: AgeG
   if (REVEAL_PHRASES.some((phrase) => phrase.test(explanation))) explanation = "";
   return {
     correct: choiceId === question.answer,
-    refs: question.teaching.verses
-      .filter((verse) => verse.translation === "NKJV")
-      .map((verse) => verse.ref.trim())
-      .filter((ref) => ref.length > 0),
+    refs: nkjvRefs(question),
     explanation,
   };
 }
