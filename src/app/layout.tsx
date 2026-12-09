@@ -3,6 +3,7 @@ import Script from "next/script";
 import { AccountSync } from "@/components/AccountSync";
 import { RegisterSW } from "@/components/RegisterSW";
 import { Shell } from "@/components/Shell";
+import { WebAnalytics } from "@/components/WebAnalytics";
 import { PRODUCTION_ORIGIN, siteOrigin } from "@/lib/site-url";
 import { THEME_BOOT } from "@/lib/theme";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <RegisterSW />
         <AccountSync />
         <Shell>{children}</Shell>
+        <WebAnalytics />
       </body>
     </html>
   );
