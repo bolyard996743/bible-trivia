@@ -1,3 +1,393 @@
 {
-  "studies": []
+  "studies": [
+    {
+      "title": "Fire on the Mountain (Kings 1)",
+      "sections": [
+        {
+          "part": "The story behind the song",
+          "passages": [
+            "1 Kings 11–18"
+          ],
+          "text": "Solomon built the temple and was given a wise and understanding heart (1 Kings 3:12; 6:14). But King Solomon loved many foreign women, and when he was old his wives turned his heart after other gods (11:1, 4). The LORD told Solomon that He would tear the kingdom away, though not in Solomon's days and not all of it, for the sake of David and of Jerusalem (11:11-13). The prophet Ahijah met Jeroboam, tore a new garment into pieces, and told him to take ten of them, for the LORD would give him ten tribes (11:29-31).\n\nAfter Solomon, the people came to his son Rehoboam at Shechem and asked him to lighten the heavy yoke (12:1, 4). Rehoboam set aside the advice of the elders and answered the people roughly (12:6, 13-14). The text says the turn of events was from the LORD, that He might fulfill His word (12:15). Israel went away to their tents, and Jeroboam was made king over Israel, while Judah followed the house of David (12:16, 20). Jeroboam then made two calves of gold and set them up in Bethel and Dan (12:28-29). Many of the kings after him are said to have done evil in the sight of the LORD (15:26, 34; 16:25-26), and Ahab did more evil than all who were before him. He married Jezebel, served Baal, and set up an altar for Baal in Samaria (16:30-32).\n\nInto those days came Elijah the Tishbite, who told Ahab there would be no dew nor rain except at his word (17:1). In the third year the word of the LORD came to Elijah: go and present yourself to Ahab, and the LORD would send rain on the earth (18:1). There was a severe famine in Samaria (18:2). Ahab's servant Obadiah, who feared the LORD greatly, had hidden one hundred of the LORD's prophets in caves and fed them (18:3-4). When Elijah met Ahab, Ahab called him a troubler of Israel, and Elijah answered that Ahab and his father's house had forsaken the commandments of the LORD (18:17-18).\n\nElijah asked Ahab to gather all Israel on Mount Carmel, with the four hundred and fifty prophets of Baal (18:19-20). He put a question to the people, but they answered him not a word (18:21). Then he proposed a plain test: two bulls and no fire put under either. The God who answered by fire would be God, and the people agreed (18:23-24). The prophets of Baal called on their god from morning until noon, and again until the time of the evening sacrifice, but there was no voice and no one answered (18:26, 29). Elijah even teased them as they waited (18:27).\n\nThen Elijah called the people near and repaired the altar of the LORD that had been broken down (18:30). He built with stones, made a trench around the altar, and put the wood and the bull in order (18:31-33). He had water poured on the offering a first time, a second time, and a third time, until the water ran all around the altar and filled the trench (18:33-35). At the time of the evening sacrifice he prayed: let it be known this day that You are God in Israel, and that You have turned the hearts of this people back to You (18:36-37). The fire of the LORD fell and consumed the burnt sacrifice, the wood, the stones, and the dust, and it licked up the water in the trench (18:38). When all the people saw it, they fell on their faces and said, “The LORD, He is God! The LORD, He is God!” (18:39). Elijah told them to seize the prophets of Baal (18:40).\n\nThe story ends with rain. Elijah told Ahab to go up and eat and drink, for there was the sound of abundance of rain (18:41). Elijah went up to the top of Carmel and bowed down on the ground, and he sent his servant to look toward the sea again and again until the seventh time (18:42-44). Soon the sky turned black, the wind rose, and there was a heavy rain (18:45). Ahab rode away, and the hand of the LORD came upon Elijah, who ran ahead of Ahab (18:45-46)."
+        },
+        {
+          "part": "The song, part by part",
+          "passages": [
+            "1 Kings 6:9",
+            "1 Kings 6:21",
+            "1 Kings 3:12",
+            "1 Kings 11:3",
+            "1 Kings 11:4",
+            "1 Kings 11:31",
+            "1 Kings 11:11",
+            "1 Kings 12:16",
+            "1 Kings 12:20",
+            "1 Kings 15:26",
+            "1 Kings 18:38",
+            "1 Kings 12:15",
+            "1 Kings 16:31",
+            "1 Kings 18:19",
+            "1 Kings 18:21",
+            "1 Kings 18:24",
+            "1 Kings 18:26",
+            "1 Kings 18:27",
+            "1 Kings 18:31",
+            "1 Kings 18:33",
+            "1 Kings 18:34",
+            "1 Kings 18:35",
+            "1 Kings 18:36",
+            "1 Kings 18:37",
+            "1 Kings 18:39",
+            "1 Kings 18:45",
+            "1 Kings 18:46"
+          ],
+          "text": "Lyric lines are copied exactly from the lyric sheet. Bible verses are quoted exactly from the NKJV.",
+          "movements": [
+            {
+              "name": "Verse 1",
+              "lines": [
+                {
+                  "lyric": "Solomon built a house of cedar and gold",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 6:9",
+                      "text": "So he built the temple and finished it, and he paneled the temple with beams and boards of cedar."
+                    },
+                    {
+                      "ref": "1 Kings 6:21",
+                      "text": "So Solomon overlaid the inside of the temple with pure gold. He stretched gold chains across the front of the inner sanctuary, and overlaid it with gold."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "The wisest man alive or so the story is told",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 3:12",
+                      "text": "behold, I have done according to your words; see, I have given you a wise and understanding heart, so that there has not been anyone like you before you, nor shall any like you arise after you."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Had chariots and horses and a thousand wives",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 11:3",
+                      "text": "And he had seven hundred wives, princesses, and three hundred concubines; and his wives turned away his heart."
+                    },
+                    {
+                      "ref": "1 Kings 11:4",
+                      "text": "For it was so, when Solomon was old, that his wives turned his heart after other gods; and his heart was not loyal to the LORD his God, as was the heart of his father David."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Ten tribes to the north and two to the south",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 11:31",
+                      "text": "And he said to Jeroboam, “Take for yourself ten pieces, for thus says the LORD, the God of Israel: ‘Behold, I will tear the kingdom out of the hand of Solomon and will give ten tribes to you"
+                    }
+                  ]
+                }
+              ],
+              "connects": "The opening lines walk through Solomon's reign: the temple built with cedar and overlaid with gold (1 Kings 6:9, 21), the wisdom God gave him (3:12), and the many wives who turned his heart (11:3-4). The last line then looks at the result, ten tribes going to Jeroboam, as the LORD said through Ahijah (11:31).",
+              "teaching": "Solomon built the temple, and God had given him a wise and understanding heart. Yet 1 Kings 11 sadly tells how his heart was turned away from the LORD, and how God then said the kingdom would be divided."
+            },
+            {
+              "name": "Chorus",
+              "lines": [
+                {
+                  "lyric": "Tear it down the middle / Cut the nation in two",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 11:11",
+                      "text": "Therefore the LORD said to Solomon, “Because you have done this, and have not kept My covenant and My statutes, which I have commanded you, I will surely tear the kingdom away from you and give it to your servant."
+                    },
+                    {
+                      "ref": "1 Kings 12:16",
+                      "text": "Now when all Israel saw that the king did not listen to them, the people answered the king, saying: “What share have we in David? We have no inheritance in the son of Jesse. To your tents, O Israel! Now, see to your own house, O David!” So Israel departed to their tents."
+                    },
+                    {
+                      "ref": "1 Kings 12:20",
+                      "text": "Now it came to pass when all Israel heard that Jeroboam had come back, they sent for him and called him to the congregation, and made him king over all Israel. There was none who followed the house of David, but the tribe of Judah only."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Got the wicked kings rising up and leading them astray",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 15:26",
+                      "text": "And he did evil in the sight of the LORD, and walked in the way of his father, and in his sin by which he had made Israel sin."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "When the fire falls from heaven and the smoke begins to clear",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:38",
+                      "text": "Then the fire of the LORD fell and consumed the burnt sacrifice, and the wood and the stones and the dust, and it licked up the water that was in the trench."
+                    }
+                  ]
+                }
+              ],
+              "connects": "The chorus gathers the whole story into one refrain. “Tear it down the middle” echoes the LORD's word that He would tear the kingdom away (1 Kings 11:11), and “cut the nation in two” pictures Israel going to their tents while Judah stays with David's house (12:16, 20). The line about kings leading the people astray matches the way 1 Kings says a king walked in the sin “by which he had made Israel sin” (15:26), and the closing lines look ahead to the fire of the LORD falling in 18:38.",
+              "teaching": "The chorus tells the whole story in a few lines: a kingdom divided, kings who led the people away from the LORD, and then the answer on Mount Carmel. Even the division was not a surprise, because 1 Kings 12:15 says it came about so that the LORD's word would be fulfilled.",
+              "teachingVerses": [
+                {
+                  "ref": "1 Kings 12:15",
+                  "text": "So the king did not listen to the people; for the turn of events was from the LORD, that He might fulfill His word, which the LORD had spoken by Ahijah the Shilonite to Jeroboam the son of Nebat."
+                }
+              ]
+            },
+            {
+              "name": "Verse 2",
+              "lines": [
+                {
+                  "lyric": "Ahab and Jezebel sitting on the throne",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 16:31",
+                      "text": "And it came to pass, as though it had been a trivial thing for him to walk in the sins of Jeroboam the son of Nebat, that he took as wife Jezebel the daughter of Ethbaal, king of the Sidonians; and he went and served Baal and worshiped him."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Elijah said meet me up on Carmel's peak",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:19",
+                      "text": "Now therefore, send and gather all Israel to me on Mount Carmel, the four hundred and fifty prophets of Baal, and the four hundred prophets of Asherah, who eat at Jezebel’s table.”"
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Let's see which deity is actually going to speak",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:21",
+                      "text": "And Elijah came to all the people, and said, “How long will you falter between two opinions? If the LORD is God, follow Him; but if Baal, follow him.” But the people answered him not a word."
+                    },
+                    {
+                      "ref": "1 Kings 18:24",
+                      "text": "Then you call on the name of your gods, and I will call on the name of the LORD; and the God who answers by fire, He is God.” So all the people answered and said, “It is well spoken.”"
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Four hundred fifty prophets dance around the wood",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:26",
+                      "text": "So they took the bull which was given them, and they prepared it, and called on the name of Baal from morning even till noon, saying, “O Baal, hear us!” But there was no voice; no one answered. Then they leaped about the altar which they had made."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Elijah starts to mock them says is he got to sleep",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:27",
+                      "text": "And so it was, at noon, that Elijah mocked them and said, “Cry aloud, for he is a god; either he is meditating, or he is busy, or he is on a journey, or perhaps he is sleeping and must be awakened.”"
+                    }
+                  ]
+                }
+              ],
+              "connects": "This verse takes us to Mount Carmel. Ahab and Jezebel's worship of Baal (1 Kings 16:31) sets the scene, Elijah's call to meet on Carmel comes from 18:19, and the song's picture of a contest between the gods follows the test Elijah proposed in 18:21-24. The dancing and the teasing in the last two lines come straight from 18:26-27.",
+              "teaching": "Ahab served Baal, so Elijah asked everyone to come to Mount Carmel and see for themselves who the true God is. He set a clear test that the people themselves agreed was well spoken."
+            },
+            {
+              "name": "Bridge",
+              "lines": [
+                {
+                  "lyric": "Elijah said pour the water on the sacrifice do it three times",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:31",
+                      "text": "And Elijah took twelve stones, according to the number of the tribes of the sons of Jacob, to whom the word of the LORD had come, saying, “Israel shall be your name.”"
+                    },
+                    {
+                      "ref": "1 Kings 18:33",
+                      "text": "And he put the wood in order, cut the bull in pieces, and laid it on the wood, and said, “Fill four waterpots with water, and pour it on the burnt sacrifice and on the wood.”"
+                    },
+                    {
+                      "ref": "1 Kings 18:34",
+                      "text": "Then he said, “Do it a second time,” and they did it a second time; and he said, “Do it a third time,” and they did it a third time."
+                    },
+                    {
+                      "ref": "1 Kings 18:35",
+                      "text": "So the water ran all around the altar; and he also filled the trench with water."
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Just a simple little prayer and the Lord gives a reply",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:36",
+                      "text": "And it came to pass, at the time of the offering of the evening sacrifice, that Elijah the prophet came near and said, “LORD God of Abraham, Isaac, and Israel, let it be known this day that You are God in Israel and I am Your servant, and that I have done all these things at Your word."
+                    },
+                    {
+                      "ref": "1 Kings 18:37",
+                      "text": "Hear me, O LORD, hear me, that this people may know that You are the LORD God, and that You have turned their hearts back to You again.”"
+                    }
+                  ]
+                }
+              ],
+              "connects": "The bridge slows down for Elijah's preparations: the altar built with stones (1 Kings 18:31), the water poured three times until the trench was full (18:33-35), and then a short prayer to the LORD (18:36-37). The song's “simple little prayer” captures how brief and plain Elijah's prayer is in the text.",
+              "teaching": "Elijah had the offering soaked with water until it ran all around the altar. Then he prayed a short, simple prayer, asking that the people would know the LORD and that their hearts would turn back to Him."
+            },
+            {
+              "name": "Outro",
+              "lines": [
+                {
+                  "lyric": "Fire falling down",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:38",
+                      "text": "Then the fire of the LORD fell and consumed the burnt sacrifice, and the wood and the stones and the dust, and it licked up the water that was in the trench."
+                    },
+                    {
+                      "ref": "1 Kings 18:39",
+                      "text": "Now when all the people saw it, they fell on their faces; and they said, “The LORD, He is God! The LORD, He is God!”"
+                    }
+                  ]
+                },
+                {
+                  "lyric": "Look at Ahab run",
+                  "verses": [
+                    {
+                      "ref": "1 Kings 18:45",
+                      "text": "Now it happened in the meantime that the sky became black with clouds and wind, and there was a heavy rain. So Ahab rode away and went to Jezreel."
+                    },
+                    {
+                      "ref": "1 Kings 18:46",
+                      "text": "Then the hand of the LORD came upon Elijah; and he girded up his loins and ran ahead of Ahab to the entrance of Jezreel."
+                    }
+                  ]
+                }
+              ],
+              "connects": "The outro opens with the moment the fire of the LORD fell (1 Kings 18:38) and the people's response (18:39). Its closing picture of the race back toward the city draws on 18:45-46, where Ahab rides away and Elijah runs ahead of him with the hand of the LORD upon him.",
+              "teaching": "After the fire, the people fell on their faces and spoke of the LORD, and the long time without rain gave way to a heavy rain. The text says that the hand of the LORD was upon Elijah and that he ran ahead of Ahab."
+            }
+          ]
+        },
+        {
+          "part": "Something to think about",
+          "passages": [],
+          "text": "On Mount Carmel the people stood quietly when Elijah asked them to look closely at who they were following. What helps you remember who God is when other voices around you feel loud?"
+        },
+        {
+          "part": "Trivia",
+          "passages": [
+            "1 Kings 18:21",
+            "1 Kings 18:31",
+            "1 Kings 18:32",
+            "1 Kings 18:43",
+            "1 Kings 18:44"
+          ],
+          "text": "",
+          "trivia": [
+            {
+              "prompt": "On Mount Carmel Elijah asked the people, “How long will you falter between ____?” Which words complete his question?",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "two altars"
+                },
+                {
+                  "id": "b",
+                  "text": "two opinions"
+                },
+                {
+                  "id": "c",
+                  "text": "two kings"
+                },
+                {
+                  "id": "d",
+                  "text": "two prophets"
+                }
+              ],
+              "answer": "b",
+              "verses": [
+                {
+                  "ref": "1 Kings 18:21",
+                  "text": "And Elijah came to all the people, and said, “How long will you falter between two opinions? If the LORD is God, follow Him; but if Baal, follow him.” But the people answered him not a word."
+                }
+              ],
+              "takeaway": "Elijah asked the people how long they would falter between two opinions, and urged them to follow the LORD if He is God."
+            },
+            {
+              "prompt": "On Mount Carmel, how many stones did Elijah take to build an altar in the name of the LORD?",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "seven stones"
+                },
+                {
+                  "id": "b",
+                  "text": "ten stones"
+                },
+                {
+                  "id": "c",
+                  "text": "twenty stones"
+                },
+                {
+                  "id": "d",
+                  "text": "twelve stones"
+                }
+              ],
+              "answer": "d",
+              "verses": [
+                {
+                  "ref": "1 Kings 18:31",
+                  "text": "And Elijah took twelve stones, according to the number of the tribes of the sons of Jacob, to whom the word of the LORD had come, saying, “Israel shall be your name.”"
+                },
+                {
+                  "ref": "1 Kings 18:32",
+                  "text": "Then with the stones he built an altar in the name of the LORD; and he made a trench around the altar large enough to hold two seahs of seed."
+                }
+              ],
+              "takeaway": "Elijah took twelve stones, matching the number of the tribes of the sons of Jacob."
+            },
+            {
+              "prompt": "On top of Carmel, Elijah kept sending his servant to look toward the sea. What did the servant report seeing rise out of it on the seventh look?",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "a cloud, as small as a man’s hand"
+                },
+                {
+                  "id": "b",
+                  "text": "a ship, sailing toward land"
+                },
+                {
+                  "id": "c",
+                  "text": "a wind, as strong as a rushing storm"
+                },
+                {
+                  "id": "d",
+                  "text": "a flock of birds, flying low"
+                }
+              ],
+              "answer": "a",
+              "verses": [
+                {
+                  "ref": "1 Kings 18:43",
+                  "text": "and said to his servant, “Go up now, look toward the sea.” So he went up and looked, and said, “There is nothing.” And seven times he said, “Go again.”"
+                },
+                {
+                  "ref": "1 Kings 18:44",
+                  "text": "Then it came to pass the seventh time, that he said, “There is a cloud, as small as a man’s hand, rising out of the sea!” So he said, “Go up, say to Ahab, ‘Prepare your chariot, and go down before the rain stops you.’ ”"
+                }
+              ],
+              "takeaway": "On the seventh look the servant said, “There is a cloud, as small as a man’s hand, rising out of the sea!”"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

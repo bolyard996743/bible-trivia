@@ -100,7 +100,7 @@ describe("song of the week selection", () => {
       expect(song.spotifyUrl).toBe(schedule[0]?.spotifyUrl);
       expect(song.trackId).toBe("5uWPYpCCO78N1ud8jDBJBa");
       expect(song.embedUrl).toBe(spotifyEmbedUrl("5uWPYpCCO78N1ud8jDBJBa"));
-      expect(song.hasStudy).toBe(false);
+      expect(song.hasStudy).toBe(true);
     }
   });
 
@@ -188,21 +188,35 @@ describe("song of the week selection", () => {
     expect(trackIdFromSpotifyUrl("not a url")).toBeNull();
   });
 
-  it("has no ready study text, so the study button stays hidden", () => {
-    for (const entry of schedule) expect(studyForTitle(entry.title)).toBeNull();
+  it("shows the study button for week 1 and keeps the player lazy", () => {
+    const fire = studyForTitle("Fire on the Mountain (Kings 1)");
+    expect(fire?.sections.map((section) => section.part)).toEqual([
+      "The story behind the song",
+      "The song, part by part",
+      "Something to think about",
+      "Trivia",
+    ]);
+    for (const entry of schedule) {
+      if (entry.title === "Fire on the Mountain (Kings 1)") expect(studyForTitle(entry.title)).not.toBeNull();
+      else expect(studyForTitle(entry.title)).toBeNull();
+    }
     const song = selectSongOfWeek(onDay("2026-12-07"));
+    expect(song.hasStudy).toBe(true);
     const markup = renderToStaticMarkup(createElement(SongOfWeekCard, { song }));
     expect(markup).toContain("Fire on the Mountain (Kings 1)");
     expect(markup).toContain("Bolyard Garage");
     expect(markup).toContain(song.reference);
     expect(markup).toContain("Play Fire on the Mountain (Kings 1)");
-    expect(markup).not.toContain("Study this song");
+    expect(markup).toContain("Study this song");
+    expect(markup).toContain('href="/song/2026-12-07"');
     expect(markup).not.toContain("<iframe");
     expect(markup).not.toContain("open.spotify.com/embed");
 
     const container = render(createElement(SongOfWeekCard, { song }));
     expect(container.querySelector("iframe")).toBeNull();
-    expect(container.querySelector("[data-testid=song-study-link]")).toBeNull();
+    const link = container.querySelector("[data-testid=song-study-link]");
+    expect(link?.getAttribute("href")).toBe("/song/2026-12-07");
+    expect(link?.textContent).toBe("Study this song");
     const play = container.querySelector("[data-testid=song-play]");
     if (!(play instanceof HTMLButtonElement)) throw new Error("missing play button");
     expect(play.getAttribute("aria-label")).toBe("Play Fire on the Mountain (Kings 1)");
@@ -245,24 +259,92 @@ describe("song of the week selection", () => {
     expect(link?.textContent).toBe("Study this song");
   });
 
-  it("shows a gentle placeholder on the study route", async () => {
-    const song = selectSongOfWeek(onDay("2026-12-07"));
-    const markup = renderToStaticMarkup(createElement(SongStudyView, { song, study: null }));
-    expect(markup).toContain("Study coming soon");
-    expect(markup).toContain(song.title);
-    expect(markup).not.toContain("Study this song");
+  it("hides the study button on weeks that have no study", () => {
+    for (const day of ["2026-12-14", "2026-12-21", "2027-03-22", "2026-11-30"]) {
+      const song = selectSongOfWeek(onDay(day));
+      expect(song.title).not.toBe("Fire on the Mountain (Kings 1)");
+      expect(song.hasStudy).toBe(false);
+      const markup = renderToStaticMarkup(createElement(SongOfWeekCard, { song }));
+      expect(markup).not.toContain("Study this song");
+      expect(markup).not.toContain("song-study-link");
+    }
+  });
 
-    const page = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2026-12-07" }) }));
-    expect(page).toContain("Study coming soon");
+  it("renders the week 1 study on /song/1 and keeps a placeholder for other weeks", async () => {
+    const song = selectSongOfWeek(onDay("2026-12-07"));
+    const study = studyForTitle(song.title);
+    const markup = renderToStaticMarkup(createElement(SongStudyView, { song, study }));
+    expect(markup).toContain("The story behind the song");
+    expect(markup).toContain("The song, part by part");
+    expect(markup).toContain("Something to think about");
+    expect(markup).toContain("Trivia");
+    expect(markup).toContain("Solomon built a house of cedar and gold");
+    expect(markup).toContain("Elijah starts to mock them says is he got to sleep");
+    expect(markup).toContain("Just a simple little prayer and the Lord gives a reply");
+    expect(markup).toContain("So he built the temple and finished it, and he paneled the temple with beams and boards of cedar.");
+    expect(markup).toContain("will give ten tribes to you");
+    expect(markup).toContain("New King James Version");
+    expect(markup).toContain("Thomas Nelson");
+    expect(markup).toContain("On Mount Carmel the people stood quietly");
+    expect(markup).not.toContain("Study coming soon");
+    expect(markup).not.toContain("Answer:");
+    expect(markup).not.toContain("Elijah took twelve stones, matching the number");
+
+    const page = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "1" }) }));
+    expect(page).toContain("The story behind the song");
+    expect(page).toContain("The song, part by part");
+    expect(page).toContain("Something to think about");
+    expect(page).toContain("Trivia");
     expect(page).toContain("Fire on the Mountain (Kings 1)");
     expect(page).toContain("Bolyard Garage");
+    expect(page).not.toContain("Study coming soon");
+
+    const dated = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2026-12-07" }) }));
+    expect(dated).toContain("How the song connects");
+    expect(dated).toContain("data-testid=\"song-study-verse\"");
+
+    const placeholder = renderToStaticMarkup(createElement(SongStudyView, { song, study: null }));
+    expect(placeholder).toContain("Study coming soon");
+    expect(placeholder).not.toContain("The story behind the song");
 
     const easter = renderToStaticMarkup(await SongWeekPage({ params: Promise.resolve({ week: "2027-03-22" }) }));
     expect(easter).toContain(EASTER_TITLE);
     expect(easter).toContain("Study coming soon");
+    expect(easter).not.toContain("The story behind the song");
 
     const cardSource = fs.readFileSync(path.join(process.cwd(), "src/components/SongOfWeekCard.tsx"), "utf8");
     const playerSource = fs.readFileSync(path.join(process.cwd(), "src/components/SongPlayer.tsx"), "utf8");
     expect(cardSource + playerSource).not.toMatch(/songs\.json|schedule\.json|API_BIBLE|selectSongOfWeek/);
+  });
+
+  it("reveals study trivia on tap and keeps those questions out of the scored game", () => {
+    const song = selectSongOfWeek(onDay("2026-12-07"));
+    const container = render(createElement(SongStudyView, { song, study: studyForTitle(song.title) }));
+    expect(container.textContent).not.toContain("Elijah took twelve stones, matching the number of the tribes of the sons of Jacob.");
+    expect(container.textContent).not.toContain("Answer:");
+    const buttons = [...container.querySelectorAll("button")].filter((button) => button.textContent === "Show the answer");
+    expect(buttons).toHaveLength(3);
+    const stones = buttons[1];
+    if (!(stones instanceof HTMLButtonElement)) throw new Error("missing trivia button");
+    act(() => {
+      stones.click();
+    });
+    expect(container.textContent).toContain("Answer: twelve stones");
+    expect(container.textContent).toContain("Elijah took twelve stones, matching the number of the tribes of the sons of Jacob.");
+    expect(container.textContent).toContain(
+      "And Elijah took twelve stones, according to the number of the tribes of the sons of Jacob, to whom the word of the LORD had come, saying, “Israel shall be your name.”",
+    );
+    expect(container.querySelector("[data-testid=song-trivia-answer] [data-testid=scripture-notice]")?.textContent).toContain(
+      "Thomas Nelson",
+    );
+
+    const questionsDir = path.join(process.cwd(), "content", "questions");
+    const scored = fs
+      .readdirSync(questionsDir)
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => fs.readFileSync(path.join(questionsDir, name), "utf8"))
+      .join("\n");
+    expect(scored).not.toContain("sotw01-1ki-0001");
+    expect(scored).not.toContain("On Mount Carmel Elijah asked the people");
   });
 });
