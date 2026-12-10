@@ -1,6 +1,7 @@
 import { stageRank } from "../curriculum";
 import { earnedFirstTryIds } from "../game/badges";
 import { TIERS, type AgeGroup, type AttemptState, type MascotId, type Tier } from "../game/types";
+import { mergeVerseStreaks } from "../play/verse-streak";
 import type { StoredState } from "../storage";
 import { mergeLadderProgress } from "./merge";
 
@@ -58,6 +59,7 @@ function combinePlayers(left: StoredState, right: StoredState): StoredState {
     { ...left.progress, firstTryIds: earnedFirstTryIds(left.progress) },
     { ...right.progress, firstTryIds: earnedFirstTryIds(right.progress) },
   );
+  const verseStreak = mergeVerseStreaks(left.verseStreak, right.verseStreak);
   return {
     version: 1,
     ageGroup: left.ageGroup,
@@ -74,6 +76,7 @@ function combinePlayers(left: StoredState, right: StoredState): StoredState {
     },
     lastVisitedOn: laterDate(left.lastVisitedOn, right.lastVisitedOn),
     celebration: null,
+    ...(verseStreak ? { verseStreak } : {}),
     ...(left.username || right.username ? { username: left.username ?? right.username } : {}),
   };
 }

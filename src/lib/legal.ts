@@ -35,6 +35,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       "The daily streak and the daily question are kept with your progress on this device.",
       "The daily question record keeps the day, which question it was, whether the answer was right, and the verse references. It does not keep the wording of the question, the answer, or the verse text. That record stays on this device, even when you are signed in.",
+      "A signed-in account can also keep the Daily Verse Challenge streak: the count, the last Chicago day, and the day a grace day was used. That streak does not include the question or the answer. Guests and children keep it on this device only.",
+      "Sharing a finished Daily Verse Challenge or a new badge sends a short encouraging line and a link to this site. That line does not include the question, the answer, a username, an email, or an age.",
       "A share picture is drawn on this device when you choose Share. We do not post it. The app you pick receives the picture and a short line about the badge. If that app cannot take it, the picture can be saved on this device instead.",
     ],
   },

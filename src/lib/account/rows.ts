@@ -4,6 +4,7 @@ import { earnedFirstTryIds } from "../game/badges";
 import { badgeRetriesFromJson, badgeRetriesToJson } from "../game/badge-retry";
 import { emptyProgress } from "../game/progression";
 import { KNOWLEDGE_PATH, MASCOT_IDS, TIERS, type GameProgress, type KnowledgeStage, type MascotId, type Tier } from "../game/types";
+import { normalizeVerseStreak, verseStreakToJson } from "../play/verse-streak";
 import type { StoredState } from "../storage";
 import { ageGroupFromBirthDate, type CalendarDate } from "./age-gate";
 import type { AccountAgeGroup } from "./policy";
@@ -30,6 +31,8 @@ export type ProfileRow = {
   birth_date?: string | null;
   /** Badge id keys only. Never a mascot id. Empty until a badge attempt is stored. */
   badge_retries?: Record<string, unknown>;
+  /** Daily Verse Challenge streak. Dates and counts only. Empty until one is stored. */
+  verse_streak?: Record<string, unknown>;
 };
 
 export type QuestionRow = {
@@ -94,6 +97,7 @@ export function profileToRow(userId: string, state: StoredState): ProfileRow {
     season_mastered_count: state.progress.seasonMasteredCount,
     last_visited_on: state.lastVisitedOn,
     badge_retries: badgeRetriesToJson(state.progress.badgeRetries),
+    verse_streak: verseStreakToJson(state.verseStreak),
     ...(state.username ? { username: state.username } : {}),
   };
 }
@@ -165,6 +169,7 @@ export function rowToState(row: ProfileRow, questions: QuestionRow[]): StoredSta
   };
   const badgeRetries = badgeRetriesFromJson(row.badge_retries);
   if (badgeRetries) progress.badgeRetries = badgeRetries;
+  const verseStreak = normalizeVerseStreak(row.verse_streak);
   const placement =
     row.placement_cycle != null && isTier(row.placement_tier) && isStage(row.placement_stage)
       ? {
@@ -185,6 +190,7 @@ export function rowToState(row: ProfileRow, questions: QuestionRow[]): StoredSta
     progress,
     lastVisitedOn: row.last_visited_on,
     celebration: null,
+    ...(verseStreak ? { verseStreak } : {}),
     ...(row.username ? { username: row.username } : {}),
   };
 }

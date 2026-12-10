@@ -5,6 +5,7 @@ import { knowledgeStage } from "../game/progression";
 import { TIERS, type AttemptState, type GameProgress, type KnowledgeStage, type Tier } from "../game/types";
 import type { VerseMark } from "../bible/marks";
 import { mergeDailyRecords, normalizeDailyBadges, type DailyBadgeRecord, type DailyChallengeRecord } from "../play/daily-streak";
+import { mergeVerseStreaks } from "../play/verse-streak";
 import type { StoredState } from "../storage";
 import { isAccountAge } from "./policy";
 
@@ -143,6 +144,7 @@ export function mergeAccountProgress(
   const dailyPlay = mergeDailyRecords(local.dailyPlay, remote.dailyPlay);
   const dailyChallenge = laterChallenge(local.dailyChallenge, remote.dailyChallenge);
   const dailyBadges = unionDailyBadges(local.dailyBadges, remote.dailyBadges);
+  const verseStreak = mergeVerseStreaks(local.verseStreak, remote.verseStreak);
 
   const state: StoredState = {
     version: 1,
@@ -162,6 +164,7 @@ export function mergeAccountProgress(
     ...(dailyPlay ? { dailyPlay } : {}),
     ...(dailyChallenge ? { dailyChallenge } : {}),
     ...(dailyBadges ? { dailyBadges } : {}),
+    ...(verseStreak ? { verseStreak } : {}),
   };
 
   return {
