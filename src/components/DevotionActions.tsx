@@ -6,6 +6,7 @@ import { useSignedIn } from "@/lib/account/use-access";
 import { readDevotionLikes, writeDevotionLike } from "@/lib/devotion/likes-client";
 import { likeTap } from "@/lib/devotion/likes";
 import { DevotionComments } from "@/components/DevotionComments";
+import { readDevotionCommentCount } from "@/lib/devotion/comment-count";
 import { devotionSharePayload, shareDevotion, type SharePayload } from "@/lib/devotion/share";
 
 function HeartIcon({ filled }: { filled: boolean }) {
@@ -67,6 +68,16 @@ export function DevotionActions({
   const [copied, setCopied] = useState(false);
   const busy = useRef(false);
   const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void readDevotionCommentCount(devotionDate).then((next) => {
+      if (active) setCommentCount(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [devotionDate]);
 
   useEffect(() => {
     let active = true;

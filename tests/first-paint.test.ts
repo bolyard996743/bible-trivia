@@ -18,6 +18,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+import { AuthCallbackScreen } from "@/components/AuthCallbackScreen";
 import { HomeClient } from "@/components/HomeClient";
 import { PlacementClient } from "@/components/PlacementClient";
 import { PlayClient } from "@/components/PlayClient";
@@ -40,6 +41,9 @@ describe("first paint for a fresh visitor", () => {
       "src/app/placement/page.tsx",
       "src/app/profile/page.tsx",
       "src/app/results/page.tsx",
+      "src/app/confirm/page.tsx",
+      "src/components/AuthCallbackScreen.tsx",
+      "src/components/AgeGate.tsx",
     ]) {
       expect(readFileSync(path.join(process.cwd(), file), "utf8")).not.toContain("Opening…");
     }
@@ -55,10 +59,14 @@ describe("first paint for a fresh visitor", () => {
       createElement(PlacementClient, { questions: [], lines: [], audioFiles: [] }),
     );
     const results = renderToStaticMarkup(createElement(ResultsClient, { questions: [], lines: [] }));
-    for (const html of [home, play, profile, placement, results]) {
+    const confirm = renderToStaticMarkup(createElement(AuthCallbackScreen));
+    for (const html of [home, play, profile, placement, results, confirm]) {
       expect(html).not.toContain("Opening…");
+      expect(html).not.toContain("Signing you in…");
       expect(html).not.toContain("Your Knowledge Path");
     }
+    expect(readFileSync(path.join(process.cwd(), "src/app/confirm/page.tsx"), "utf8")).toContain("fallback={null}");
+    expect(readFileSync(path.join(process.cwd(), "src/app/profile/page.tsx"), "utf8")).toContain("fallback={null}");
 
     for (const pathname of routes) {
       route.pathname = pathname;

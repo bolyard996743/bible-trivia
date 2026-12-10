@@ -298,21 +298,43 @@ async function adoptSession(userId: string) {
   if (pending && !local) clearPendingCarry();
   const marks = localMarks();
   const playedHere = hasDeviceProgress(local, marks);
-  // Birthday and a guide are not progress. Bring the account down at once so
-  // this Home Screen does not ask for placement again.
-  if (local && remote && !playedHere && declinedUser() !== userId) {
-    try {
-      await commitMerge(userId, local, remote);
-    } catch (error) {
-      if (!(error instanceof AccountSyncError) || error.phase === "load") {
-        offer = { userId, local, remote };
-        setPlayerRepository(localRepo);
-        notify();
+  // Birthday and a guide are not progress. A fresh device copies the account
+  // and does not ask to merge an empty local profile over cloud progress.
+  if (!playedHere && declinedUser() !== userId) {
+    let cloud = remote;
+    if (!cloud) {
+      try {
+        cloud = await remoteRepo.load();
+      } catch {
+        cloud = null;
       }
     }
+    if (local && cloud) {
+      try {
+        await commitMerge(userId, local, cloud);
+        return;
+      } catch {
+        // The account snapshot is already here. Keep that copy on the device.
+      }
+    }
+    if (cloud) {
+      try {
+        await localRepo.save(cloud);
+        const remoteMarks = await remoteRepo.loadMarks();
+        if (!removalStill(generation)) return;
+        await localRepo.saveMarks(remoteMarks);
+        publishDisplayedProfile(cloud);
+      } catch {
+        // The next read can still hydrate. An empty device is not a merge.
+      }
+    }
+    if (!removalStill(generation)) return;
+    offer = null;
+    setPlayerRepository(createSyncingRepository(localRepo, remoteRepo, true));
+    notify();
     return;
   }
-  const shouldOffer = Boolean(local && declinedUser() !== userId && (playedHere || remoteUnreadable));
+  const shouldOffer = Boolean(local && playedHere && declinedUser() !== userId);
   if (shouldOffer && local) {
     offer = { userId, local, remote };
     setPlayerRepository(localRepo);

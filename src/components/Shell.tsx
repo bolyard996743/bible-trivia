@@ -110,7 +110,9 @@ export function Shell({ children }: { children: ReactNode }) {
       <main className="min-w-0 flex-1">
         {openWithoutBirthday || (gate.ready && gate.value) ? (
           gate.value && !gate.value.under13 ? (
-            <UsernamePrompt>{children}</UsernamePrompt>
+            <UsernamePrompt>
+              <BirthDatePrompt>{children}</BirthDatePrompt>
+            </UsernamePrompt>
           ) : (
             children
           )
@@ -119,7 +121,6 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </main>
       <SiteFooter />
-      {gate.value && !gate.value.under13 ? <BirthDatePrompt /> : null}
       {gate.value ? <Turn13Prompt /> : null}
     </div>
   );

@@ -326,6 +326,38 @@ describe("Home Screen sign-in keeps cloud placement", () => {
     expect(view.querySelector("[data-testid=merge-error]")).toBeNull();
   });
 
+  it("hydrates a fresh device from the cloud and skips Merge progress", async () => {
+    const remoteRepo = createSupabasePlayerRepository(harness.client, "user-1");
+    await remoteRepo.save(placedCloud());
+    writeLocalState(createState("adult", "hunter"), window.localStorage);
+    const view = mount(createElement(AccountScreen));
+    await flush();
+    await act(async () => {
+      await settleSignedInPlayer("user-1");
+    });
+    await flush();
+    expect(view.querySelector("[data-testid=merge-progress]")).toBeNull();
+    expect(getMergeOffer()).toBeNull();
+    expect(readLocalState(window.localStorage)?.placementComplete).toBe(true);
+    expect(readLocalState(window.localStorage)?.progress.masteredIds).toContain("q-cloud");
+  });
+
+  it("still hydrates a fresh device when the first cloud read fails, without offering a merge", async () => {
+    const remoteRepo = createSupabasePlayerRepository(harness.client, "user-1");
+    await remoteRepo.save(placedCloud());
+    writeLocalState(createState("adult", "hunter"), window.localStorage);
+    harness.failLoad = 1;
+    const view = mount(createElement(AccountScreen));
+    await flush();
+    await act(async () => {
+      await settleSignedInPlayer("user-1");
+    });
+    await flush();
+    expect(view.querySelector("[data-testid=merge-progress]")).toBeNull();
+    expect(getMergeOffer()).toBeNull();
+    expect(readLocalState(window.localStorage)?.placementComplete).toBe(true);
+  });
+
   it("does not upload a child device over a finished account", async () => {
     const remoteRepo = createSupabasePlayerRepository(harness.client, "user-1");
     await remoteRepo.save(placedCloud());

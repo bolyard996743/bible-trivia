@@ -32,7 +32,7 @@ export function AuthCallbackScreen() {
     };
   }, [router]);
 
-  if (!message) return <p className="text-lg text-ink-soft">Signing you in…</p>;
+  if (!message) return null;
 
   return (
     <section className="grid gap-4" data-testid="auth-callback-error">

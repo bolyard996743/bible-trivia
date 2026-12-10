@@ -41,9 +41,12 @@ vi.mock("@/lib/account/supabase", () => ({
       select: () => ({
         eq: () => ({
           maybeSingle: async () => ({
-            data: auth.userId ? { username: auth.username } : null,
+            data: auth.userId ? { username: auth.username, birth_date: "1990-04-09" } : null,
             error: null,
           }),
+          update() {
+            return { eq: async () => ({ error: null }) };
+          },
         }),
       }),
     }),

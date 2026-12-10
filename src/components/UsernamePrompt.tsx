@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { accountBirth, birthDateIso } from "@/lib/account/age-gate";
 import { signupErrorMessage, USERNAME_TAKEN } from "@/lib/account/auth-errors";
 import { getSupabaseBrowserClient, isUsernameAvailable } from "@/lib/account/supabase";
 import { useSignedIn } from "@/lib/account/use-access";
@@ -55,7 +56,16 @@ export function UsernamePrompt({ children }: { children: ReactNode }) {
       }
       const supabase = getSupabaseBrowserClient();
       if (!supabase) return;
-      const { error } = await supabase.from("profiles").update({ username: parsed.username }).eq("user_id", userId);
+      const savedBirth = accountBirth();
+      let birthDate: string | null = null;
+      if (savedBirth) {
+        const existing = await supabase.from("profiles").select("birth_date").eq("user_id", userId).maybeSingle();
+        if (!existing.error && existing.data && !existing.data.birth_date) birthDate = birthDateIso(savedBirth.birth);
+      }
+      const { error } = await supabase
+        .from("profiles")
+        .update(birthDate ? { username: parsed.username, birth_date: birthDate } : { username: parsed.username })
+        .eq("user_id", userId);
       if (error) {
         setMessage(signupErrorMessage(error));
         return;
