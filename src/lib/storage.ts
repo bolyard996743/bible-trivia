@@ -10,6 +10,7 @@ import {
   type DailyChallengeRecord,
   type DailyPlayRecord,
 } from "./play/daily-streak";
+import { normalizeVerseStreak, type VerseStreakRecord } from "./play/verse-streak";
 import {
   AGE_GROUPS,
   KNOWLEDGE_PATH,
@@ -54,6 +55,8 @@ export type StoredState = {
   dailyChallenge?: DailyChallengeRecord | null;
   /** Small daily badges. They are not part of the path. */
   dailyBadges?: DailyBadgeRecord[];
+  /** Consecutive Chicago days the Daily Verse Challenge was finished. */
+  verseStreak?: VerseStreakRecord;
 };
 
 export function createState(ageGroup: AgeGroup, mascot: MascotId): StoredState {
@@ -152,6 +155,9 @@ export function parseState(raw: string | null): StoredState | null {
     const dailyBadges = normalizeDailyBadges(value.dailyBadges);
     if (dailyBadges) value.dailyBadges = dailyBadges;
     else delete value.dailyBadges;
+    const verseStreak = normalizeVerseStreak(value.verseStreak);
+    if (verseStreak) value.verseStreak = verseStreak;
+    else delete value.verseStreak;
     if (value.placement) {
       if (
         typeof value.placement.cycle !== "number" ||

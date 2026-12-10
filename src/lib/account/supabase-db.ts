@@ -31,8 +31,14 @@ export interface AccountClient {
   from(table: "profiles" | "question_progress" | "verse_marks"): AccountQuery;
 }
 
-function isMissingBadgeRetriesColumn(message: string): boolean {
-  return message.includes("badge_retries") && /column|schema cache/i.test(message);
+const OPTIONAL_PROFILE_COLUMNS = ["badge_retries", "verse_streak"] as const;
+
+function missingOptionalColumn(message: string): (typeof OPTIONAL_PROFILE_COLUMNS)[number] | null {
+  if (!/column|schema cache/i.test(message)) return null;
+  for (const column of OPTIONAL_PROFILE_COLUMNS) {
+    if (message.includes(column)) return column;
+  }
+  return null;
 }
 
 function unwrap<T>(result: { data: T | null; error: { message: string } | null }, label: string): T | null {
@@ -59,15 +65,17 @@ export function createSupabasePlayerRepository(client: AccountClient | SupabaseC
       // row first was an extra round trip and left the account empty until
       // the insert finished. Upsert matches the primary key.
       const profileWrite = (async () => {
-        const saved = await db.from("profiles").upsert(profile);
-        if (saved.error && isMissingBadgeRetriesColumn(saved.error.message)) {
-          const withoutRetries: ProfileRow = { ...profile };
-          delete withoutRetries.badge_retries;
-          const retry = await db.from("profiles").upsert(withoutRetries);
-          if (retry.error) throw new Error(retry.error.message);
-          return;
+        let payload: ProfileRow = { ...profile };
+        for (let attempt = 0; attempt < OPTIONAL_PROFILE_COLUMNS.length + 1; attempt += 1) {
+          const saved = await db.from("profiles").upsert(payload);
+          if (!saved.error) return;
+          const missing = missingOptionalColumn(saved.error.message);
+          if (!missing || !(missing in payload)) throw new Error(saved.error.message);
+          const next: ProfileRow = { ...payload };
+          delete next[missing];
+          payload = next;
         }
-        if (saved.error) throw new Error(saved.error.message);
+        throw new Error("Could not save the account.");
       })();
       const questionWrite = (async () => {
         if (rows.length === 0) {

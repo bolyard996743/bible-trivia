@@ -8,6 +8,8 @@ import { FetchedPassage } from "@/components/FetchedPassage";
 import { prefetchPassages } from "@/lib/bible/passage-client";
 import { MascotMark } from "@/components/MascotMark";
 import { PromptText } from "@/components/PromptText";
+import { ShareResultButton } from "@/components/ShareResultButton";
+import { VerseStreakPill } from "@/components/VerseStreakPill";
 import { chicagoDateKey } from "@/lib/devotion/date";
 import type { VerseAsk } from "@/lib/game/verse-challenge";
 import {
@@ -24,6 +26,8 @@ import { MASCOTS } from "@/lib/game/types";
 import { matchTypography } from "@/lib/game/typography";
 import { playAnswerSound } from "@/lib/play/feedback-sound";
 import { acceptGuardedTap } from "@/lib/play/tap-guard";
+import { applyVerseCompletion, sameVerseStreak, visibleVerseStreak } from "@/lib/play/verse-streak";
+import { dailyVerseShareText } from "@/lib/share/result-share";
 import { useProfile } from "@/lib/use-profile";
 
 export function VerseChallengeMiss({
@@ -61,7 +65,7 @@ function DoneNote() {
 
 export function VerseChallengeClient() {
   const router = useRouter();
-  const { state, ready } = useProfile();
+  const { state, ready, save } = useProfile();
   const [ask, setAsk] = useState<VerseAsk | null>(null);
   const [record, setRecord] = useState<VerseChallengeRecord | null>(null);
   const [opening, setOpening] = useState(true);
@@ -120,9 +124,18 @@ export function VerseChallengeClient() {
     prefetchPassages(askRefs.split("\n"));
   }, [askRefs]);
 
+  useEffect(() => {
+    if (!state || record?.day !== today) return;
+    const next = applyVerseCompletion(state.verseStreak, today);
+    if (!next || sameVerseStreak(state.verseStreak, next)) return;
+    save({ ...state, verseStreak: next });
+  }, [record, save, state, today]);
+
   if (!ready || !state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
 
   const done = record?.day === today ? record : null;
+  const liveStreak = done ? applyVerseCompletion(state.verseStreak, today) : state.verseStreak;
+  const streakCount = visibleVerseStreak(liveStreak, today);
 
   async function choose(choiceId: string) {
     if (!state || !ask || busy || done) return;
@@ -170,10 +183,11 @@ export function VerseChallengeClient() {
 
   return (
     <section className="grid min-w-0 gap-5" data-testid="verse-challenge">
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 items-start gap-3">
         <MascotMark mascot={state.mascot} motion={done?.correct ? "celebrate" : "still"} />
-        <div className="min-w-0">
+        <div className="grid min-w-0 justify-items-start gap-2">
           <h1 className="text-3xl font-semibold text-grove-deep">{VERSE_CHALLENGE_TITLE}</h1>
+          <VerseStreakPill count={streakCount} />
           <p className="text-base text-ink-soft">{MASCOTS[state.mascot].name}</p>
         </div>
       </div>
@@ -220,6 +234,8 @@ export function VerseChallengeClient() {
           </div>
         </div>
       ) : null}
+
+      {done ? <ShareResultButton text={dailyVerseShareText(streakCount)} testId="share-daily" /> : null}
 
       {problem ? <p className="text-lg text-ink">{problem}</p> : null}
 

@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import { BadgeEmblem } from "@/components/BadgeEmblem";
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 import { MascotMark } from "@/components/MascotMark";
-import { ShareBadgeButton } from "@/components/ShareBadgeButton";
+import { ShareResultButton } from "@/components/ShareResultButton";
 import type { MascotId } from "@/lib/game/types";
+import { badgeShareText } from "@/lib/share/result-share";
 
 export function badgeEarnedMessage(name: string): string {
   const titled = /^(the|a|an)\b/i.test(name.trim());
@@ -55,7 +56,7 @@ export function BadgeEarnedDialog({
         <h2 id={titleId} className="text-2xl font-semibold text-grove-deep">
           {badgeEarnedMessage(name)}
         </h2>
-        <ShareBadgeButton name={name} topic={topic} slug={slug} />
+        <ShareResultButton text={badgeShareText(name)} testId="share-badge" />
         <button
           ref={buttonRef}
           type="button"

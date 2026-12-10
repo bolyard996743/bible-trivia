@@ -24,6 +24,7 @@ vi.mock("@/lib/use-profile", () => ({
       placementComplete: true,
       progress: { stage: "Seed" },
     },
+    save: () => {},
   }),
 }));
 
