@@ -209,7 +209,10 @@ describe("header menu", () => {
     expect(challenge).toBeLessThan(song);
     expect(song).toBeLessThan(client);
     const homeClient = fs.readFileSync(path.join(process.cwd(), "src/components/HomeClient.tsx"), "utf8");
-    expect(homeClient).toContain('variant="reached"');
+    const pathPanel = fs.readFileSync(path.join(process.cwd(), "src/components/KnowledgePathPanel.tsx"), "utf8");
+    expect(homeClient).not.toContain('variant="reached"');
+    expect(homeClient).not.toContain("Your Knowledge Path");
+    expect(pathPanel).toContain('variant="reached"');
     expect(homeClient.toLowerCase()).not.toMatch(/\b(difficulty|easy|intermediate|advanced|expert)\b/);
   });
 });

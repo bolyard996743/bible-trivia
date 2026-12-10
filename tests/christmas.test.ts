@@ -32,6 +32,7 @@ vi.mock("@/lib/use-profile", () => ({
 
 import { ChristmasCross, ChristmasGarland, ChristmasSnow } from "@/components/ChristmasDecor";
 import { HomeClient } from "@/components/HomeClient";
+import { KnowledgePathPanel } from "@/components/KnowledgePathPanel";
 import { loadChristmasVerse } from "@/lib/christmas-verse";
 import { useSeasonNow } from "@/lib/use-season";
 
@@ -67,7 +68,6 @@ function home(iso: string, extras: { verse?: ChristmasVerseView | null; reducedM
   return renderToStaticMarkup(
     createElement(HomeClient, {
       questions: [],
-      lines: [] as MascotLine[],
       nowIso: iso,
       verse: extras.verse === undefined ? fetchedVerse : extras.verse,
       reducedMotion: extras.reducedMotion ?? true,
@@ -111,22 +111,31 @@ describe("Christmas greetings", () => {
 });
 
 describe("Christmas home", () => {
-  it("shows each guide's greeting, light snow, and the fetched verse in December", () => {
+  it("shows light snow on home in December and each guide's greeting on the play path", () => {
     for (const id of MASCOT_IDS) {
       profile.state = placed(id);
       const html = home(DECEMBER);
-      expect(visible(html)).toContain(CHRISTMAS_GREETINGS[id]);
-      expect(visible(html)).toContain(MASCOTS[id].name);
-      expect(html).toContain('data-celebration="still"');
-      expect(html).not.toMatch(/mascot-(roar|flutter|splash|hop|soar|bounce)/);
-      expect(visible(html)).toContain("Fetched line ten.");
-      expect(visible(html)).toContain("Fetched line eleven.");
-      expect(html).toContain("Luke 2:10-11 · NKJV");
-      expect(html).toContain("API.Bible");
-      expect(html).toContain("Thomas Nelson");
+      expect(visible(html)).not.toContain(CHRISTMAS_GREETINGS[id]);
+      expect(html).not.toContain("christmas-greeting");
+      expect(visible(html)).not.toContain("Fetched line ten.");
+      expect(html).not.toContain("Your Knowledge Path");
       expect(html).toContain('data-testid="christmas-snow"');
+      expect(html).toContain('data-testid="badge-shelf"');
       expect(html).toContain("pointer-events-none");
       expect(html.match(/data-testid="christmas-flake"/g)).toHaveLength(6);
+
+      const path = renderToStaticMarkup(
+        createElement(KnowledgePathPanel, {
+          questions: [],
+          lines: [] as MascotLine[],
+          nowIso: DECEMBER,
+          reducedMotion: true,
+        }),
+      );
+      expect(visible(path)).toContain(CHRISTMAS_GREETINGS[id]);
+      expect(visible(path)).toContain(MASCOTS[id].name);
+      expect(path).toContain('data-celebration="still"');
+      expect(path).not.toMatch(/mascot-(roar|flutter|splash|hop|soar|bounce)/);
     }
   });
 

@@ -93,7 +93,7 @@ describe("Add to Home Screen on /home", () => {
     expect(frame).toBeLessThan(page.indexOf("<HomeClient"));
 
     const view = mount(
-      createElement(HomeWithInstall, null, createElement("p", { "data-testid": "home-after-install" }, "Your Knowledge Path")),
+      createElement(HomeWithInstall, null, createElement("p", { "data-testid": "home-after-install" }, "Badge shelf")),
     );
     await flush();
     const html = view.innerHTML;
@@ -114,10 +114,11 @@ describe("Add to Home Screen on /home", () => {
     state.placement = { cycle: 1, tier: "foundation", earned: 4, possible: 8, stage: "Seed" };
     writeLocalState(state, window.localStorage);
     const view = mount(
-      createElement(HomeClient, { questions: [], lines: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
+      createElement(HomeClient, { questions: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
     );
     await flush();
-    expect(view.textContent).toContain("Your Knowledge Path");
+    expect(view.textContent).toContain("Badge shelf");
+    expect(view.textContent).not.toContain("Your Knowledge Path");
     expect(view.querySelector("[data-testid=add-to-home-banner]")).toBeNull();
     expect(replace).not.toHaveBeenCalledWith("/placement");
   });

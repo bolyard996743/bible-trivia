@@ -196,8 +196,8 @@ describe("donate page", () => {
     expect(pageSource).toContain('title: "Donate · Noble Bereans"');
     expect(pageSource).toContain("Give to keep Noble Bereans free. Gifts are not tax-deductible yet.");
     const home = fs.readFileSync(path.join(process.cwd(), "src/components/HomeClient.tsx"), "utf8");
-    expect(home).toContain('href="/donate"');
-    expect(home).toContain('data-testid="home-donate"');
+    expect(home).not.toContain('href="/donate"');
+    expect(home).not.toContain('data-testid="home-donate"');
   });
 
   it("puts Donate in the footer", () => {

@@ -32,7 +32,6 @@ export default async function HomePage({
       <SongOfWeekCard song={song} />
       <HomeClient
         questions={questionsForDisplay(catalog.questions)}
-        lines={catalog.lines}
         accountDeleted={account === "deleted"}
         nowIso={now.toISOString()}
         verse={verse}

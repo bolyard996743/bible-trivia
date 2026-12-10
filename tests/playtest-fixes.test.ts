@@ -43,12 +43,14 @@ function memoryStorage() {
 }
 
 describe("stage lists stop at the stage a player has reached", () => {
-  it("reuses the path map for home and results", () => {
+  it("reuses the path map for the play hub and results", () => {
     const home = fs.readFileSync(path.join(process.cwd(), "src/components/HomeClient.tsx"), "utf8");
+    const panel = fs.readFileSync(path.join(process.cwd(), "src/components/KnowledgePathPanel.tsx"), "utf8");
     const results = fs.readFileSync(path.join(process.cwd(), "src/components/ResultsClient.tsx"), "utf8");
     const pathList = fs.readFileSync(path.join(process.cwd(), "src/components/KnowledgePath.tsx"), "utf8");
-    expect(home).toContain("<KnowledgePath");
-    expect(home).toContain('variant="reached"');
+    expect(home).not.toContain("<KnowledgePath");
+    expect(panel).toContain("<KnowledgePath");
+    expect(panel).toContain('variant="reached"');
     expect(results).toContain("<KnowledgePath");
     expect(results).not.toContain('variant="reached"');
     expect(pathList).toContain("mapStageRows");

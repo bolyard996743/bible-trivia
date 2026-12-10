@@ -225,10 +225,11 @@ describe("Home Screen sign-in keeps cloud placement", () => {
 
     replace.mockClear();
     const view = mount(
-      createElement(HomeClient, { questions: [], lines: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
+      createElement(HomeClient, { questions: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
     );
     await flush();
-    expect(view.textContent).toContain("Your Knowledge Path");
+    expect(view.textContent).toContain("Badge shelf");
+    expect(view.textContent).not.toContain("Your Knowledge Path");
     expect(replace).not.toHaveBeenCalledWith("/placement");
   });
 
@@ -288,10 +289,11 @@ describe("Home Screen sign-in keeps cloud placement", () => {
     document.body.innerHTML = "";
     replace.mockClear();
     const home = mount(
-      createElement(HomeClient, { questions: [], lines: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
+      createElement(HomeClient, { questions: [], nowIso: "2026-06-01T12:00:00.000Z", reducedMotion: true }),
     );
     await flush();
-    expect(home.textContent).toContain("Your Knowledge Path");
+    expect(home.textContent).toContain("Badge shelf");
+    expect(home.textContent).not.toContain("Your Knowledge Path");
     expect(replace).not.toHaveBeenCalledWith("/placement");
   });
 
