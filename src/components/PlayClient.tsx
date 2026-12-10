@@ -92,9 +92,7 @@ export function PlayClient({
     return () => window.clearInterval(id);
   }, [reviewingMiss, waiting]);
 
-  if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
-  if (!state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
-  if (requestedBadge && !run) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready || !state?.placementComplete || (requestedBadge && !run)) return null;
 
   if (requestedBadge && run?.status === "missing") {
     return (

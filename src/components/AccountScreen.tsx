@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { accountModeHref, type AccountMode } from "@/lib/account/account-mode";
 import { accountBirth, birthDateIso } from "@/lib/account/age-gate";
 import {
@@ -33,6 +33,7 @@ import {
   signOut,
 } from "@/lib/account/supabase";
 import { useAgeGate, useSignedIn } from "@/lib/account/use-access";
+import { consumeReturnPath } from "@/lib/onboarding-return";
 import { useProfile } from "@/lib/use-profile";
 import { AuthLegalNotice } from "@/components/AuthLegalNotice";
 
@@ -43,6 +44,7 @@ export function AccountScreen() {
   const gate = useAgeGate();
   const auth = useSignedIn();
   const pathname = usePathname();
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,6 +58,14 @@ export function AccountScreen() {
   const confirmedArrival = useSyncExternalStore(subscribeConfirmationArrival, readConfirmationArrival, () => null as ConfirmationArrival | null);
 
   useEffect(() => subscribeAccount(() => setOffer(getMergeOffer())), []);
+  useEffect(() => {
+    if (!ready || !auth.email || !state?.placementComplete || getMergeOffer()) return;
+    const next = consumeReturnPath();
+    if (!next) return;
+    const here = `${pathname || "/account"}${window.location.search}`;
+    if (next === here || next === pathname) return;
+    router.replace(next);
+  }, [auth.email, pathname, ready, router, state]);
   useEffect(() => {
     const modeParam = new URLSearchParams(window.location.search).get("mode");
     if (modeParam === "sign-up" || modeParam === "reset" || modeParam === "sign-in") setMode(modeParam);

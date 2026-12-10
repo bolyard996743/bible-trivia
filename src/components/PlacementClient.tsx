@@ -7,11 +7,39 @@ import { MascotMark } from "@/components/MascotMark";
 import { pickMascotLine, scorePlacement, selectPlacementQuestions } from "@/lib/game";
 import { showDifficultyLabels } from "@/lib/dev-flags";
 import { questionMarkers, recordClear } from "@/lib/game/ladder";
-import type { GameProgress, MascotLine, PlacementAttempt, Question } from "@/lib/game/types";
+import {
+  clearPlacementDraft,
+  PLACEMENT_DRAFT_KEY,
+  readPlacementDraft,
+  restorePlacementSession,
+  writePlacementDraft,
+  type PlacementSession,
+} from "@/lib/game/placement-draft";
+import type { GameProgress, MascotLine, Question } from "@/lib/game/types";
 import { MASCOTS } from "@/lib/game/types";
 import { emptyProgress } from "@/lib/game/progression";
 import { savePlayerState } from "@/lib/account/repository";
+import { pathAfterOnboarding } from "@/lib/onboarding-return";
 import { useProfile } from "@/lib/use-profile";
+import type { LocalBucket } from "@/lib/storage";
+
+function freshSession(questions: Question[]): PlacementSession {
+  return {
+    started: false,
+    index: 0,
+    questions: selectPlacementQuestions(questions),
+    attempts: [],
+    missCounts: {},
+  };
+}
+
+function browserStorage(): LocalBucket | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 export function PlacementClient({
   questions,
@@ -25,28 +53,55 @@ export function PlacementClient({
   const router = useRouter();
   const search = useSearchParams();
   const { state, ready } = useProfile();
-  const quiz = useMemo(() => selectPlacementQuestions(questions), [questions]);
-  const [started, setStarted] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [attempts, setAttempts] = useState<PlacementAttempt[]>([]);
-  const [missCounts, setMissCounts] = useState<Record<string, number>>({});
+  const quizKey = useMemo(() => selectPlacementQuestions(questions).map((question) => question.id).join("|"), [questions]);
+  const catalogRef = useRef(questions);
+  catalogRef.current = questions;
+  const [session, setSession] = useState<PlacementSession | null>(null);
   const finishing = useRef(false);
+
+  useEffect(() => {
+    const catalog = catalogRef.current;
+    const storage = browserStorage();
+    const draft = storage ? readPlacementDraft(storage) : null;
+    const restored = draft ? restorePlacementSession(catalog, draft) : null;
+    if (storage && !restored) {
+      try {
+        if (storage.getItem(PLACEMENT_DRAFT_KEY)) clearPlacementDraft(storage);
+      } catch {
+        // A blocked read still starts a fresh quiz.
+      }
+    }
+    setSession(restored ?? freshSession(catalog));
+  }, [quizKey]);
 
   useEffect(() => {
     if (!ready) return;
     if (!state) router.replace("/profile");
-    else if (state.placementComplete && !finishing.current) router.replace("/home");
+    else if (state.placementComplete && !finishing.current) {
+      const storage = browserStorage();
+      if (storage) clearPlacementDraft(storage);
+      router.replace("/home");
+    }
   }, [ready, state, router]);
 
-  if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
-  if (!state || (state.placementComplete && !finishing.current)) {
-    return <p className="text-lg text-ink-soft">Opening…</p>;
+  function persist(next: PlacementSession) {
+    setSession(next);
+    const storage = browserStorage();
+    if (!storage) return;
+    if (!next.started) {
+      clearPlacementDraft(storage);
+      return;
+    }
+    writePlacementDraft(storage, next);
   }
 
-  const intro = pickMascotLine(lines, state.mascot, "placement_intro", state.ageGroup, { random: () => 0 });
-  const question = quiz[index];
+  if (!ready || !session) return null;
+  if (!state || (state.placementComplete && !finishing.current)) return null;
 
-  if (!started || !question) {
+  const intro = pickMascotLine(lines, state.mascot, "placement_intro", state.ageGroup, { random: () => 0 });
+  const question = session.questions[session.index];
+
+  if (!session.started || !question) {
     return (
       <section className="grid gap-5">
         <h1 className="text-3xl font-semibold text-grove-deep">A short placement</h1>
@@ -58,11 +113,11 @@ export function PlacementClient({
           </div>
         </div>
         <p className="text-lg text-ink">
-          {quiz.length} questions help us find a starting place. This is not something you can fail. If you miss one, we learn it together before moving on. Only your first try shapes where you begin.
+          {session.questions.length} questions help us find a starting place. This is not something you can fail. If you miss one, we learn it together before moving on. Only your first try shapes where you begin.
         </p>
         <button
           type="button"
-          onClick={() => setStarted(true)}
+          onClick={() => persist({ ...session, started: true, index: 0 })}
           className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white"
         >
           I&apos;m ready to begin
@@ -86,23 +141,28 @@ export function PlacementClient({
       lines={lines}
       soundOn={state.soundOn}
       audioFiles={audioFiles}
-      progressLabel={`Placement ${index + 1} of ${quiz.length}`}
+      progressLabel={`Placement ${session.index + 1} of ${session.questions.length}`}
       difficultyLabel={markers.difficulty}
       goalSource="placement"
       onContinue={({ firstAttemptCorrect, missCount }) => {
         const nextAttempts = [
-          ...attempts,
+          ...session.attempts,
           { questionId: question.id, tier: question.tier, firstAttemptCorrect },
         ];
-        const nextMisses = { ...missCounts, [question.id]: missCount };
-        if (index + 1 < quiz.length) {
-          setAttempts(nextAttempts);
-          setMissCounts(nextMisses);
-          setIndex(index + 1);
+        const nextMisses = { ...session.missCounts, [question.id]: missCount };
+        if (session.index + 1 < session.questions.length) {
+          persist({
+            ...session,
+            attempts: nextAttempts,
+            missCounts: nextMisses,
+            index: session.index + 1,
+          });
           return;
         }
         const result = scorePlacement(nextAttempts);
         finishing.current = true;
+        const storage = browserStorage();
+        if (storage) clearPlacementDraft(storage);
         const placementIds = nextAttempts.map((attempt) => attempt.questionId);
         let progress: GameProgress = {
           ...emptyProgress(result.cycle, result.tier),
@@ -114,7 +174,7 @@ export function PlacementClient({
         };
         for (const attempt of nextAttempts) {
           if (!attempt.firstAttemptCorrect) continue;
-          const answered = quiz.find((item) => item.id === attempt.questionId);
+          const answered = session.questions.find((item) => item.id === attempt.questionId);
           if (answered) progress = recordClear(progress, answered, true);
         }
         savePlayerState({
@@ -130,7 +190,7 @@ export function PlacementClient({
           progress,
           celebration: null,
         });
-        router.push("/results");
+        router.push(pathAfterOnboarding(true, "/results"));
       }}
     />
   );

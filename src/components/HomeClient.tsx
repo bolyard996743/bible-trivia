@@ -101,7 +101,7 @@ export function HomeClient({
   const season = seasonFor(now);
   const reducedMotion = reducedMotionProp ?? motion;
 
-  if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready) return null;
   if (accountDeleted && !state?.placementComplete) {
     return (
       <section className="relative grid gap-5" data-testid="account-deleted" data-season={season}>
@@ -118,7 +118,7 @@ export function HomeClient({
       </section>
     );
   }
-  if (!state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!state?.placementComplete) return null;
 
   const stage = state.progress.stage ?? knowledgeStage(state.progress.cycle, state.progress.tier);
   const section = currentSection(questions, state.progress);

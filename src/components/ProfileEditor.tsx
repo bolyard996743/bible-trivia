@@ -12,6 +12,7 @@ import { withGuide } from "@/lib/account/player-progress";
 import { savePlayerState } from "@/lib/account/repository";
 import { signOut } from "@/lib/account/supabase";
 import { useAgeGate, useSignedIn } from "@/lib/account/use-access";
+import { pathAfterOnboarding } from "@/lib/onboarding-return";
 import { createState } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { AddToHomeSettings } from "@/components/AddToHomeScreen";
@@ -74,7 +75,8 @@ export function ProfileEditor({
     if (state) {
       const next = withGuide(state, { ageGroup, mascot, soundOn });
       savePlayerState(next);
-      router.push(next.placementComplete ? "/home" : "/placement");
+      const fallback = next.placementComplete ? "/home" : "/placement";
+      router.push(mode === "setup" ? pathAfterOnboarding(next.placementComplete, fallback) : fallback);
       return;
     }
     const next = createState(ageGroup, mascot);
@@ -83,7 +85,7 @@ export function ProfileEditor({
     router.push("/placement");
   }
 
-  if (!ready || !gate.ready || !auth.ready) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready || !gate.ready || !auth.ready) return null;
   const offerAccount = showCreateAccountLink({
     signedIn: Boolean(auth.email),
     age: gate.value?.bracket ?? ageGroup,
