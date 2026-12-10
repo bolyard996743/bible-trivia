@@ -174,6 +174,30 @@ describe("deep-link onboarding", () => {
     expect(nav.replaces).toEqual(["/"]);
   });
 
+  it("sends a fresh /challenge/[code] visit through onboarding and back to that link", async () => {
+    nav.reset("/challenge/ab12cd34");
+    mount();
+    await flush();
+    expect(nav.replaces).toEqual(["/"]);
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBe("/challenge/ab12cd34");
+    expect(safeReturnPath("/challenge/ab12cd34")).toBe("/challenge/ab12cd34");
+    expect(routeSkipsOnboardingRedirect("/challenge/ab12cd34", "")).toBe(false);
+    const storage = {
+      value: "/challenge/ab12cd34",
+      getItem: () => storage.value,
+      setItem: (_key: string, value: string) => {
+        storage.value = value;
+      },
+      removeItem: () => {
+        storage.value = "";
+      },
+    };
+    expect(pathAfterOnboarding(false, "/placement", storage)).toBe("/placement");
+    expect(storage.value).toBe("/challenge/ab12cd34");
+    expect(pathAfterOnboarding(true, "/results", storage)).toBe("/challenge/ab12cd34");
+    expect(storage.value).toBe("");
+  });
+
   it("keeps the query string for a shared play link", async () => {
     nav.reset("/play", "?badge=foo");
     mount();

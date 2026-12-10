@@ -258,6 +258,9 @@ describe("play hub", () => {
     follows(view.querySelector("[data-testid=daily-link]"), view.querySelector("[data-testid=more-ways]"));
     follows(view.querySelector("[data-testid=review-missed]"), view.querySelector("[data-testid=book-topic]"));
     follows(view.querySelector("[data-testid=book-topic]"), view.querySelector("[data-testid=lightning-round]"));
+    follows(view.querySelector("[data-testid=lightning-round]"), view.querySelector("[data-testid=group-challenge]"));
+    expect(view.querySelector("[data-testid=group-challenge]")?.getAttribute("href")).toBe("/challenge");
+    expect(view.querySelector("[data-testid=more-ways] [data-testid=group-challenge]")).not.toBeNull();
     expect(view.querySelector("[data-testid=stage-map-link]")?.getAttribute("href")).toBe("/path");
     expect(view.querySelector("[data-testid=daily-link]")?.getAttribute("href")).toBe("/daily");
     expect(view.textContent).toContain("Your Knowledge Path");
@@ -292,7 +295,7 @@ describe("play hub", () => {
     expect(view.querySelector("[data-testid=question-screen]")).toBeNull();
   });
 
-  it("draws an inline icon on all six hub buttons and keeps the 1–6 stack", async () => {
+  it("draws an inline icon on all seven hub buttons and keeps the 1–7 stack", async () => {
     const order = [
       ["play-start", "play"],
       ["stage-map-link", "map"],
@@ -300,6 +303,7 @@ describe("play hub", () => {
       ["review-missed", "review"],
       ["book-topic", "book"],
       ["lightning-round", "lightning"],
+      ["group-challenge", "group"],
     ] as const;
 
     for (const width of [375, 390]) {
@@ -328,6 +332,11 @@ describe("play hub", () => {
 
       const bolt = view.querySelector("[data-testid=lightning-round] svg path");
       expect(bolt?.getAttribute("d")).toBe("M13.2 2.8 6.6 13h4.6L10 21.2 17.6 10.8h-4.6L13.2 2.8z");
+      const groupIcon = view.querySelector("[data-testid=group-challenge] svg");
+      expect(groupIcon?.getAttribute("data-icon")).toBe("group");
+      expect(groupIcon?.getAttribute("stroke-width")).toBe("1.8");
+      expect(groupIcon?.querySelector("path")?.getAttribute("d")).toBe("M8 10.2a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2z");
+      follows(view.querySelector("[data-testid=lightning-round]"), view.querySelector("[data-testid=group-challenge]"));
       const lightning = view.querySelector("[data-testid=lightning-round]");
       expect(lightning?.textContent).toContain("Lightning round");
       expect(lightning?.textContent).toContain("Optional");
