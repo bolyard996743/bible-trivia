@@ -22,7 +22,7 @@ export function ResultsClient({ questions, lines }: { questions: Question[]; lin
     else if (!state.placementComplete || !state.placement) router.replace("/placement");
   }, [ready, state, router]);
 
-  if (!ready || !state?.placement) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready || !state?.placement) return null;
 
   const line = pickMascotLine(lines, state.mascot, "placement_result", state.ageGroup, { random: () => 0 });
   const section = currentSection(questions, state.progress);

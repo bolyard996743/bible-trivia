@@ -1,5 +1,7 @@
 import { createVerseMarkStore, VERSE_MARKS_KEY } from "../bible/marks";
 import { BADGE_SEEN_KEY } from "../game/badge-seen";
+import { PLACEMENT_DRAFT_KEY } from "../game/placement-draft";
+import { RETURN_PATH_KEY } from "../onboarding-return";
 import { legacyProgressKeys, STORAGE_KEY, type LocalBucket, type StoredState } from "../storage";
 import {
   accountBirth,
@@ -84,6 +86,8 @@ export function clearStoredProgress(storage: LocalBucket): void {
     BADGE_SEEN_KEY,
     DECLINED_KEY,
     PENDING_CARRY_KEY,
+    PLACEMENT_DRAFT_KEY,
+    RETURN_PATH_KEY,
     ...legacyProgressKeys(storage),
   ]);
   for (const key of keys) storage.removeItem?.(key);
