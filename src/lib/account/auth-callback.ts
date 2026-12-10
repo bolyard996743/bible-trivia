@@ -1,12 +1,31 @@
 export const AUTH_NEXT_PATHS = ["/account", "/auth/update-password", "/home"] as const;
 
+/** Final destinations the callback may open. Each one is a real page. */
+export const UPDATE_PASSWORD_PATH = "/auth/update-password";
+export const CONFIRMED_ACCOUNT_PATH = "/account?confirmed=1";
+export const CONFIRMED_SIGN_IN_PATH = "/account?mode=sign-in&confirmed=1";
+export const SIGN_IN_PATH = "/account?mode=sign-in";
+
+const SAFE_AUTH_REDIRECTS = new Set<string>([
+  "/account",
+  "/home",
+  UPDATE_PASSWORD_PATH,
+  CONFIRMED_ACCOUNT_PATH,
+  CONFIRMED_SIGN_IN_PATH,
+  SIGN_IN_PATH,
+]);
+
+export function isSafeAuthRedirect(value: string): boolean {
+  return SAFE_AUTH_REDIRECTS.has(value);
+}
+
 export const EMAIL_OTP_TYPES = ["signup", "invite", "magiclink", "recovery", "email_change", "email"] as const;
 export type EmailOtpType = (typeof EMAIL_OTP_TYPES)[number];
 
 export type AuthCallbackPlan =
   | { kind: "exchange"; code: string; next: string }
   | { kind: "verify"; tokenHash: string; otpType: EmailOtpType; next: string }
-  | { kind: "session"; next: string }
+  | { kind: "session"; next: string; accessToken: string; refreshToken: string }
   | { kind: "error"; message: string };
 
 const LINK_EXPIRED = "That link has expired or was already used. Request a new one.";
@@ -16,10 +35,18 @@ const LINK_UNUSABLE = "That link could not be used. Request a new one from this 
 export function safeNextPath(value: string | null | undefined, fallback = "/account"): string {
   if (!value) return fallback;
   const trimmed = value.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\") || trimmed.includes("://")) {
+  if (!trimmed) return fallback;
+  let decoded = trimmed;
+  try {
+    decoded = decodeURIComponent(trimmed);
+  } catch {
     return fallback;
   }
-  const path = trimmed.split("?")[0]?.split("#")[0] ?? fallback;
+  if (!decoded.startsWith("/") || decoded.startsWith("//") || decoded.includes("\\") || decoded.includes("://")) {
+    return fallback;
+  }
+  if (decoded.includes("..") || /[\u0000-\u001f\u007f]/.test(decoded)) return fallback;
+  const path = decoded.split("?")[0]?.split("#")[0] ?? fallback;
   return (AUTH_NEXT_PATHS as readonly string[]).includes(path) ? path : fallback;
 }
 
@@ -66,9 +93,16 @@ export function planAuthCallback(search: string, hash = ""): AuthCallbackPlan {
     return { kind: "verify", tokenHash, otpType: type, next };
   }
 
-  if (fragment.get("access_token") || type === "recovery") {
-    return { kind: "session", next: type === "recovery" ? "/auth/update-password" : requested };
+  const accessToken = first(query, fragment, "access_token");
+  const refreshToken = first(query, fragment, "refresh_token");
+  if (accessToken || type === "recovery") {
+    return {
+      kind: "session",
+      next: type === "recovery" ? "/auth/update-password" : requested,
+      accessToken,
+      refreshToken,
+    };
   }
 
-  return { kind: "session", next: requested };
+  return { kind: "session", next: requested, accessToken: "", refreshToken: "" };
 }

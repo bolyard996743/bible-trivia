@@ -20,7 +20,10 @@ export function getSupabaseBrowserClient(): SupabaseClient | null {
         auth: {
           persistSession: true,
           autoRefreshToken: true,
-          detectSessionInUrl: true,
+          // The callback page exchanges the code, verifies token_hash, and
+          // reads hash tokens itself. Automatic detection races that work
+          // and can delete the PKCE verifier before the exchange runs.
+          detectSessionInUrl: false,
           flowType: "pkce",
         },
       },

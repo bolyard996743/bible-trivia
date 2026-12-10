@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { AgeGate } from "@/components/AgeGate";
 import { AppMenu } from "@/components/AppMenu";
@@ -11,6 +11,11 @@ import { SiteLogo } from "@/components/SiteLogo";
 import { ThemeSync } from "@/components/ThemeSync";
 import { Turn13Prompt } from "@/components/Turn13Prompt";
 import { UsernamePrompt } from "@/components/UsernamePrompt";
+import {
+  clearConfirmationArrival,
+  hasConfirmationArrival,
+  subscribeConfirmationArrival,
+} from "@/lib/account/confirmed-arrival";
 import { useAgeGate } from "@/lib/account/use-access";
 import { useProfile } from "@/lib/use-profile";
 import { skipsAgeGate } from "@/lib/shell-routes";
@@ -25,7 +30,11 @@ export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const now = useSeasonNow();
   const season = seasonFor(now);
-  const openWithoutBirthday = skipsAgeGate(pathname || "/");
+  const confirmedAccount = useSyncExternalStore(subscribeConfirmationArrival, hasConfirmationArrival, () => false);
+  useEffect(() => {
+    if (pathname !== "/account") clearConfirmationArrival();
+  }, [pathname]);
+  const openWithoutBirthday = skipsAgeGate(pathname || "/") || (pathname === "/account" && confirmedAccount);
   const showNav = gate.ready && Boolean(gate.value);
 
   return (

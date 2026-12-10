@@ -12,6 +12,11 @@ if (!content.ok || !devotions.ok) {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Auth links are built in the browser. Production must still see VERCEL_ENV
+  // so email redirects stay on the canonical host in the Supabase allowlist.
+  env: {
+    NEXT_PUBLIC_VERCEL_ENV: process.env.VERCEL_ENV ?? "",
+  },
   allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [
