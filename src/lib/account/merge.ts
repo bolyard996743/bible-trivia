@@ -136,6 +136,21 @@ export function mergeAccountProgress(
     return { state: local, marks: localMarks, upload: false };
   }
 
+  // A Home Screen install starts with an empty localStorage. Birthday and guide
+  // selection are not progress. Copy the account instead of folding that shell
+  // over a finished placement, and do not write the shell back to the cloud.
+  if (!hasDeviceProgress(local, localMarks) && (remote.placementComplete || hasDeviceProgress(remote, remoteMarks))) {
+    return {
+      state: {
+        ...remote,
+        celebration: null,
+        lastVisitedOn: laterDate(local.lastVisitedOn, remote.lastVisitedOn),
+      },
+      marks: mergeMarks(localMarks, remoteMarks),
+      upload: false,
+    };
+  }
+
   const localFurther = pathScore(local.progress.cycle, local.progress.tier);
   const remoteFurther = pathScore(remote.progress.cycle, remote.progress.tier);
   const further = localFurther >= remoteFurther ? local.progress : remote.progress;

@@ -1,4 +1,6 @@
 export const INSTALL_DISMISS_KEY = "bible-trivia-v1:add-to-home-dismissed";
+/** Session flag so Back from account creation does not trap someone on the install step. */
+export const INSTALL_ONBOARDING_KEY = "bible-trivia-install-onboarding-continued";
 
 export const INSTALL_PLATFORMS = [
   "ios-safari",
@@ -67,4 +69,15 @@ export function writeInstallBannerDismissed(storage: Pick<Storage, "setItem">): 
   } catch {
     // Blocked storage must not break the page.
   }
+}
+
+/** Mobile browsers see Add to Home Screen before account creation. Installed and desktop skips do not. */
+export function shouldOfferInstallFirst(input: {
+  platform: InstallPlatform;
+  installed: boolean;
+  continued: boolean;
+}): boolean {
+  if (input.continued || input.installed) return false;
+  if (input.platform === "standalone" || input.platform === "other") return false;
+  return true;
 }

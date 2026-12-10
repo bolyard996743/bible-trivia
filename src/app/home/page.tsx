@@ -1,5 +1,6 @@
 import { DailyDevotionCard } from "@/components/DailyDevotionCard";
 import { HomeClient } from "@/components/HomeClient";
+import { HomeWithInstall } from "@/components/HomeWithInstall";
 import { SongOfWeekCard } from "@/components/SongOfWeekCard";
 import { VerseChallengeCard } from "@/components/VerseChallengeCard";
 import { questionsForDisplay } from "@/lib/bible/present";
@@ -25,7 +26,7 @@ export default async function HomePage({
   const catalog = loadCatalog();
   const [devotion, verse] = await Promise.all([loadDailyDevotion(), loadChristmasVerse(now)]);
   return (
-    <div className="grid min-w-0 gap-5">
+    <HomeWithInstall>
       <DailyDevotionCard devotion={devotion} />
       <VerseChallengeCard />
       <SongOfWeekCard song={song} />
@@ -36,6 +37,6 @@ export default async function HomePage({
         nowIso={now.toISOString()}
         verse={verse}
       />
-    </div>
+    </HomeWithInstall>
   );
 }

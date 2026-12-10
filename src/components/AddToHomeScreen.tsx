@@ -17,7 +17,7 @@ import {
   type InstallPlatform,
 } from "@/lib/installPlatform";
 
-type InstallSurface = {
+export type InstallSurface = {
   ready: boolean;
   platform: InstallPlatform;
   promptEvent: InstallPromptEvent | null;
@@ -369,7 +369,7 @@ export function AddToHomeBanner() {
   }
 
   return (
-    <section aria-label="Add to Home Screen" data-testid="add-to-home-banner" className="grid gap-3 rounded-3xl border border-line bg-card p-4">
+    <section aria-label="Add to Home Screen" data-testid="add-to-home-banner" className="grid min-w-0 max-w-full gap-3 rounded-3xl border border-line bg-card p-4">
       <h2 className="text-xl font-semibold text-grove-deep">Add to Home Screen</h2>
       <InstallGuideBody surface={surface} />
       <button
@@ -384,12 +384,30 @@ export function AddToHomeBanner() {
   );
 }
 
+/** Onboarding step for a mobile browser, before Create account / Sign in. */
+export function InstallFirstStep({ onContinue, surface }: { onContinue: () => void; surface: InstallSurface }) {
+  return (
+    <section className="grid min-w-0 max-w-full gap-4" data-testid="install-first">
+      <h1 className="text-3xl font-semibold text-grove-deep">Add to Home Screen</h1>
+      <InstallGuideBody surface={surface} />
+      <button
+        type="button"
+        data-testid="continue-in-browser"
+        onClick={onContinue}
+        className="min-h-12 rounded-2xl border border-line bg-card px-4 text-lg text-ink"
+      >
+        Continue in browser
+      </button>
+    </section>
+  );
+}
+
 export function AddToHomeSettings() {
   const surface = useInstallSurface();
   const [open, setOpen] = useState(false);
 
   return (
-    <section data-testid="add-to-home-settings" className="grid gap-3 rounded-3xl border border-line bg-card p-4">
+    <section data-testid="add-to-home-settings" className="grid min-w-0 max-w-full gap-3 rounded-3xl border border-line bg-card p-4">
       <h2 className="text-xl font-semibold text-grove-deep">Add to Home Screen</h2>
       {surface.ready && surface.installed ? (
         <p className="text-lg text-ink" data-testid="settings-already-installed">

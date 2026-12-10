@@ -5,6 +5,7 @@ import {
   INSTALL_DISMISS_KEY,
   detectInstallPlatform,
   readInstallBannerDismissed,
+  shouldOfferInstallFirst,
   writeInstallBannerDismissed,
 } from "@/lib/installPlatform";
 
@@ -86,6 +87,19 @@ describe("install banner dismissal", () => {
     };
     expect(readInstallBannerDismissed(blocked)).toBe(false);
     expect(() => writeInstallBannerDismissed(blocked)).not.toThrow();
+  });
+});
+
+describe("install-first onboarding", () => {
+  it("offers a phone browser the install step and skips an installed app", () => {
+    expect(shouldOfferInstallFirst({ platform: "ios-safari", installed: false, continued: false })).toBe(true);
+    expect(shouldOfferInstallFirst({ platform: "android-chrome", installed: false, continued: false })).toBe(true);
+    expect(shouldOfferInstallFirst({ platform: "samsung", installed: false, continued: false })).toBe(true);
+    expect(shouldOfferInstallFirst({ platform: "ios-other", installed: false, continued: false })).toBe(true);
+    expect(shouldOfferInstallFirst({ platform: "standalone", installed: true, continued: false })).toBe(false);
+    expect(shouldOfferInstallFirst({ platform: "ios-safari", installed: true, continued: false })).toBe(false);
+    expect(shouldOfferInstallFirst({ platform: "ios-safari", installed: false, continued: true })).toBe(false);
+    expect(shouldOfferInstallFirst({ platform: "other", installed: false, continued: false })).toBe(false);
   });
 });
 

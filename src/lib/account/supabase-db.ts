@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { VerseMark } from "../bible/marks";
 import type { StoredState } from "../storage";
+import { hasDeviceProgress } from "./merge";
+import { isAccountAge } from "./policy";
 import {
   assertReferenceOnly,
   markToRow,
@@ -46,9 +48,13 @@ function unwrap<T>(result: { data: T | null; error: { message: string } | null }
   return result.data;
 }
 
+function isEmptyUnplaced(state: StoredState): boolean {
+  return !state.placementComplete && !hasDeviceProgress(state, []);
+}
+
 export function createSupabasePlayerRepository(client: AccountClient | SupabaseClient, userId: string) {
   const db = client as AccountClient;
-  return {
+  const repo = {
     kind: "supabase" as const,
     async load(): Promise<StoredState | null> {
       const profileResult = await db.from("profiles").select("*").eq("user_id", userId).maybeSingle();
@@ -59,6 +65,19 @@ export function createSupabasePlayerRepository(client: AccountClient | SupabaseC
       return rowToState(profile, questions);
     },
     async save(state: StoredState): Promise<void> {
+      if (!isAccountAge(state.ageGroup)) {
+        throw new Error("Children cannot have accounts.");
+      }
+      // A fresh Home Screen must not replace a finished placement with an empty profile.
+      // If the account cannot be read, skip the write rather than risk wiping it.
+      if (isEmptyUnplaced(state)) {
+        try {
+          const existing = await repo.load();
+          if (existing && (existing.placementComplete || hasDeviceProgress(existing, []))) return;
+        } catch {
+          return;
+        }
+      }
       const profile = profileToRow(userId, state);
       const rows = questionsToRows(userId, state.progress);
       // Profile and question rows go out together. Deleting every question
@@ -109,4 +128,5 @@ export function createSupabasePlayerRepository(client: AccountClient | SupabaseC
       if (written.error) throw new Error(written.error.message);
     },
   };
+  return repo;
 }

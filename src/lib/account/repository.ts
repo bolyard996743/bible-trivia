@@ -55,7 +55,10 @@ export function createSyncingRepository(
         const remoteState = await remote.load();
         if (!remoteState) return localState;
         if (!localState) return remoteState;
-        return mergeAccountProgress(localState, remoteState).state ?? remoteState;
+        const merged = mergeAccountProgress(localState, remoteState).state ?? remoteState;
+        if (remoteState.placementComplete && !merged.placementComplete) return remoteState;
+        if (localState.placementComplete && !merged.placementComplete) return localState;
+        return merged;
       } catch {
         return localState;
       }
@@ -79,6 +82,18 @@ export function createSyncingRepository(
       await remote.saveMarks(marks);
     },
   };
+}
+
+const displayedProfiles = new Set<(state: StoredState) => void>();
+
+/** The account screen publishes a merge here so open pages update before the next reload. */
+export function subscribeDisplayedProfile(listener: (state: StoredState) => void): () => void {
+  displayedProfiles.add(listener);
+  return () => displayedProfiles.delete(listener);
+}
+
+export function publishDisplayedProfile(state: StoredState): void {
+  for (const listener of displayedProfiles) listener(state);
 }
 
 let active: PlayerRepository = createLocalPlayerRepository();

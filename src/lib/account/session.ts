@@ -17,6 +17,7 @@ import {
   createLocalPlayerRepository,
   createSyncingRepository,
   getPlayerRepository,
+  publishDisplayedProfile,
   setPlayerRepository,
   type PlayerRepository,
 } from "./repository";
@@ -29,6 +30,16 @@ const PENDING_CARRY_KEY = "bible-trivia-pending-carry-email";
 const carriedUsers = new Set<string>();
 const settling = new Map<string, Promise<void>>();
 let removalGeneration = 0;
+
+export class AccountSyncError extends Error {
+  readonly phase: "load" | "upload";
+
+  constructor(phase: "load" | "upload", message: string) {
+    super(message);
+    this.name = "AccountSyncError";
+    this.phase = phase;
+  }
+}
 
 function removalStill(generation: number): boolean {
   return removalGeneration === generation;
@@ -126,15 +137,61 @@ async function commitMerge(userId: string, local: StoredState, remoteState: Stor
   if (!client || typeof window === "undefined" || !removalStill(generation)) return;
   const localRepo = createLocalPlayerRepository(window.localStorage);
   const remote = createSupabasePlayerRepository(client, userId);
-  const merged = mergeAccountProgress(local, remoteState, localMarks(), await remote.loadMarks());
+  const marks = localMarks();
+
+  // The offer can hold a null or stale snapshot. Read the account again, in
+  // parallel with notes, before deciding what this device should keep.
+  const [freshResult, markResult] = await Promise.all([
+    remote.load().then(
+      (value) => ({ ok: true as const, value }),
+      () => ({ ok: false as const, value: null }),
+    ),
+    remote.loadMarks().then(
+      (value) => value,
+      () => [] as Awaited<ReturnType<typeof remote.loadMarks>>,
+    ),
+  ]);
   if (!removalStill(generation)) return;
-  if (merged.state && merged.upload) {
-    await remote.save(merged.state);
-    if (!removalStill(generation)) return;
-    await remote.saveMarks(merged.marks);
-    if (!removalStill(generation)) return;
+
+  let cloud = remoteState;
+  if (freshResult.ok && freshResult.value) {
+    cloud = cloud ? mergeAccountProgress(cloud, freshResult.value, [], markResult).state ?? freshResult.value : freshResult.value;
+  }
+  const snapshotTrusted = Boolean(remoteState && (remoteState.placementComplete || hasDeviceProgress(remoteState, [])));
+  // A null or unplaced snapshot is not enough when the fresh read failed.
+  // Uploading it would replace a finished placement with an empty profile.
+  const confirmed = freshResult.ok || snapshotTrusted;
+
+  const merged = mergeAccountProgress(local, cloud, marks, markResult);
+  if (cloud?.placementComplete && merged.state && !merged.state.placementComplete) {
+    throw new AccountSyncError("load", "Could not keep your placement. Try again.");
+  }
+  if (!confirmed && !merged.state?.placementComplete) {
+    throw new AccountSyncError("load", "Could not load your saved progress. Try again.");
+  }
+  if (!removalStill(generation)) return;
+
+  // Land the merged copy on this device before any account write. A failed or
+  // slow upload must not leave the Home Screen asking for placement again.
+  // upload false still saves here: a fresh device copies the cloud record and
+  // must not skip the local write.
+  if (merged.state) {
     await localRepo.save(merged.state);
     await localRepo.saveMarks(merged.marks);
+    publishDisplayedProfile(merged.state);
+  }
+  if (!removalStill(generation)) return;
+
+  const dropsPlacement = Boolean(cloud?.placementComplete && merged.state && !merged.state.placementComplete);
+  let uploadError: unknown = null;
+  if (merged.state && merged.upload && confirmed && !dropsPlacement) {
+    try {
+      await remote.save(merged.state);
+      if (!removalStill(generation)) return;
+      await remote.saveMarks(merged.marks);
+    } catch (error) {
+      uploadError = error;
+    }
   }
   if (!removalStill(generation)) return;
   window.localStorage.removeItem(DECLINED_KEY);
@@ -145,6 +202,9 @@ async function commitMerge(userId: string, local: StoredState, remoteState: Stor
     createSyncingRepository(localRepo, remote, Boolean(merged.state && canOfferAccount(merged.state.ageGroup))),
   );
   notify();
+  if (uploadError) {
+    throw new AccountSyncError("upload", "Your progress is on this device. Saving it to your account did not finish.");
+  }
 }
 
 async function saveBirthThenCarry(userId: string, local: StoredState, remoteState: StoredState | null): Promise<void> {
@@ -233,7 +293,22 @@ async function adoptSession(userId: string) {
   if (!removalStill(generation)) return;
   if (pending && !local) clearPendingCarry();
   const marks = localMarks();
-  const shouldOffer = Boolean(local && declinedUser() !== userId && (hasDeviceProgress(local, marks) || remote));
+  const playedHere = hasDeviceProgress(local, marks);
+  // Birthday and a guide are not progress. Bring the account down at once so
+  // this Home Screen does not ask for placement again.
+  if (local && remote && !playedHere && declinedUser() !== userId) {
+    try {
+      await commitMerge(userId, local, remote);
+    } catch (error) {
+      if (!(error instanceof AccountSyncError) || error.phase === "load") {
+        offer = { userId, local, remote };
+        setPlayerRepository(localRepo);
+        notify();
+      }
+    }
+    return;
+  }
+  const shouldOffer = Boolean(local && declinedUser() !== userId && (playedHere || remoteUnreadable));
   if (shouldOffer && local) {
     offer = { userId, local, remote };
     setPlayerRepository(localRepo);
@@ -243,9 +318,12 @@ async function adoptSession(userId: string) {
   if (remote) {
     await localRepo.save(remote);
     if (!removalStill(generation)) return;
-    await localRepo.saveMarks(await remoteRepo.loadMarks());
+    const remoteMarks = await remoteRepo.loadMarks();
     if (!removalStill(generation)) return;
+    await localRepo.saveMarks(remoteMarks);
+    publishDisplayedProfile(remote);
   }
+  if (!removalStill(generation)) return;
   offer = null;
   setPlayerRepository(createSyncingRepository(localRepo, remoteRepo, true));
   notify();

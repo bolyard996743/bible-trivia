@@ -51,6 +51,8 @@ export function AccountScreen() {
   const [sending, setSending] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
   const [offer, setOffer] = useState(getMergeOffer());
+  const [merging, setMerging] = useState(false);
+  const [mergeError, setMergeError] = useState<string | null>(null);
   const confirmedArrival = useSyncExternalStore(subscribeConfirmationArrival, readConfirmationArrival, () => null as ConfirmationArrival | null);
 
   useEffect(() => subscribeAccount(() => setOffer(getMergeOffer())), []);
@@ -64,6 +66,19 @@ export function AccountScreen() {
     setMode(next);
     const href = accountModeHref(pathname || "/account", window.location.search, next);
     window.history.replaceState(null, "", href);
+  }
+
+  async function mergeProgress() {
+    setMerging(true);
+    setMergeError(null);
+    try {
+      await acceptMerge();
+    } catch (error) {
+      const text = error instanceof Error && error.message ? error.message : "Could not merge progress. Try again.";
+      setMergeError(text);
+    } finally {
+      setMerging(false);
+    }
   }
 
   if (!ready || !gate.ready || !auth.ready) return <p className="text-lg text-ink-soft">Opening…</p>;
@@ -216,13 +231,25 @@ export function AccountScreen() {
           <p className="text-lg text-ink">
             Move this device&apos;s progress into your account? Nothing you have learned here will be dropped.
           </p>
-          <button type="button" onClick={() => void acceptMerge()} className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white">
-            Keep both
+          <button
+            type="button"
+            data-testid="merge-progress"
+            disabled={merging}
+            aria-busy={merging}
+            onClick={() => void mergeProgress()}
+            className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white disabled:opacity-60"
+          >
+            {merging ? "Merging…" : "Merge progress"}
           </button>
           <button type="button" onClick={declineMerge} className="rounded-2xl border border-line bg-parchment px-4 text-lg text-ink">
             Not now
           </button>
         </div>
+      ) : null}
+      {mergeError ? (
+        <p className="text-lg text-ink" role="alert" data-testid="merge-error">
+          {mergeError}
+        </p>
       ) : null}
       {auth.email ? (
         <div className="grid gap-3 rounded-3xl border border-line bg-card p-5">
