@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useEffect, useLayoutEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { AgeGate } from "@/components/AgeGate";
 import { AppMenu } from "@/components/AppMenu";
 import { BirthDatePrompt } from "@/components/BirthDatePrompt";
@@ -14,6 +15,7 @@ import { UsernamePrompt } from "@/components/UsernamePrompt";
 import {
   clearConfirmationArrival,
   hasConfirmationArrival,
+  noteConfirmationDestination,
   subscribeConfirmationArrival,
 } from "@/lib/account/confirmed-arrival";
 import { useAgeGate } from "@/lib/account/use-access";
@@ -22,7 +24,27 @@ import { skipsAgeGate } from "@/lib/shell-routes";
 import { seasonFor } from "@/lib/season";
 import { useSeasonNow } from "@/lib/use-season";
 import { SiteFooter } from "@/components/SiteFooter";
-import { usePathname } from "next/navigation";
+
+/**
+ * router.replace updates the App Router search params without popstate.
+ * Note the landing before paint so a fresh browser does not keep the birthday gate.
+ */
+function ConfirmationRouteSync() {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const confirmed = params.get("confirmed");
+  const mode = params.get("mode");
+
+  useLayoutEffect(() => {
+    if (pathname !== "/account" || confirmed !== "1") return;
+    const query = new URLSearchParams();
+    if (mode) query.set("mode", mode);
+    query.set("confirmed", "1");
+    noteConfirmationDestination(`/account?${query.toString()}`);
+  }, [pathname, confirmed, mode]);
+
+  return null;
+}
 
 export function Shell({ children }: { children: ReactNode }) {
   const { state } = useProfile();
@@ -39,6 +61,9 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="shell-frame mx-auto flex min-h-screen w-full max-w-3xl min-w-0 flex-col px-4 pt-4 sm:px-6">
+      <Suspense fallback={null}>
+        <ConfirmationRouteSync />
+      </Suspense>
       <ThemeSync />
       <header className="site-header relative z-40 mb-4 flex flex-nowrap items-center justify-between gap-3" data-season={season}>
         <ChristmasGarland now={now} />
