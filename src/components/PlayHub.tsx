@@ -11,7 +11,7 @@ const stackButton =
 /** Line icons share one stroke so the hub stays even at a phone width. */
 const GLYPH_STROKE = "1.8";
 
-type HubIconName = "play" | "map" | "daily" | "review" | "book" | "lightning";
+type HubIconName = "play" | "map" | "daily" | "review" | "book" | "lightning" | "group";
 
 function HubGlyph({ name }: { name: HubIconName }) {
   return (
@@ -66,6 +66,15 @@ function glyphShape(name: HubIconName): ReactNode {
       );
     case "lightning":
       return <path d="M13.2 2.8 6.6 13h4.6L10 21.2 17.6 10.8h-4.6L13.2 2.8z" />;
+    case "group":
+      return (
+        <>
+          <path d="M8 10.2a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2z" />
+          <path d="M16 10.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4z" />
+          <path d="M3.8 18.5c.5-2.7 2.1-4.2 4.2-4.2s3.7 1.5 4.2 4.2" />
+          <path d="M12.6 18.5c.4-2.2 1.7-3.4 3.4-3.4 1.7 0 3 1.2 3.4 3.4" />
+        </>
+      );
   }
 }
 
@@ -136,6 +145,9 @@ export function PlayHub({
             <span className="col-start-2 text-left text-base font-normal leading-tight">Optional</span>
           </span>
         </button>
+        <Link href="/challenge" data-testid="group-challenge" className={`${stackButton} border border-grove text-grove-deep`}>
+          <HubLabel icon="group">Group challenge</HubLabel>
+        </Link>
       </section>
     </div>
   );
