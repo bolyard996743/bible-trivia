@@ -64,7 +64,7 @@ export function AgeGate({ resume = false }: { resume?: boolean }) {
     setDate(chosen);
   }
 
-  if (!booted) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!booted) return null;
 
   if (date && warning) {
     return (
@@ -93,7 +93,7 @@ export function AgeGate({ resume = false }: { resume?: boolean }) {
   }
 
   if (date) {
-    if (!surface.ready) return <p className="text-lg text-ink-soft">Opening…</p>;
+    if (!surface.ready) return null;
     if (
       shouldOfferInstallFirst({
         platform: surface.platform,

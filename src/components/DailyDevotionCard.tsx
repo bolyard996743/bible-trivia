@@ -39,13 +39,15 @@ export function DailyDevotionCard({ devotion }: { devotion: DailyDevotionView })
               >
                 {normalizeVerseText(devotion.text)}
               </blockquote>
-            ) : (
-              <p data-testid="devotion-fallback" className="text-lg text-white">
-                <Link href={devotion.bibleHref} className="font-semibold text-white underline">
-                  Read it in the Bible tab
-                </Link>
-              </p>
-            )}
+            ) : null}
+            <p
+              data-testid={devotion.text ? undefined : "devotion-fallback"}
+              className={`text-lg break-words text-white ${devotion.text ? "mt-3" : ""}`}
+            >
+              <Link href={devotion.bibleHref} data-testid="devotion-bible-link" className="font-semibold text-white underline">
+                Read it in the Bible tab
+              </Link>
+            </p>
             {devotion.text && devotion.copyright ? (
               <ScriptureNotice
                 copyright={devotion.copyright}

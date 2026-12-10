@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AuthCallbackScreen } from "@/components/AuthCallbackScreen";
 
@@ -6,5 +7,9 @@ export const metadata: Metadata = {
 };
 
 export default function ConfirmPage() {
-  return <AuthCallbackScreen />;
+  return (
+    <Suspense fallback={null}>
+      <AuthCallbackScreen />
+    </Suspense>
+  );
 }
