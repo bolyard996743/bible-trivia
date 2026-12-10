@@ -30,14 +30,14 @@ export default async function PlayPage({
   const catalog = loadCatalog();
   if (badge) {
     return (
-      <Suspense fallback={<p className="text-lg text-ink-soft">Opening…</p>}>
+      <Suspense fallback={null}>
         <PlayClient badgeId={badge.id} questions={[]} lines={[]} audioFiles={catalog.audioFiles} />
       </Suspense>
     );
   }
 
   return (
-    <Suspense fallback={<p className="text-lg text-ink-soft">Opening…</p>}>
+    <Suspense fallback={null}>
       <PlayClient
         badgeId={null}
         questions={questionsForDisplay(catalog.questions)}

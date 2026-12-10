@@ -116,8 +116,7 @@ export function PlayClient({
     );
   }
 
-  if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
-  if (!state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready || !state?.placementComplete || (requestedBadge && !run)) return null;
   if (!requestedBadge && surface === "hub") {
     return (
       <PlayHub
@@ -143,7 +142,6 @@ export function PlayClient({
       />
     );
   }
-  if (requestedBadge && !run) return <p className="text-lg text-ink-soft">Opening…</p>;
 
   if (requestedBadge && run?.status === "missing") {
     return (

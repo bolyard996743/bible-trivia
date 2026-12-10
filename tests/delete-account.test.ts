@@ -15,6 +15,8 @@ import {
   DELETE_ACCOUNT_UNAVAILABLE,
 } from "@/lib/account/delete-account-copy";
 import { clearStoredProgress } from "@/lib/account/session";
+import { PLACEMENT_DRAFT_KEY } from "@/lib/game/placement-draft";
+import { RETURN_PATH_KEY } from "@/lib/onboarding-return";
 import { BADGE_SEEN_KEY } from "@/lib/game/badge-seen";
 import { VERSE_MARKS_KEY } from "@/lib/bible/marks";
 import { STORAGE_KEY } from "@/lib/storage";
@@ -233,6 +235,8 @@ describe("local progress after deletion", () => {
       [BADGE_SEEN_KEY]: "{}",
       "bible-trivia-merge-declined": "user-1",
       "bible-trivia-pending-carry-email": "ada@example.com",
+      [PLACEMENT_DRAFT_KEY]: "{\"started\":true}",
+      [RETURN_PATH_KEY]: "/song/1",
       [AGE_GATE_KEY]: "adult",
       [DEVICE_BIRTH_KEY]: "{\"year\":1990}",
     });
@@ -243,6 +247,8 @@ describe("local progress after deletion", () => {
     expect(storage.getItem(BADGE_SEEN_KEY)).toBeNull();
     expect(storage.getItem("bible-trivia-merge-declined")).toBeNull();
     expect(storage.getItem("bible-trivia-pending-carry-email")).toBeNull();
+    expect(storage.getItem(PLACEMENT_DRAFT_KEY)).toBeNull();
+    expect(storage.getItem(RETURN_PATH_KEY)).toBeNull();
     expect(storage.getItem(AGE_GATE_KEY)).toBe("adult");
     expect(storage.getItem(DEVICE_BIRTH_KEY)).toBe("{\"year\":1990}");
   });

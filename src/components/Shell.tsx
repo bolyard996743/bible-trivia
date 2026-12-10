@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useLayoutEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AgeGate } from "@/components/AgeGate";
 import { AppMenu } from "@/components/AppMenu";
 import { BirthDatePrompt } from "@/components/BirthDatePrompt";
@@ -18,8 +18,10 @@ import {
   noteConfirmationDestination,
   subscribeConfirmationArrival,
 } from "@/lib/account/confirmed-arrival";
+import { loadAgeGate, loadDeviceBirthDate } from "@/lib/account/age-gate";
 import { useAgeGate } from "@/lib/account/use-access";
 import { useProfile } from "@/lib/use-profile";
+import { rememberReturnPath, routeSkipsOnboardingRedirect } from "@/lib/onboarding-return";
 import { skipsAgeGate } from "@/lib/shell-routes";
 import { seasonFor } from "@/lib/season";
 import { useSeasonNow } from "@/lib/use-season";
@@ -46,6 +48,32 @@ function ConfirmationRouteSync() {
   return null;
 }
 
+/** A fresh visitor on a shared link finishes onboarding at `/`, then goes back. */
+function OnboardingRedirect() {
+  const pathname = usePathname() || "/";
+  const params = useSearchParams();
+  const router = useRouter();
+  const gate = useAgeGate();
+  const search = params.toString();
+
+  useEffect(() => {
+    if (!gate.ready || gate.value) return;
+    if (loadAgeGate() || loadDeviceBirthDate()) return;
+    if (hasConfirmationArrival()) return;
+    const livePath = window.location.pathname || pathname;
+    const liveSearch = window.location.search || "";
+    const hookSearch = search ? `?${search}` : "";
+    // Client navigations update the hook and the address bar separately.
+    // Wait until they match so a confirmed=1 query is not missed.
+    if (livePath !== pathname || liveSearch !== hookSearch) return;
+    if (routeSkipsOnboardingRedirect(pathname, search)) return;
+    rememberReturnPath(hookSearch ? `${pathname}${hookSearch}` : pathname);
+    router.replace("/");
+  }, [gate.ready, gate.value, pathname, router, search]);
+
+  return null;
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const { state } = useProfile();
   const gate = useAgeGate();
@@ -56,13 +84,16 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (pathname !== "/account") clearConfirmationArrival();
   }, [pathname]);
-  const openWithoutBirthday = skipsAgeGate(pathname || "/") || (pathname === "/account" && confirmedAccount);
+  const route = pathname || "/";
+  const openWithoutBirthday = skipsAgeGate(route) || (route === "/account" && confirmedAccount);
+  const holdForWelcome = !openWithoutBirthday && route !== "/";
   const showNav = gate.ready && Boolean(gate.value);
 
   return (
     <div className="shell-frame mx-auto flex min-h-screen w-full max-w-3xl min-w-0 flex-col px-4 pt-4 sm:px-6">
       <Suspense fallback={null}>
         <ConfirmationRouteSync />
+        <OnboardingRedirect />
       </Suspense>
       <ThemeSync />
       <header className="site-header relative z-40 mb-4 flex flex-nowrap items-center justify-between gap-3" data-season={season}>
@@ -77,10 +108,10 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
       {showNav ? <MainNav /> : null}
       <main className="min-w-0 flex-1">
-        {!gate.ready ? (
-          <p className="text-lg text-ink-soft">Opening…</p>
-        ) : gate.value || openWithoutBirthday ? (
+        {openWithoutBirthday || (gate.ready && gate.value) ? (
           children
+        ) : !gate.ready || holdForWelcome ? (
+          null
         ) : (
           <AgeGate />
         )}

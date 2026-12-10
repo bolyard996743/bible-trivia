@@ -8,7 +8,7 @@ import { BadgeShelf } from "@/components/BadgeShelf";
 import { ChristmasGreeting, ChristmasSnow } from "@/components/ChristmasDecor";
 import { ChristmasVerse } from "@/components/ChristmasVerse";
 import { countCatalogBadges, countEarnedBadges } from "@/lib/game/badges";
-import type { Question } from "@/lib/game/types";
+import type { MascotLine, Question } from "@/lib/game/types";
 import { loadPlayedDays } from "@/lib/account/daily-plays";
 import { ACCOUNT_DELETED_MESSAGE } from "@/lib/account/delete-account-copy";
 import { savePlayerState } from "@/lib/account/repository";
@@ -26,6 +26,8 @@ export function HomeClient({
   reducedMotion: reducedMotionProp,
 }: {
   questions: Question[];
+  /** Kept so existing callers can pass guide lines. Home no longer speaks them. */
+  lines?: MascotLine[];
   accountDeleted?: boolean;
   /** ISO instant for the seasonal clock. Tests and `?asOf=` inject this. */
   nowIso?: string;
@@ -81,7 +83,7 @@ export function HomeClient({
   const season = seasonFor(now);
   const reducedMotion = reducedMotionProp ?? motion;
 
-  if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!ready) return null;
   if (accountDeleted && !state?.placementComplete) {
     return (
       <section className="relative grid gap-5" data-testid="account-deleted" data-season={season}>
@@ -98,7 +100,7 @@ export function HomeClient({
       </section>
     );
   }
-  if (!state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!state?.placementComplete) return null;
 
   return (
     <section className="relative" data-season={season} data-testid="home-shelf">
