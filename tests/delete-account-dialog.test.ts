@@ -181,7 +181,6 @@ describe("home after deletion", () => {
     render(
       createElement(HomeClient, {
         questions: [],
-        lines: [],
         accountDeleted: true,
       }),
     );

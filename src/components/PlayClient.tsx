@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BadgePageMark, type BadgeEmblemStatus } from "@/components/BadgeEmblem";
+import { MoreWaysRound } from "@/components/MoreWaysRound";
+import { HubExit, PlayHub } from "@/components/PlayHub";
 import { BadgeEarnedDialog } from "@/components/BadgeEarnedDialog";
 import { BadgeRetryNotice } from "@/components/BadgeRetryNotice";
 import { QuestionSession } from "@/components/QuestionSession";
@@ -58,6 +60,7 @@ export function PlayClient({
   const continueHref = useRef<string | null>(null);
   const requestedBadge = badgeId ?? search.get("badge") ?? "";
   const badge = requestedBadge ? findPathBadge(requestedBadge) : null;
+  const [surface, setSurface] = useState<"hub" | "path" | "review" | "picker" | "lightning">("hub");
   const retryAt = state && badge ? badgeRetryDeadline(state.progress, badge.id) : null;
   const waiting = Boolean(retryAt && Date.parse(retryAt) > now);
 
@@ -66,6 +69,17 @@ export function PlayClient({
     if (!state) router.replace("/profile");
     else if (!state.placementComplete) router.replace("/placement");
   }, [ready, state, router]);
+
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest("#main-nav a[href='/play']");
+      if (!link) return;
+      setSurface("hub");
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     if (!requestedBadge || !state?.placementComplete) return;
@@ -92,8 +106,43 @@ export function PlayClient({
     return () => window.clearInterval(id);
   }, [reviewingMiss, waiting]);
 
+  function leaveHub(body: ReactNode) {
+    if (requestedBadge) return body;
+    return (
+      <div className="grid min-w-0 max-w-full gap-4">
+        <HubExit onExit={() => setSurface("hub")} />
+        {body}
+      </div>
+    );
+  }
+
   if (!ready) return <p className="text-lg text-ink-soft">Opening…</p>;
   if (!state?.placementComplete) return <p className="text-lg text-ink-soft">Opening…</p>;
+  if (!requestedBadge && surface === "hub") {
+    return (
+      <PlayHub
+        questions={questions}
+        lines={lines}
+        onPlay={() => setSurface("path")}
+        onReview={() => setSurface("review")}
+        onBooks={() => setSurface("picker")}
+        onLightning={() => setSurface("lightning")}
+      />
+    );
+  }
+  if (!requestedBadge && (surface === "review" || surface === "picker" || surface === "lightning")) {
+    return (
+      <MoreWaysRound
+        key={surface}
+        mode={surface}
+        questions={questions}
+        lines={lines}
+        audioFiles={audioFiles}
+        state={state}
+        onExit={() => setSurface("hub")}
+      />
+    );
+  }
   if (requestedBadge && !run) return <p className="text-lg text-ink-soft">Opening…</p>;
 
   if (requestedBadge && run?.status === "missing") {
@@ -156,7 +205,7 @@ export function PlayClient({
   if (!pick) {
     const earned = Boolean(badge && badgeEarned(state.progress, badge));
     const status: BadgeEmblemStatus = earned ? "earned" : "empty";
-    return (
+    return leaveHub(
       <section className="grid gap-4">
         {badge ? (
           <BadgePageMark topic={badge.art} slug={badge.id} status={status} title={badge.name} />
@@ -187,7 +236,7 @@ export function PlayClient({
             }}
           />
         ) : null}
-      </section>
+      </section>,
     );
   }
 
@@ -226,7 +275,7 @@ export function PlayClient({
     saveState(next);
   }
 
-  return (
+  return leaveHub(
     <QuestionSession
       key={`${question.id}:${state.progress.draw ?? 0}`}
       question={question}
@@ -317,6 +366,6 @@ export function PlayClient({
           router.push("/complete");
         }
       }}
-    />
+    />,
   );
 }
