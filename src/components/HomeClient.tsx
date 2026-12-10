@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AddToHomeBanner } from "@/components/AddToHomeScreen";
 import { BadgeEarnedBar } from "@/components/BadgeEarnedBar";
 import { WeeklyGoalRing } from "@/components/WeeklyGoalRing";
 import { BadgeShelf } from "@/components/BadgeShelf";
@@ -199,7 +198,6 @@ export function HomeClient({
             Donate
           </Link>
         </div>
-        <AddToHomeBanner />
       </div>
     </section>
   );

@@ -91,6 +91,7 @@ export function ProfileEditor({
 
   return (
     <div className="grid gap-8">
+      {mode === "settings" ? <AddToHomeSettings /> : null}
       <form onSubmit={save} className="grid gap-8">
       <div className="grid gap-3">
         <h1 className="text-3xl font-semibold text-grove-deep">
@@ -113,7 +114,6 @@ export function ProfileEditor({
           </Link>
         ) : null}
         {mode === "settings" && offerAccount ? <AuthLegalNotice /> : null}
-        {mode === "settings" ? <AddToHomeSettings /> : null}
       </div>
 
       {gate.value?.under13 ? (

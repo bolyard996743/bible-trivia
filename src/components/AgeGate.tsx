@@ -12,13 +12,17 @@ import {
   savePendingPlayChoice,
   type CalendarDate,
 } from "@/lib/account/age-gate";
+import { InstallFirstStep, useInstallSurface } from "@/components/AddToHomeScreen";
 import { BirthdayForm } from "@/components/BirthdayForm";
+import { INSTALL_ONBOARDING_KEY, shouldOfferInstallFirst } from "@/lib/installPlatform";
 
 export function AgeGate({ resume = false }: { resume?: boolean }) {
   const router = useRouter();
+  const surface = useInstallSurface();
   const [date, setDate] = useState<CalendarDate | null>(null);
   const [warning, setWarning] = useState(false);
   const [booted, setBooted] = useState(false);
+  const [installContinued, setInstallContinued] = useState(false);
 
   useEffect(() => {
     const pending = loadPendingPlayChoice();
@@ -27,8 +31,22 @@ export function AgeGate({ resume = false }: { resume?: boolean }) {
       const birth = loadDeviceBirthDate();
       if (birth) setDate({ year: birth.year, month: birth.month, day: birth.day });
     }
+    try {
+      if (window.sessionStorage.getItem(INSTALL_ONBOARDING_KEY) === "1") setInstallContinued(true);
+    } catch {
+      // Private mode can block session storage. The skip button still moves them on.
+    }
     setBooted(true);
   }, [resume]);
+
+  function continueInBrowser() {
+    try {
+      window.sessionStorage.setItem(INSTALL_ONBOARDING_KEY, "1");
+    } catch {
+      // The in-memory flag still lets this visit continue.
+    }
+    setInstallContinued(true);
+  }
 
   function persist(chosen: CalendarDate) {
     saveDeviceBirthDate(chosen);
@@ -75,6 +93,16 @@ export function AgeGate({ resume = false }: { resume?: boolean }) {
   }
 
   if (date) {
+    if (!surface.ready) return <p className="text-lg text-ink-soft">Opening…</p>;
+    if (
+      shouldOfferInstallFirst({
+        platform: surface.platform,
+        installed: surface.installed,
+        continued: installContinued,
+      })
+    ) {
+      return <InstallFirstStep surface={surface} onContinue={continueInBrowser} />;
+    }
     return (
       <section className="grid gap-5" data-testid="age-choice">
         <h1 className="text-3xl font-semibold text-grove-deep">How do you want to play?</h1>

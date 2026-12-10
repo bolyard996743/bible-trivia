@@ -119,6 +119,21 @@ describe("merge", () => {
     expect(mergeAccountProgress(dayBefore, null).upload).toBe(false);
   });
 
+  it("copies a finished account onto a device that only chose a guide", () => {
+    const local = createState("adult", "hunter");
+    const remote = state("adult", { masteredIds: ["q1"], streak: 3, bestStreak: 4, stage: "Sprout" });
+    remote.placement = { cycle: 1, tier: "foundation", earned: 8, possible: 13, stage: "Sprout" };
+    remote.mascot = "judah";
+    const merged = mergeAccountProgress(local, remote);
+    expect(merged.upload).toBe(false);
+    expect(merged.state?.placementComplete).toBe(true);
+    expect(merged.state?.placement?.stage).toBe("Sprout");
+    expect(merged.state?.progress.masteredIds).toEqual(["q1"]);
+    expect(merged.state?.progress.streak).toBe(3);
+    expect(merged.state?.progress.stage).toBe("Sprout");
+    expect(merged.state?.mascot).toBe("judah");
+  });
+
   it("does not upload a child's device", () => {
     const local = state("child", { masteredIds: ["a"], streak: 4, bestStreak: 4 });
     const remote = state("adult", { masteredIds: ["b"] });

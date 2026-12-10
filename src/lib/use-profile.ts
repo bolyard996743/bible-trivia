@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { getPlayerRepository, savePlayerState } from "./account/repository";
+import { getPlayerRepository, savePlayerState, subscribeDisplayedProfile } from "./account/repository";
 import { sameStoredState, type StoredState } from "./storage";
 
 /**
@@ -15,6 +15,14 @@ export function useProfile() {
   const pathname = usePathname();
   const [state, setState] = useState<StoredState | null>(null);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    return subscribeDisplayedProfile((next) => {
+      profileRevision += 1;
+      setState((current) => (sameStoredState(current, next) ? current : next));
+      setReady(true);
+    });
+  }, []);
 
   useEffect(() => {
     let active = true;
