@@ -13,7 +13,13 @@ const harness = vi.hoisted(() => ({
 const signIn = vi.hoisted(() => vi.fn(async (_input: { email: string; password: string }) => undefined));
 const google = vi.hoisted(() => vi.fn(async () => undefined));
 const updatePassword = vi.hoisted(() => vi.fn(async (_password: string) => undefined));
-const completeAuth = vi.hoisted(() => vi.fn(async () => ({ ok: true as const, next: "/account" })));
+const completeAuth = vi.hoisted(() =>
+  vi.fn(async (): Promise<{ ok: true; next: string } | { ok: false; message: string }> => ({
+    ok: true,
+    next: "/account",
+  })),
+);
+const replace = vi.hoisted(() => vi.fn());
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: { href: string; children?: ReactNode }) =>
@@ -21,7 +27,7 @@ vi.mock("next/link", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  useRouter: () => ({ replace, push: vi.fn() }),
   usePathname: () => "/account",
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -63,7 +69,10 @@ vi.mock("@/lib/account/supabase", () => ({
 }));
 
 import { AccountScreen } from "@/components/AccountScreen";
+import { AuthCallbackScreen } from "@/components/AuthCallbackScreen";
 import { UpdatePasswordScreen } from "@/components/UpdatePasswordScreen";
+import { EMAIL_CONFIRMED_SIGN_IN, EMAIL_CONFIRMED_WELCOME } from "@/lib/account/confirmed-arrival";
+import { LINK_EXPIRED } from "@/lib/account/auth-errors";
 
 let root: Root | null = null;
 
@@ -110,6 +119,9 @@ beforeEach(() => {
   updatePassword.mockClear();
   updatePassword.mockResolvedValue(undefined);
   completeAuth.mockClear();
+  completeAuth.mockResolvedValue({ ok: true, next: "/account" });
+  replace.mockClear();
+  window.sessionStorage.clear();
   window.history.replaceState(null, "", "/account");
 });
 
@@ -231,5 +243,57 @@ describe("password rule on a new password", () => {
     });
     await settle();
     expect(updatePassword).toHaveBeenCalledWith("Longpass1!");
+  });
+});
+
+describe("email confirmed banners", () => {
+  it("shows the sign-in banner and drops confirmed=1 from the address bar", async () => {
+    window.history.replaceState(null, "", "/account?mode=sign-in&confirmed=1");
+    render(createElement(AccountScreen));
+    await settle();
+    expect(document.querySelector("[data-testid=email-confirmed-banner]")?.textContent).toBe(EMAIL_CONFIRMED_SIGN_IN);
+    expect(document.body.textContent).not.toContain("We couldn't open that link");
+    expect(window.location.search).not.toContain("confirmed=");
+    expect(window.location.search).toContain("mode=sign-in");
+  });
+
+  it("shows the welcome banner when the player is already signed in", async () => {
+    harness.email = "player@example.com";
+    window.history.replaceState(null, "", "/account?confirmed=1");
+    render(createElement(AccountScreen));
+    await settle();
+    expect(document.querySelector("[data-testid=email-confirmed-banner]")?.textContent).toBe(EMAIL_CONFIRMED_WELCOME);
+    expect(document.body.textContent).toContain("Signed in as player@example.com");
+    expect(window.location.search).not.toContain("confirmed=");
+  });
+});
+
+describe("auth callback screen", () => {
+  it("sends a cross-browser confirmation to sign-in instead of an error", async () => {
+    completeAuth.mockResolvedValue({ ok: true, next: "/account?mode=sign-in&confirmed=1" });
+    render(createElement(AuthCallbackScreen));
+    await settle();
+    expect(replace).toHaveBeenCalledWith("/account?mode=sign-in&confirmed=1");
+    expect(document.querySelector("[data-testid=auth-callback-error]")).toBeNull();
+    expect(document.body.textContent).not.toContain("We couldn't open that link");
+  });
+
+  it("keeps an expired link on a friendly screen with a way to sign in or request a new email", async () => {
+    completeAuth.mockResolvedValue({ ok: false, message: LINK_EXPIRED });
+    render(createElement(AuthCallbackScreen));
+    await settle();
+    expect(replace).not.toHaveBeenCalled();
+    expect(document.querySelector("[data-testid=auth-callback-error]")?.textContent).toContain(LINK_EXPIRED);
+    expect(document.querySelector("[data-testid=auth-callback-error]")?.textContent).toContain("Sign in");
+    expect(document.querySelector("[data-testid=auth-callback-error]")?.textContent).toContain("Request a new confirmation email");
+    expect(document.body.textContent).not.toContain("We couldn't open that link");
+  });
+
+  it("refuses a redirect that is not a real page", async () => {
+    completeAuth.mockResolvedValue({ ok: true, next: "https://evil.example/phish" });
+    render(createElement(AuthCallbackScreen));
+    await settle();
+    expect(replace).not.toHaveBeenCalled();
+    expect(document.querySelector("[data-testid=auth-callback-error]")).not.toBeNull();
   });
 });

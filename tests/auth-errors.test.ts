@@ -12,6 +12,10 @@ import {
   WRONG_PASSWORD,
   passwordResetFeedback,
   signInErrorMessage,
+  callbackFailureMessage,
+  isMissingPkceVerifier,
+  LINK_EXPIRED,
+  LINK_UNUSABLE,
   signupErrorMessage,
   updatePasswordErrorMessage,
 } from "@/lib/account/auth-errors";
@@ -88,6 +92,26 @@ describe("sign-up errors", () => {
     expect(updatePasswordErrorMessage({ message: "New password should be different from the old password.", code: "same_password" })).not.toContain(
       "should be different from the old password",
     );
+  });
+
+  it("treats a missing PKCE verifier as a cross-browser confirmation, not an expired link", () => {
+    const missing = {
+      message:
+        "PKCE code verifier not found in storage. This can happen if the auth flow was initiated in a different browser or device.",
+      name: "AuthPKCECodeVerifierMissingError",
+      code: "pkce_code_verifier_not_found",
+      status: 400,
+    };
+    const flowState = { message: "Flow state not found", code: "flow_state_not_found", status: 404 };
+    const emptyVerifier = { message: "both auth code and code verifier should be non-empty" };
+    const expired = { message: "Email link is invalid or has expired", code: "otp_expired", status: 403 };
+    expect(isMissingPkceVerifier(missing)).toBe(true);
+    expect(isMissingPkceVerifier(flowState)).toBe(true);
+    expect(isMissingPkceVerifier(emptyVerifier)).toBe(true);
+    expect(isMissingPkceVerifier(expired)).toBe(false);
+    expect(callbackFailureMessage(expired)).toBe(LINK_EXPIRED);
+    expect(callbackFailureMessage(expired)).not.toContain("Email link is invalid");
+    expect(callbackFailureMessage({ message: "something else broke" })).toBe(LINK_UNUSABLE);
   });
 
   it("uses the confirmation sentence and signup metadata fields", () => {

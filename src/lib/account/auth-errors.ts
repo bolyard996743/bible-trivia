@@ -195,12 +195,30 @@ export function updatePasswordErrorMessage(error: unknown): string {
   return SERVER_ERROR;
 }
 
+/**
+ * The email link was opened in a browser that does not have the PKCE verifier.
+ * Supabase has already confirmed the address by the time the app sees this.
+ */
+export function isMissingPkceVerifier(error: unknown): boolean {
+  const message = errorText(error).toLowerCase();
+  const code = errorCode(error);
+  const name = errorName(error).toLowerCase();
+  const blob = `${code} ${name} ${message}`;
+  return (
+    blob.includes("code verifier") ||
+    blob.includes("code_verifier") ||
+    blob.includes("pkce") ||
+    blob.includes("flow_state") ||
+    blob.includes("flow state")
+  );
+}
+
 export function callbackFailureMessage(error: unknown): string {
   if (isNetworkError(error)) return NETWORK_ERROR;
   if (isRateLimitError(error)) return RATE_LIMIT_MESSAGE;
   const code = errorCode(error);
   const message = errorText(error).toLowerCase();
-  if (code.includes("expired") || code.includes("flow_state") || message.includes("expired") || message.includes("already used")) {
+  if (code.includes("expired") || message.includes("expired") || message.includes("already used")) {
     return LINK_EXPIRED;
   }
   return LINK_UNUSABLE;

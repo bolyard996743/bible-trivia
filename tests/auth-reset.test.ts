@@ -13,6 +13,9 @@ describe("password reset and confirmation links", () => {
     expect(safeNextPath("//evil.example")).toBe("/account");
     expect(safeNextPath("/auth/update-password?extra=1")).toBe("/auth/update-password");
     expect(safeNextPath(null)).toBe("/account");
+    expect(safeNextPath("/account/../admin")).toBe("/account");
+    expect(safeNextPath("%2F%2Fevil.example")).toBe("/account");
+    expect(safeNextPath("/no-such-page")).toBe("/account");
   });
 
   it("sends a recovery code to the new-password page and a signup code back into the app", () => {
@@ -39,6 +42,18 @@ describe("password reset and confirmation links", () => {
       otpType: "signup",
       next: "/account",
     });
+    expect(planAuthCallback("", "#access_token=at&refresh_token=rt&type=signup")).toEqual({
+      kind: "session",
+      next: "/account",
+      accessToken: "at",
+      refreshToken: "rt",
+    });
+    expect(planAuthCallback("", "#access_token=at&refresh_token=rt&type=recovery")).toEqual({
+      kind: "session",
+      next: "/auth/update-password",
+      accessToken: "at",
+      refreshToken: "rt",
+    });
   });
 
   it("hides provider error text from a failed email link", () => {
@@ -52,6 +67,8 @@ describe("password reset and confirmation links", () => {
 
   it("lets email links and legal pages open before a birthday is saved", () => {
     expect(skipsAgeGate("/auth/callback")).toBe(true);
+    expect(skipsAgeGate("/auth/confirm")).toBe(true);
+    expect(skipsAgeGate("/confirm")).toBe(true);
     expect(skipsAgeGate("/auth/forgot-password")).toBe(true);
     expect(skipsAgeGate("/auth/update-password")).toBe(true);
     expect(skipsAgeGate("/privacy")).toBe(true);

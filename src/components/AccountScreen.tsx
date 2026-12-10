@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { accountModeHref, type AccountMode } from "@/lib/account/account-mode";
 import { accountBirth, birthDateIso } from "@/lib/account/age-gate";
@@ -13,6 +13,13 @@ import {
   signInErrorMessage,
   signupErrorMessage,
 } from "@/lib/account/auth-errors";
+import {
+  captureConfirmationArrival,
+  confirmationBannerCopy,
+  readConfirmationArrival,
+  subscribeConfirmationArrival,
+  type ConfirmationArrival,
+} from "@/lib/account/confirmed-arrival";
 import { registerWithPassword } from "@/lib/account/register-account";
 import { acceptMerge, declineMerge, getMergeOffer, subscribeAccount } from "@/lib/account/session";
 import {
@@ -44,12 +51,14 @@ export function AccountScreen() {
   const [sending, setSending] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState<string | null>(null);
   const [offer, setOffer] = useState(getMergeOffer());
+  const confirmedArrival = useSyncExternalStore(subscribeConfirmationArrival, readConfirmationArrival, () => null as ConfirmationArrival | null);
 
   useEffect(() => subscribeAccount(() => setOffer(getMergeOffer())), []);
   useEffect(() => {
     const modeParam = new URLSearchParams(window.location.search).get("mode");
     if (modeParam === "sign-up" || modeParam === "reset" || modeParam === "sign-in") setMode(modeParam);
-  }, []);
+    captureConfirmationArrival();
+  }, [pathname]);
 
   function selectMode(next: Mode) {
     setMode(next);
@@ -74,7 +83,7 @@ export function AccountScreen() {
     );
   }
 
-  if (!gate.value && !state) {
+  if (!gate.value && !state && !confirmedArrival) {
     return (
       <section className="grid gap-4">
         <h1 className="text-3xl font-semibold text-grove-deep">Account</h1>
@@ -187,12 +196,21 @@ export function AccountScreen() {
     );
   }
 
+  const confirmedCopy = confirmationBannerCopy(confirmedArrival, Boolean(auth.email), mode);
+
   return (
     <section className="grid min-w-0 gap-5 [&>*]:min-w-0">
       <h1 className="text-3xl font-semibold text-grove-deep">Account</h1>
-      <p className="text-lg text-ink">
-        An account keeps your path with you. You can also play on this device. A username is your name on the leaderboard, and it cannot be changed later.
-      </p>
+      {confirmedCopy ? (
+        <div className="rounded-3xl border border-line bg-card p-5" data-testid="email-confirmed-banner" role="status">
+          <p className="text-lg font-semibold text-grove-deep">{confirmedCopy}</p>
+        </div>
+      ) : null}
+      {confirmedCopy && !auth.email ? null : (
+        <p className="text-lg text-ink">
+          An account keeps your path with you. You can also play on this device. A username is your name on the leaderboard, and it cannot be changed later.
+        </p>
+      )}
       {offer ? (
         <div className="grid gap-3 rounded-3xl border border-line bg-card p-5" data-testid="merge-offer">
           <p className="text-lg text-ink">
