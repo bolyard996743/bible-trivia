@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { isSafeAuthRedirect } from "@/lib/account/auth-callback";
 import { LINK_UNUSABLE } from "@/lib/account/auth-errors";
 import { completeAuthRedirect } from "@/lib/account/complete-auth";
+import { noteConfirmationDestination } from "@/lib/account/confirmed-arrival";
 
 export function AuthCallbackScreen() {
   const router = useRouter();
@@ -17,6 +18,7 @@ export function AuthCallbackScreen() {
       .then((result) => {
         if (!active) return;
         if (result.ok && isSafeAuthRedirect(result.next)) {
+          noteConfirmationDestination(result.next);
           router.replace(result.next);
           return;
         }

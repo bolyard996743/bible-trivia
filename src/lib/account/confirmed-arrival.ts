@@ -57,6 +57,23 @@ export function subscribeConfirmationArrival(onChange: () => void): () => void {
 }
 
 /**
+ * Remembers a confirmation landing before Next.js router.replace runs.
+ * That client redirect does not fire popstate, so Shell would otherwise
+ * keep the snapshot from the link page and show the birthday gate.
+ */
+export function noteConfirmationDestination(href: string): void {
+  if (typeof window === "undefined") return;
+  const queryIndex = href.indexOf("?");
+  const pathname = queryIndex === -1 ? href : href.slice(0, queryIndex);
+  if (pathname !== "/account") return;
+  const params = new URLSearchParams(queryIndex === -1 ? "" : href.slice(queryIndex + 1));
+  if (params.get("confirmed") !== "1") return;
+  const arrival: ConfirmationArrival = params.get("mode") === "sign-in" ? "sign-in" : "signed-in";
+  remember(arrival);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/**
  * Remembers a confirmation landing for this tab, then drops confirmed=1
  * from the address bar so a refresh does not loop or jump the layout.
  */
