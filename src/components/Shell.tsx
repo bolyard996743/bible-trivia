@@ -109,16 +109,17 @@ export function Shell({ children }: { children: ReactNode }) {
       {showNav ? <MainNav /> : null}
       <main className="min-w-0 flex-1">
         {openWithoutBirthday || (gate.ready && gate.value) ? (
-          children
-        ) : !gate.ready || holdForWelcome ? (
-          null
-        ) : (
+          gate.value && !gate.value.under13 ? (
+            <UsernamePrompt>{children}</UsernamePrompt>
+          ) : (
+            children
+          )
+        ) : !gate.ready || holdForWelcome ? null : (
           <AgeGate />
         )}
       </main>
       <SiteFooter />
       {gate.value && !gate.value.under13 ? <BirthDatePrompt /> : null}
-      {gate.value && !gate.value.under13 ? <UsernamePrompt /> : null}
       {gate.value ? <Turn13Prompt /> : null}
     </div>
   );

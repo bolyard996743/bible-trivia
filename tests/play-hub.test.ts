@@ -111,9 +111,9 @@ function place(age: StoredState["ageGroup"] = "adult", progress: Partial<StoredS
   return state;
 }
 
-function mount(node: ReactNode) {
+function mount(node: ReactNode, width = 375) {
   const container = document.createElement("div");
-  container.style.width = "375px";
+  container.style.width = `${width}px`;
   document.body.appendChild(container);
   root = createRoot(container);
   act(() => {
@@ -264,6 +264,7 @@ describe("play hub", () => {
     expect(view.textContent).toContain("More ways to play");
     expect(view.textContent).toContain("Optional");
     expect(view.scrollWidth).toBeLessThanOrEqual(375);
+    expect(view.querySelector("[data-testid=play-start] svg")?.getAttribute("aria-hidden")).toBe("true");
 
     click(view, "play-start");
     expect(view.querySelector("[data-testid=play-hub]")).toBeNull();
@@ -289,6 +290,51 @@ describe("play hub", () => {
     });
     expect(view.querySelector("[data-testid=play-hub]")).not.toBeNull();
     expect(view.querySelector("[data-testid=question-screen]")).toBeNull();
+  });
+
+  it("draws an inline icon on all six hub buttons and keeps the 1–6 stack", async () => {
+    const order = [
+      ["play-start", "play"],
+      ["stage-map-link", "map"],
+      ["daily-link", "daily"],
+      ["review-missed", "review"],
+      ["book-topic", "book"],
+      ["lightning-round", "lightning"],
+    ] as const;
+
+    for (const width of [375, 390]) {
+      act(() => root?.unmount());
+      root = null;
+      document.body.innerHTML = "";
+      place();
+      const view = mount(
+        createElement(PlayClient, { questions: [pathQuestion], lines: [missLine], audioFiles: [], badgeId: null }),
+        width,
+      );
+      await flush();
+
+      let earlier: Element | null = null;
+      for (const [testId, icon] of order) {
+        const button = view.querySelector(`[data-testid="${testId}"]`);
+        const svg = button?.querySelector("svg");
+        expect(svg?.getAttribute("aria-hidden")).toBe("true");
+        expect(svg?.getAttribute("data-icon")).toBe(icon);
+        expect(svg?.getAttribute("stroke-width")).toBe("1.8");
+        expect(svg?.getAttribute("fill")).toBe("none");
+        expect(svg?.querySelector("path")).not.toBeNull();
+        if (earlier) follows(earlier, button);
+        earlier = button;
+      }
+
+      const bolt = view.querySelector("[data-testid=lightning-round] svg path");
+      expect(bolt?.getAttribute("d")).toBe("M13.2 2.8 6.6 13h4.6L10 21.2 17.6 10.8h-4.6L13.2 2.8z");
+      const lightning = view.querySelector("[data-testid=lightning-round]");
+      expect(lightning?.textContent).toContain("Lightning round");
+      expect(lightning?.textContent).toContain("Optional");
+      follows(view.querySelector("[data-testid=daily-link]"), view.querySelector("[data-testid=more-ways]"));
+      follows(view.querySelector("[data-testid=more-ways]"), view.querySelector("[data-testid=review-missed]"));
+      expect(view.scrollWidth).toBeLessThanOrEqual(width);
+    }
   });
 
   it("opens a badge without the hub", async () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { signupErrorMessage, USERNAME_TAKEN } from "@/lib/account/auth-errors";
 import { getSupabaseBrowserClient, isUsernameAvailable } from "@/lib/account/supabase";
 import { useSignedIn } from "@/lib/account/use-access";
@@ -8,7 +8,12 @@ import { validateUsername } from "@/lib/account/username";
 import { savePlayerState } from "@/lib/account/repository";
 import { loadState } from "@/lib/storage";
 
-export function UsernamePrompt() {
+/**
+ * Shown in place of the page when a signed-in player still needs a leaderboard name.
+ * It lives in normal flow under the header so the logo and garland stay clear,
+ * and the page underneath (including Merge progress) is not mounted with it.
+ */
+export function UsernamePrompt({ children }: { children: ReactNode }) {
   const auth = useSignedIn();
   const [userId, setUserId] = useState<string | null>(null);
   const [username, setUsername] = useState("");
@@ -32,7 +37,7 @@ export function UsernamePrompt() {
     };
   }, [auth.ready, auth.email]);
 
-  if (!userId) return null;
+  if (!userId) return children;
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -66,11 +71,11 @@ export function UsernamePrompt() {
   }
 
   return (
-    <div className="fixed inset-0 z-30 flex items-start justify-center bg-parchment px-4 py-10" data-testid="username-prompt">
-      <form onSubmit={(event) => void save(event)} className="grid w-full max-w-3xl gap-4">
-        <h1 className="text-3xl font-semibold text-grove-deep">Choose a username</h1>
-        <p className="text-lg text-ink">This is your name on the leaderboard. It cannot be changed later.</p>
-        <label className="grid gap-2 text-lg" htmlFor="pick-username">
+    <div className="mx-auto w-full min-w-0 max-w-3xl" data-testid="username-prompt" data-frame="below-header">
+      <form onSubmit={(event) => void save(event)} className="grid min-w-0 max-w-full gap-4 rounded-3xl border border-line bg-card p-5">
+        <h1 className="max-w-full text-3xl font-semibold break-words text-grove-deep">Choose a username</h1>
+        <p className="max-w-full text-lg break-words text-ink">This is your name on the leaderboard. It cannot be changed later.</p>
+        <label className="grid min-w-0 gap-2 text-lg" htmlFor="pick-username">
           Username
           <input
             id="pick-username"
@@ -78,14 +83,14 @@ export function UsernamePrompt() {
             value={username}
             autoComplete="username"
             onChange={(event) => setUsername(event.target.value)}
-            className="min-h-14 rounded-2xl border border-line bg-card px-4"
+            className="min-h-14 w-full min-w-0 rounded-2xl border border-line bg-parchment px-4"
             required
           />
         </label>
-        <button type="submit" disabled={sending} className="rounded-2xl bg-grove px-4 text-lg font-semibold text-white disabled:opacity-60">
+        <button type="submit" disabled={sending} className="w-full min-w-0 rounded-2xl bg-grove px-4 text-lg font-semibold text-white disabled:opacity-60">
           Save username
         </button>
-        {message ? <p className="text-lg text-ink">{message}</p> : null}
+        {message ? <p className="max-w-full break-words text-lg text-ink">{message}</p> : null}
       </form>
     </div>
   );
