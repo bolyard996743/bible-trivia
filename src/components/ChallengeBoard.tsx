@@ -27,7 +27,11 @@ export function ChallengeBoard({
 
   return (
     <div className="grid min-w-0 max-w-full gap-4" data-testid="challenge-finished">
-      {postedNote ? <p className="text-lg text-ink">{postedNote}</p> : null}
+      {postedNote ? (
+        <p className="text-lg text-ink" data-testid="challenge-posted-note">
+          {postedNote}
+        </p>
+      ) : null}
       {privateResult ? (
         <aside data-testid="challenge-private" className="grid min-w-0 gap-1 rounded-3xl border border-gold bg-card p-5">
           <h2 className="text-xl font-semibold text-grove-deep">{PRIVATE_HEADING}</h2>
@@ -41,9 +45,11 @@ export function ChallengeBoard({
       <section className="grid min-w-0 gap-3" aria-label={BOARD_HEADING}>
         <h2 className="text-xl font-semibold text-grove-deep">{BOARD_HEADING}</h2>
         {board.length === 0 ? (
-          <p className="text-lg text-ink" data-testid="challenge-board-empty">
-            {BOARD_EMPTY}
-          </p>
+          postedNote ? null : (
+            <p className="text-lg text-ink" data-testid="challenge-board-empty">
+              {BOARD_EMPTY}
+            </p>
+          )
         ) : (
           <ol data-testid="challenge-board" className="grid min-w-0 gap-2">
             {board.map((entry, index) => (

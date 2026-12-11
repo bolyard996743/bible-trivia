@@ -1,7 +1,7 @@
 "use server";
 
 import { loadCatalog } from "@/lib/content/load";
-import { isPlausibleElapsed, sortChallengeEntries, submissionDecision } from "@/lib/challenge/board";
+import { isPlausibleElapsed, scoreboardProfile, sortChallengeEntries, submissionDecision } from "@/lib/challenge/board";
 import {
   CHALLENGE_MISSING,
   CHALLENGE_UNAVAILABLE,
@@ -40,7 +40,7 @@ function previewOpen(code: string): ChallengeOpenResult {
     questionCount: 5,
     asks: [],
     board: sortChallengeEntries(PREVIEW_BOARD),
-    played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000 },
+    played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000, username: replay ? null : "Caleb" },
     postedAs: replay ? null : "Caleb",
     boardFirst: !replay,
   };
@@ -73,7 +73,14 @@ export async function openChallengeAction(code: string, accessToken?: string | n
   let played: ChallengePlayed | null = null;
   if (accessToken) {
     const userId = await userIdForToken(accessToken);
-    if (userId) played = await playedChallengeForUser(loaded.challenge.id, userId);
+    if (userId) {
+      const entry = await playedChallengeForUser(loaded.challenge.id, userId);
+      if (entry) {
+        const profile = await profileForScoreboard(userId, accessToken);
+        const allowed = scoreboardProfile(profile);
+        played = { ...entry, username: allowed.ok ? allowed.username : null };
+      }
+    }
   }
   return {
     status: "ready",
