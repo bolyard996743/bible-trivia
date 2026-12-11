@@ -3,7 +3,7 @@ import { randomInt } from "node:crypto";
 import { getServiceRoleClient } from "@/lib/account/service-role";
 import { getUserClient } from "@/lib/account/user-client";
 import { schemaMissing } from "@/lib/devotion/comment-http";
-import { toPublicBoard } from "./board";
+import { entriesFromBoardRows } from "./board";
 import { CHALLENGE_SAVE_FAILED, CHALLENGE_UNAVAILABLE, createChallengeCode } from "./copy";
 import type { ChallengeBoardEntry, ChallengeDraft } from "./types";
 
@@ -89,28 +89,14 @@ export async function readGroupChallenge(code: string): Promise<
   if (loaded.error) return { available: false };
   const challenge = asChallenge(loaded.data);
   if (!challenge) return { available: true, challenge: null };
-  const entries = await client
-    .from("group_challenge_entries")
-    .select("user_id, correct_first_try, question_count, elapsed_ms, created_at")
-    .eq("challenge_id", challenge.id);
-  if (schemaMissing(entries.error) || entries.error || !Array.isArray(entries.data)) {
+  const boardRows = await client.rpc("group_challenge_board", { challenge: challenge.id });
+  if (schemaMissing(boardRows.error) || boardRows.error || !Array.isArray(boardRows.data)) {
     return { available: true, challenge, board: [] };
   }
-  const userIds = [
-    ...new Set(
-      entries.data.flatMap((row) => {
-        const id = row && typeof row === "object" ? (row as { user_id?: unknown }).user_id : null;
-        return typeof id === "string" ? [id] : [];
-      }),
-    ),
-  ];
-  if (userIds.length === 0) return { available: true, challenge, board: [] };
-  const profiles = await client.from("profiles").select(`user_id, ${PROFILE_BOARD_COLUMNS}`).in("user_id", userIds);
-  if (profiles.error || !Array.isArray(profiles.data)) return { available: true, challenge, board: [] };
   return {
     available: true,
     challenge,
-    board: toPublicBoard(entries.data, profiles.data),
+    board: entriesFromBoardRows(boardRows.data),
   };
 }
 

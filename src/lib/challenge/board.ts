@@ -137,6 +137,40 @@ function integerIn(value: unknown, min: number, max: number): number | null {
 }
 
 /**
+ * Rows already returned by group_challenge_board.
+ * That function is the only place profile fields are read for the list.
+ * A blank name cannot be shown; ineligible profiles are omitted in SQL, which the role test records.
+ * The raw user id is not on these rows.
+ */
+export function entriesFromBoardRows(
+  rows: readonly {
+    username?: unknown;
+    correct_first_try?: unknown;
+    question_count?: unknown;
+    elapsed_ms?: unknown;
+    created_at?: unknown;
+  }[],
+): ChallengeBoardEntry[] {
+  const board: ChallengeBoardEntry[] = [];
+  for (const row of rows) {
+    if (typeof row.username !== "string" || row.username.trim().length === 0) continue;
+    const correct = integerIn(row.correct_first_try, 0, 10);
+    const total = integerIn(row.question_count, 1, 10);
+    const elapsed = integerIn(row.elapsed_ms, 0, MAX_ELAPSED_MS);
+    const createdAt = typeof row.created_at === "string" ? row.created_at : "";
+    if (correct == null || total == null || elapsed == null || correct > total || !createdAt) continue;
+    board.push({
+      username: row.username.trim(),
+      correctFirstTry: correct,
+      questionCount: total,
+      elapsedMs: elapsed,
+      createdAt,
+    });
+  }
+  return sortChallengeEntries(board);
+}
+
+/**
  * Usernames only. Rows without a 13+ permanent username are dropped.
  * The raw user id is not copied onto the result.
  */

@@ -64,6 +64,8 @@ export type ChallengePlayed = {
   correctFirstTry: number;
   questionCount: number;
   elapsedMs: number;
+  /** Public name for “Your score is on the list as …”. Absent when the profile could not be read. */
+  username?: string | null;
 };
 
 export type ChallengeOpenResult =

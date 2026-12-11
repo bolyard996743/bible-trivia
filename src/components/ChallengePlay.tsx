@@ -8,7 +8,7 @@ import { FetchedPassage } from "@/components/FetchedPassage";
 import { PromptText } from "@/components/PromptText";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import { prefetchPassages } from "@/lib/bible/passage-client";
-import { elapsedBetween, publicUsername, scoreboardProfile } from "@/lib/challenge/board";
+import { elapsedBetween, formatChallengeScore, publicUsername, scoreboardProfile } from "@/lib/challenge/board";
 import {
   ALREADY_LISTED,
   CHALLENGE_MISSING,
@@ -132,16 +132,18 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
     const local = !signedIn || under13 ? readLocalChallengeResult(code) : null;
     const prior = opened.played ?? local;
     if (prior) {
-      const posted = Boolean(opened.played) && signedIn && !under13;
-      const note = opened.postedAs ? postedLine(opened.postedAs) : null;
+      const posted = (Boolean(opened.played) && signedIn && !under13) || Boolean(opened.postedAs);
+      const playedName = opened.played?.username || opened.postedAs || null;
+      const ownScore = formatChallengeScore(prior.correctFirstTry, prior.questionCount, prior.elapsedMs);
+      const note = posted && playedName ? `${postedLine(playedName)} ${ownScore}` : posted ? `Your score is saved. ${ownScore}` : null;
       setPhase({
         name: "done",
         correct: prior.correctFirstTry,
         elapsed: prior.elapsedMs,
         total: prior.questionCount,
-        posted: posted || Boolean(opened.postedAs),
+        posted,
         note,
-        hidePrivate: posted || Boolean(opened.postedAs),
+        hidePrivate: posted,
       });
       return;
     }

@@ -437,6 +437,39 @@ describe("challenge play privacy", () => {
     expect(submit).not.toHaveBeenCalled();
     expect(view.textContent).not.toContain(SECRET_EMAIL);
   });
+
+  it("shows the signed-in player's saved score when the board is empty", async () => {
+    authHolder.configured = true;
+    authHolder.email = SECRET_EMAIL;
+    authHolder.token = "secret-token";
+    authHolder.userId = "user-player1";
+    authHolder.profile = { username: "Player1Test", age_group: "adult" };
+    place("adult");
+    const playedOpen = vi.fn(async () => ({
+      status: "ready" as const,
+      code: "ab12cd34",
+      label: "Mixed Scripture",
+      questionCount: 5,
+      asks: [ask],
+      board: [],
+      played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000, username: "Player1Test" },
+      boardFirst: false,
+    }));
+    const view = mount(
+      createElement(ChallengePlay, { code: "ab12cd34", ports: { open: playedOpen, grade: vi.fn(), submit: vi.fn() } }),
+    );
+    await flush();
+    expect(view.querySelector("[data-testid=challenge-ask]")).toBeNull();
+    expect(view.textContent).not.toContain("Question 1 of");
+    expect(view.querySelector("[data-testid=challenge-posted-note]")?.textContent).toContain(
+      "Your score is on the list as Player1Test.",
+    );
+    expect(view.querySelector("[data-testid=challenge-posted-note]")?.textContent).toContain("4/5 · 2m 14s");
+    expect(view.querySelector("[data-testid=challenge-board-empty]")).toBeNull();
+    expect(view.querySelector("[data-testid=challenge-private]")).toBeNull();
+    expect(view.textContent).not.toContain(SECRET_EMAIL);
+    expect(view.textContent).not.toContain("user-player1");
+  });
 });
 
 describe("challenge scoreboard view", () => {

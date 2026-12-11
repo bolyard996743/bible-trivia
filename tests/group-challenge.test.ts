@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   canPostChallengeScore,
   compareChallengeEntries,
+  entriesFromBoardRows,
   formatChallengeScore,
   formatElapsed,
   placeLine,
@@ -222,6 +223,28 @@ describe("challenge privacy", () => {
       correctFirstTry: 4,
     });
     expect(badName).toEqual({ write: false, reason: "username" });
+  });
+
+  it("keeps every named score the board function returns", () => {
+    const board = entriesFromBoardRows([
+      {
+        username: "Player2Test",
+        correct_first_try: 5,
+        question_count: 5,
+        elapsed_ms: 100_000,
+        created_at: "2026-12-11T12:00:00.000Z",
+      },
+      {
+        username: "Player1Test",
+        correct_first_try: 4,
+        question_count: 5,
+        elapsed_ms: 134_000,
+        created_at: "2026-12-11T12:01:00.000Z",
+      },
+    ]);
+    expect(board.map((entry) => entry.username)).toEqual(["Player2Test", "Player1Test"]);
+    expect(board.map((entry) => entry.correctFirstTry)).toEqual([5, 4]);
+    expect(JSON.stringify(board)).not.toMatch(/user_id|birth_date|email/);
   });
 
   it("reads the player's own profile with their session, not the service role", () => {
