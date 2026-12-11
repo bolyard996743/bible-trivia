@@ -94,4 +94,40 @@ describe("profile reload during Continue", () => {
     expect(container.querySelector("[data-testid=points]")?.textContent).toBe("9");
     expect(points).toBe("9");
   });
+
+  it("reads the account once when several screens subscribe", async () => {
+    let calls = 0;
+    const repo: PlayerRepository = {
+      kind: "local",
+      load() {
+        calls += 1;
+        return Promise.resolve(player(3));
+      },
+      async save() {},
+      async loadMarks() {
+        return [];
+      },
+      async saveMarks() {},
+    };
+    setPlayerRepository(repo);
+
+    function Probe({ id }: { id: string }) {
+      const profile = useProfile();
+      return createElement("p", { "data-testid": id }, profile.ready ? String(profile.state?.progress.points ?? "") : "loading");
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(createElement("div", null, createElement(Probe, { id: "a" }), createElement(Probe, { id: "b" }), createElement(Probe, { id: "c" })));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector("[data-testid=a]")?.textContent).toBe("3");
+    expect(container.querySelector("[data-testid=b]")?.textContent).toBe("3");
+    expect(container.querySelector("[data-testid=c]")?.textContent).toBe("3");
+    expect(calls).toBe(1);
+  });
 });

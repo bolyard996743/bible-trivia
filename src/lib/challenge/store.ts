@@ -122,9 +122,19 @@ export async function userIdForToken(token: string): Promise<string | null> {
   return result.data.user.id;
 }
 
-export async function profileForScoreboard(userId: string): Promise<{ username?: unknown; age_group?: unknown } | null> {
-  const client = getServiceRoleClient();
-  if (!client) return null;
+/**
+ * Read this player's own profile as `authenticated`.
+ * `profiles` is granted to `authenticated` only (see the accounts migration).
+ * The service role can read group challenges, but that key is not granted
+ * SELECT on profiles, so a service-role read comes back empty and used to
+ * be reported as a bad username.
+ */
+export async function profileForScoreboard(
+  userId: string,
+  accessToken: string,
+): Promise<{ username?: unknown; age_group?: unknown } | null> {
+  const client = getUserClient(accessToken);
+  if (!client || !accessToken.trim()) return null;
   const profile = await client.from("profiles").select(PROFILE_BOARD_COLUMNS).eq("user_id", userId).maybeSingle();
   if (profile.error || !profile.data) return null;
   return profile.data;

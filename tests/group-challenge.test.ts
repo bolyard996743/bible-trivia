@@ -8,6 +8,7 @@ import {
   formatElapsed,
   placeLine,
   privatePlace,
+  scoreboardProfile,
   sortChallengeEntries,
   submissionDecision,
   toPublicBoard,
@@ -183,6 +184,59 @@ describe("challenge privacy", () => {
       expect(posted.correctFirstTry).toBe(4);
       expect(Object.keys(posted).sort()).toEqual(["correctFirstTry", "elapsedMs", "userId", "username", "write"]);
     }
+  });
+
+  it("accepts a stored mixed-case username and reports a missing profile on its own", () => {
+    for (const username of ["Player1Test", "player2test", "MiXeD_Case"]) {
+      const allowed = scoreboardProfile({ username, age_group: "adult" });
+      expect(allowed).toEqual({ ok: true, username });
+      const decision = submissionDecision({
+        accessToken: "token",
+        userId: "user-1",
+        profile: { username, age_group: "adult" },
+        elapsedMs: 134_000,
+        gradedOk: true,
+        correctFirstTry: 4,
+      });
+      expect(decision.write).toBe(true);
+      if (decision.write) expect(decision.username).toBe(username);
+    }
+
+    expect(scoreboardProfile(null)).toEqual({ ok: false, reason: "profile" });
+    const missing = submissionDecision({
+      accessToken: "token",
+      userId: "user-1",
+      profile: null,
+      elapsedMs: 134_000,
+      gradedOk: true,
+      correctFirstTry: 4,
+    });
+    expect(missing).toEqual({ write: false, reason: "profile" });
+
+    const badName = submissionDecision({
+      accessToken: "token",
+      userId: "user-1",
+      profile: { username: "ohshit", age_group: "adult" },
+      elapsedMs: 134_000,
+      gradedOk: true,
+      correctFirstTry: 4,
+    });
+    expect(badName).toEqual({ write: false, reason: "username" });
+  });
+
+  it("reads the player's own profile with their session, not the service role", () => {
+    const source = fs.readFileSync(path.join(process.cwd(), "src/lib/challenge/store.ts"), "utf8");
+    const start = source.indexOf("export async function profileForScoreboard");
+    const end = source.indexOf("export async function playedChallengeForUser");
+    const body = source.slice(start, end);
+    expect(body).toContain("getUserClient(accessToken)");
+    expect(body).not.toContain("getServiceRoleClient");
+    const accounts = fs.readFileSync(
+      path.join(process.cwd(), "supabase/migrations/20261028180000_phase4_accounts.sql"),
+      "utf8",
+    );
+    expect(accounts).toContain("grant select, insert, update, delete on public.profiles to authenticated");
+    expect(accounts).not.toContain("grant select, insert, update, delete on public.profiles to service_role");
   });
 });
 

@@ -26,8 +26,9 @@ export function canPostChallengeScore(input: {
 export function scoreboardProfile(profile: {
   username?: unknown;
   age_group?: unknown;
-} | null): { ok: true; username: string } | { ok: false; reason: "child" | "username" } {
-  if (!profile) return { ok: false, reason: "username" };
+} | null): { ok: true; username: string } | { ok: false; reason: "child" | "username" | "profile" } {
+  // A missing row is not a bad name. The caller could not read profiles.
+  if (!profile) return { ok: false, reason: "profile" };
   const age = typeof profile.age_group === "string" ? profile.age_group : "";
   if (age === "child" || !BOARD_AGES.has(age)) return { ok: false, reason: "child" };
   const username = publicUsername(profile.username);
@@ -37,7 +38,7 @@ export function scoreboardProfile(profile: {
 
 export type SubmissionDecision =
   | { write: true; userId: string; username: string; correctFirstTry: number; elapsedMs: number }
-  | { write: false; reason: "guest" | "child" | "username" | "invalid" };
+  | { write: false; reason: "guest" | "child" | "username" | "profile" | "invalid" };
 
 /**
  * Server gate for a scoreboard row.
