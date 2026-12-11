@@ -12,7 +12,7 @@ import { currentSection } from "@/lib/game/progression";
 import { MASCOTS, type MascotLine, type Question } from "@/lib/game/types";
 import { shouldWelcomeBack, visibleDailyStreak, WELCOME_BACK } from "@/lib/play/daily-streak";
 import { readWeeklyCount } from "@/lib/play/weekly-goal";
-import { seasonClock } from "@/lib/season";
+import { seasonClock, seasonFor, seasonGreeting } from "@/lib/season";
 import { todayKey } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 
@@ -57,13 +57,17 @@ export function KnowledgePathPanel({
   const stage = state.progress.stage ?? knowledgeStage(state.progress.cycle, state.progress.tier);
   const section = currentSection(questions, state.progress);
   const returning = visitOnArrival.current != null && visitOnArrival.current !== todayKey();
-  const line = pickMascotLine(
-    lines,
-    state.mascot,
-    returning ? "daily_return" : "encouragement_general",
-    state.ageGroup,
-    { random: () => 0 },
-  );
+  // December is one line. It replaces the daily-return or encouragement line.
+  const greeting = seasonGreeting(seasonFor(now), state.mascot);
+  const line = greeting
+    ? null
+    : pickMascotLine(
+        lines,
+        state.mascot,
+        returning ? "daily_return" : "encouragement_general",
+        state.ageGroup,
+        { random: () => 0 },
+      );
 
   return (
     <div className="grid min-w-0 gap-4" data-testid="knowledge-path">
@@ -75,10 +79,9 @@ export function KnowledgePathPanel({
         <MascotMark mascot={state.mascot} />
         <div className="min-w-0">
           <StreakFlame count={visibleDailyStreak(state.dailyPlay, todayKey())} grow />
-          <p className="min-w-0 text-lg text-ink [overflow-wrap:anywhere]">
+          <p className="min-w-0 text-lg text-ink [overflow-wrap:anywhere]" data-testid="mascot-speech">
             <span className="block text-base text-ink-soft">{MASCOTS[state.mascot].name}</span>
-            <ChristmasGreeting now={now} mascot={state.mascot} />
-            {line?.text}
+            {greeting ? <ChristmasGreeting now={now} mascot={state.mascot} /> : line?.text}
           </p>
         </div>
       </div>

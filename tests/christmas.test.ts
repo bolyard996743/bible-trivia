@@ -8,7 +8,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { noopScriptureCache } from "@/lib/bible/scripture-cache";
 import { MISSING_KEY_MESSAGE, NKJV_COPYRIGHT } from "@/lib/bible/notice";
 import type { ChristmasVerseView } from "@/lib/christmas";
+import { pickMascotLine } from "@/lib/game/mascot";
 import { CHRISTMAS_GREETING_FALLBACK, CHRISTMAS_GREETINGS, seasonFor } from "@/lib/season";
+import { WELCOME_BACK } from "@/lib/play/daily-streak";
 import { createState, type StoredState } from "@/lib/storage";
 import { MASCOT_IDS, MASCOTS, type MascotId, type MascotLine } from "@/lib/game/types";
 
@@ -329,6 +331,182 @@ describe("injected seasonal clock", () => {
       expect(Boolean(container.querySelector("[data-testid=christmas-cross]"))).toBe(present);
       act(() => root?.unmount());
       root = null;
+    }
+  });
+});
+
+/** Rest-of-year line. It replaces daily-return-027 and keeps that id. */
+const WELCOME_BACK_LINES: Record<MascotId, string> = {
+  agnes: "Welcome back, friend! I'm so glad to see you again. Let's open God's Word together.",
+  hunter: "Welcome back, friend. I'm glad you came back. Let's open the Word and pick up right where you left off.",
+  judah: "Welcome back, friend! This lion is glad to see you, so let's dig into God's Word together.",
+  shalom: "Welcome back, friend. It's good to see you again, so take a slow breath and let's spend some quiet time in God's Word.",
+  zion: "Welcome back! It's good to see you again. Let's open God's Word together and find new strength today.",
+};
+
+const DECEMBER_LINES: Record<MascotId, string> = {
+  agnes: "Merry Christmas, and welcome back! I'm so glad you're here as we remember the Savior who was born for us.",
+  hunter: "Merry Christmas, and welcome back! Jesus, the true Light, has come into the world, so let's keep learning about Him together.",
+  judah: "Merry Christmas, and welcome back, friend! The King was born in Bethlehem, in the land of Judah, so let's open His Word together again.",
+  shalom:
+    "Merry Christmas, and welcome back, friend. The angels sang of peace on earth when Jesus was born, so let's rest in His Word together again.",
+  zion: "Merry Christmas, and welcome back! Jesus came to bring us hope, so let's rise together and learn more from God's Word.",
+};
+
+/** Chicago midnight boundaries. December is Dec 1 00:00 through Dec 31 23:59. */
+const BEFORE_DEC_1 = "2026-12-01T05:59:00.000Z";
+const DEC_1 = "2026-12-01T06:00:00.000Z";
+const END_OF_DEC_31 = "2027-01-01T05:59:00.000Z";
+const JAN_1 = "2027-01-01T06:00:00.000Z";
+const JUNE = "2026-06-15T17:00:00.000Z";
+
+const UNCHANGED_DAILY_RETURN_028: Record<MascotId, string> = {
+  agnes: "Welcome back, friend. We can begin softly.",
+  hunter: "You surfaced today. That counts.",
+  judah: "Welcome back. We can pick up right where the story left off.",
+  shalom: "You returned. That is enough for today to be a good day of learning.",
+  zion: "Welcome back. The path is right where you left it.",
+};
+
+let guideLinesCache: MascotLine[] | null = null;
+
+function guideLines(): MascotLine[] {
+  if (guideLinesCache) return guideLinesCache;
+  const lines: MascotLine[] = [];
+  for (const id of MASCOT_IDS) {
+    const batch = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "content/mascots", `${id}-001.json`), "utf8"),
+    ) as { lines: Omit<MascotLine, "mascot">[] };
+    for (const line of batch.lines) lines.push({ ...line, mascot: id });
+  }
+  guideLinesCache = lines;
+  return lines;
+}
+
+function lineById(id: string): MascotLine {
+  const line = guideLines().find((item) => item.id === id);
+  if (!line) throw new Error(id);
+  return line;
+}
+
+function visit(mascot: MascotId, returning: boolean, gap = false) {
+  const state = placed(mascot);
+  state.lastVisitedOn = returning ? "2020-01-01" : null;
+  if (gap) {
+    state.dailyPlay = { lastPlayedOn: "2020-01-01", streak: 4, best: 4, welcomeOn: null };
+  }
+  profile.state = state;
+}
+
+function pathHtml(iso: string) {
+  return renderToStaticMarkup(
+    createElement(KnowledgePathPanel, {
+      questions: [],
+      lines: guideLines(),
+      nowIso: iso,
+      reducedMotion: true,
+    }),
+  );
+}
+
+function pathDom(iso: string) {
+  const holder = document.createElement("div");
+  holder.innerHTML = pathHtml(iso);
+  return holder;
+}
+
+function speechOf(holder: HTMLElement) {
+  const speech = holder.querySelector("[data-testid=mascot-speech]");
+  if (!(speech instanceof HTMLElement)) throw new Error("missing mascot speech");
+  return speech;
+}
+
+describe("Knowledge Path mascot line", () => {
+  it("stores the December lines on the season greetings and only rewrites daily-return-027", () => {
+    expect(CHRISTMAS_GREETINGS).toEqual(DECEMBER_LINES);
+    expect(CHRISTMAS_GREETING_FALLBACK).toBe("Merry Christmas. A Savior has been born, and the news is glad.");
+    for (const id of MASCOT_IDS) {
+      const returned = lineById(`${id}-daily-return-027`);
+      expect(returned.text).toBe(WELCOME_BACK_LINES[id]);
+      expect(returned.moment).toBe("daily_return");
+      expect(returned.audience).toBe("all");
+      expect(returned.audio_file).toBeNull();
+      expect(returned.question_id).toBeNull();
+      expect(lineById(`${id}-daily-return-028`).text).toBe(UNCHANGED_DAILY_RETURN_028[id]);
+      const encouragement = lineById(`${id}-encouragement-general-029`);
+      expect(pickMascotLine(guideLines(), id, "encouragement_general", "adult", { random: () => 0 })?.id).toBe(
+        encouragement.id,
+      );
+      expect(pickMascotLine(guideLines(), id, "daily_return", "adult", { random: () => 0 })?.id).toBe(returned.id);
+    }
+  });
+
+  it("shows only the December line in Chicago December, for returning and new players", () => {
+    for (const id of MASCOT_IDS) {
+      for (const returning of [true, false]) {
+        for (const iso of [DECEMBER, DEC_1, END_OF_DEC_31]) {
+          visit(id, returning);
+          const holder = pathDom(iso);
+          const speech = speechOf(holder);
+          const greetings = speech.querySelectorAll("[data-testid=christmas-greeting]");
+          expect(greetings).toHaveLength(1);
+          expect(greetings[0]?.textContent).toBe(DECEMBER_LINES[id]);
+          expect(speech.textContent).toBe(`${MASCOTS[id].name}${DECEMBER_LINES[id]}`);
+          expect(holder.textContent?.split(DECEMBER_LINES[id])).toHaveLength(2);
+          for (const line of guideLines().filter(
+            (item) => item.mascot === id && (item.moment === "daily_return" || item.moment === "encouragement_general"),
+          )) {
+            expect(speech.textContent).not.toContain(line.text);
+            expect(holder.textContent).not.toContain(line.text);
+          }
+          expect(holder.querySelector("[data-testid=welcome-back]")).toBeNull();
+        }
+      }
+    }
+  });
+
+  it("shows the welcome-back line to a returning player and encouragement otherwise, with no greeting", () => {
+    for (const id of MASCOT_IDS) {
+      const encouragement = lineById(`${id}-encouragement-general-029`).text;
+      const otherDaily = lineById(`${id}-daily-return-028`).text;
+      for (const iso of [JUNE, BEFORE_DEC_1, JAN_1, "2026-11-30T18:00:00.000Z", "2027-01-01T18:00:00.000Z"]) {
+        visit(id, true);
+        const returning = pathDom(iso);
+        const returningSpeech = speechOf(returning);
+        expect(returning.querySelector("[data-testid=christmas-greeting]")).toBeNull();
+        expect(returning.textContent).not.toContain(DECEMBER_LINES[id]);
+        expect(returningSpeech.textContent).toBe(`${MASCOTS[id].name}${WELCOME_BACK_LINES[id]}`);
+        expect(returningSpeech.textContent).not.toContain(encouragement);
+        expect(returningSpeech.textContent).not.toContain(otherDaily);
+
+        visit(id, false);
+        const first = pathDom(iso);
+        const firstSpeech = speechOf(first);
+        expect(first.querySelector("[data-testid=christmas-greeting]")).toBeNull();
+        expect(first.textContent).not.toContain(DECEMBER_LINES[id]);
+        expect(firstSpeech.textContent).toBe(`${MASCOTS[id].name}${encouragement}`);
+        expect(firstSpeech.textContent).not.toContain(WELCOME_BACK_LINES[id]);
+        expect(firstSpeech.textContent).not.toContain(otherDaily);
+      }
+    }
+  });
+
+  it("keeps the streak Welcome back label separate from the mascot line", () => {
+    expect(WELCOME_BACK).toBe("Welcome back");
+    for (const id of MASCOT_IDS) {
+      for (const iso of [DECEMBER, JUNE]) {
+        visit(id, true, true);
+        const holder = pathDom(iso);
+        const label = holder.querySelector("[data-testid=welcome-back]");
+        expect(label?.textContent).toBe("Welcome back");
+        expect(speechOf(holder).contains(label)).toBe(false);
+        expect(speechOf(holder).textContent).not.toBe("Welcome back");
+        if (iso === DECEMBER) {
+          expect(speechOf(holder).textContent).toBe(`${MASCOTS[id].name}${DECEMBER_LINES[id]}`);
+        } else {
+          expect(speechOf(holder).textContent).toBe(`${MASCOTS[id].name}${WELCOME_BACK_LINES[id]}`);
+        }
+      }
     }
   });
 });
