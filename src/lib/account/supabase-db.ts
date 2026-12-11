@@ -54,17 +54,27 @@ function isEmptyUnplaced(state: StoredState): boolean {
 
 export function createSupabasePlayerRepository(client: AccountClient | SupabaseClient, userId: string) {
   const db = client as AccountClient;
+  let cached: Promise<StoredState | null> | null = null;
   const repo = {
     kind: "supabase" as const,
     async load(): Promise<StoredState | null> {
-      const profileResult = await db.from("profiles").select("*").eq("user_id", userId).maybeSingle();
-      const profile = unwrap(profileResult, "Could not load the account.");
-      if (!profile) return null;
-      const questionsResult = await db.from("question_progress").select("*").eq("user_id", userId);
-      const questions = (unwrap(questionsResult, "Could not load question progress.") ?? []) as QuestionRow[];
-      return rowToState(profile, questions);
+      if (cached) return cached;
+      const promise = (async () => {
+        const profileResult = await db.from("profiles").select("*").eq("user_id", userId).maybeSingle();
+        const profile = unwrap(profileResult, "Could not load the account.");
+        if (!profile) return null;
+        const questionsResult = await db.from("question_progress").select("*").eq("user_id", userId);
+        const questions = (unwrap(questionsResult, "Could not load question progress.") ?? []) as QuestionRow[];
+        return rowToState(profile, questions);
+      })();
+      cached = promise;
+      promise.catch(() => {
+        if (cached === promise) cached = null;
+      });
+      return promise;
     },
     async save(state: StoredState): Promise<void> {
+      cached = null;
       if (!isAccountAge(state.ageGroup)) {
         throw new Error("Children cannot have accounts.");
       }
@@ -106,6 +116,7 @@ export function createSupabasePlayerRepository(client: AccountClient | SupabaseC
         if (written.error) throw new Error(written.error.message);
       })();
       await Promise.all([profileWrite, questionWrite]);
+      cached = null;
     },
     async loadMarks(): Promise<VerseMark[]> {
       const result = await db.from("verse_marks").select("*").eq("user_id", userId);

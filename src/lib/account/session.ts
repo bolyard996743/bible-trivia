@@ -32,6 +32,8 @@ const MERGED_USER_KEY = "bible-trivia-merged-user";
 
 const carriedUsers = new Set<string>();
 const settling = new Map<string, Promise<void>>();
+/** One account sync per page load. Later auth events must not read the profile again. */
+const pageSettled = new Set<string>();
 let removalGeneration = 0;
 
 export class AccountSyncError extends Error {
@@ -77,6 +79,7 @@ export function beginAccountRemoval(): void {
   removalGeneration += 1;
   offer = null;
   carriedUsers.clear();
+  pageSettled.clear();
   settling.clear();
 }
 
@@ -155,6 +158,7 @@ export function pendingCarryEmail(): string | null {
 /** Clears in-memory carry bookkeeping so tests do not leak across cases. */
 export function resetAccountCarryForTests(): void {
   carriedUsers.clear();
+  pageSettled.clear();
   settling.clear();
   offer = null;
 }
@@ -296,10 +300,11 @@ async function adoptSession(userId: string) {
   const client = getSupabaseBrowserClient();
   if (!client || !removalStill(generation)) return;
   if (carriedUsers.has(userId) || mergedUser() === userId) {
+    const remoteRepo = createSupabasePlayerRepository(client, userId);
     let named = local;
     if (named && !named.username) {
       try {
-        const saved = await createSupabasePlayerRepository(client, userId).load();
+        const saved = await remoteRepo.load();
         const user = (await client.auth.getUser()).data.user;
         const meta = typeof user?.user_metadata?.username === "string" ? user.user_metadata.username : undefined;
         named = withDeviceUsername(named, usernameFrom(saved?.username), usernameFrom(meta));
@@ -313,7 +318,7 @@ async function adoptSession(userId: string) {
     }
     if (!removalStill(generation)) return;
     offer = null;
-    setPlayerRepository(createSyncingRepository(localRepo, createSupabasePlayerRepository(client, userId), true));
+    setPlayerRepository(createSyncingRepository(localRepo, remoteRepo, true));
     notify();
     return;
   }
@@ -434,11 +439,16 @@ async function adoptSession(userId: string) {
 }
 
 export function settleSignedInPlayer(userId: string): Promise<void> {
+  if (pageSettled.has(userId)) return Promise.resolve();
   const current = settling.get(userId);
   if (current) return current;
-  const job = adoptSession(userId).finally(() => {
-    settling.delete(userId);
-  });
+  const job = adoptSession(userId)
+    .then(() => {
+      pageSettled.add(userId);
+    })
+    .finally(() => {
+      settling.delete(userId);
+    });
   settling.set(userId, job);
   return job;
 }
@@ -468,6 +478,7 @@ export function startAccountSync(): () => void {
     if (!session) {
       offer = null;
       carriedUsers.clear();
+      pageSettled.clear();
       setPlayerRepository(createLocalPlayerRepository(window.localStorage));
       notify();
       return;

@@ -127,7 +127,7 @@ export async function submitChallengeAction(input: {
     return { posted: false, reason: "guest", correctFirstTry: graded.correctFirstTry, board: loaded.board };
   }
   const userId = await userIdForToken(input.accessToken);
-  const profile = userId ? await profileForScoreboard(userId) : null;
+  const profile = userId ? await profileForScoreboard(userId, input.accessToken) : null;
   const decision = submissionDecision({
     accessToken: input.accessToken,
     userId,

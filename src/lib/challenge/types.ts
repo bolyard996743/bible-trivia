@@ -86,7 +86,7 @@ export type ChallengeOpenResult =
 
 export type ChallengeSubmitResult = {
   posted: boolean;
-  reason: "posted" | "guest" | "child" | "username" | "duplicate" | "unavailable" | "invalid";
+  reason: "posted" | "guest" | "child" | "username" | "profile" | "duplicate" | "unavailable" | "invalid";
   correctFirstTry: number | null;
   board: ChallengeBoardEntry[];
 };
