@@ -98,15 +98,15 @@ export function seasonClass(season: SeasonName): string {
 }
 
 /**
- * One universal line per guide. Home encouragement is mostly audience "all",
- * so these stay one line each instead of child, teen, adult, and older variants.
+ * One December line per guide. On the Knowledge Path it replaces the
+ * daily-return or encouragement line, so the two never stack.
  */
 export const CHRISTMAS_GREETINGS: Record<MascotId, string> = {
-  judah: "Merry Christmas. God is with us, and that is a strong place to stand.",
-  agnes: "Merry Christmas, dear one. God's love came close, and you are welcome in it.",
-  shalom: "Merry Christmas. Peace has come near. Let your heart rest in that good news.",
-  zion: "Merry Christmas. Lift your eyes. The hope God promised has come.",
-  hunter: "Merry Christmas. The true Light has come, and that light is the way home.",
+  judah: "Merry Christmas, and welcome back, friend! The King was born in Bethlehem, in the land of Judah, so let's open His Word together again.",
+  agnes: "Merry Christmas, and welcome back! I'm so glad you're here as we remember the Savior who was born for us.",
+  shalom: "Merry Christmas, and welcome back, friend. The angels sang of peace on earth when Jesus was born, so let's rest in His Word together again.",
+  zion: "Merry Christmas, and welcome back! Jesus came to bring us hope, so let's rise together and learn more from God's Word.",
+  hunter: "Merry Christmas, and welcome back! Jesus, the true Light, has come into the world, so let's keep learning about Him together.",
 };
 
 export const CHRISTMAS_GREETING_FALLBACK = "Merry Christmas. A Savior has been born, and the news is glad.";
