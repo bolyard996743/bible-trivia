@@ -8,7 +8,7 @@ import type { BiblePassage } from "@/lib/bible/types";
 import { normalizeVerseText } from "@/lib/bible/verse-text";
 
 /** Fetches one reference when it is shown. The bundled quotation is not rendered. */
-export function FetchedPassage({ reference }: { reference: string }) {
+export function FetchedPassage({ reference, quiet = false }: { reference: string; quiet?: boolean }) {
   const ready = peekPassage(reference);
   const [passage, setPassage] = useState<BiblePassage | null>(ready);
   const [message, setMessage] = useState<string | null>(null);
@@ -43,9 +43,13 @@ export function FetchedPassage({ reference }: { reference: string }) {
   return (
     <figure data-testid="verse" className="min-w-0 rounded-2xl bg-gold-soft px-4 py-3">
       {loading && !passage ? (
-        <p data-testid="verse-loading" className="text-lg text-ink">
-          Opening this verse…
-        </p>
+        quiet ? (
+          <div data-testid="verse-pending" className="min-h-16" aria-busy="true" />
+        ) : (
+          <p data-testid="verse-loading" className="text-lg text-ink">
+            Opening this verse…
+          </p>
+        )
       ) : null}
       {passage ? (
         <blockquote data-testid="verse-text" className="text-lg break-words text-ink">

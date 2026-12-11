@@ -58,13 +58,16 @@ vi.mock("next/navigation", async () => {
   };
 });
 
+import { ResultsClient } from "@/components/ResultsClient";
 import { Shell } from "@/components/Shell";
 import {
+  clearReturnPathIfArrived,
   pathAfterOnboarding,
   RETURN_PATH_KEY,
   routeSkipsOnboardingRedirect,
   safeReturnPath,
 } from "@/lib/onboarding-return";
+import { createState, writeLocalState } from "@/lib/storage";
 
 let root: Root | null = null;
 
@@ -155,8 +158,8 @@ describe("safe return paths", () => {
     expect(pathAfterOnboarding(false, "/placement", storage)).toBe("/placement");
     expect(storage.value).toBe("/song/1");
     expect(pathAfterOnboarding(true, "/results", storage)).toBe("/song/1");
-    expect(storage.value).toBe("");
-    expect(pathAfterOnboarding(true, "/results", storage)).toBe("/results");
+    expect(storage.value).toBe("/song/1");
+    expect(pathAfterOnboarding(true, "/results", storage)).toBe("/song/1");
   });
 });
 
@@ -195,7 +198,40 @@ describe("deep-link onboarding", () => {
     expect(pathAfterOnboarding(false, "/placement", storage)).toBe("/placement");
     expect(storage.value).toBe("/challenge/ab12cd34");
     expect(pathAfterOnboarding(true, "/results", storage)).toBe("/challenge/ab12cd34");
-    expect(storage.value).toBe("");
+    expect(storage.value).toBe("/challenge/ab12cd34");
+  });
+
+  it("remembers a challenge link when a birthday is already saved and placement is not", async () => {
+    window.localStorage.setItem(AGE_GATE_KEY, JSON.stringify({ version: 1, bracket: "adult", under13: false }));
+    nav.reset("/challenge/ab12cd34");
+    const view = mount();
+    await flush();
+    expect(nav.replaces).toEqual([]);
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBe("/challenge/ab12cd34");
+    expect(view.querySelector("[data-testid=age-gate]")).toBeNull();
+    expect(view.querySelector("[data-testid=routed]")?.textContent).toBe("/challenge/ab12cd34");
+  });
+
+  it("sends the results step on to the challenge and clears the path only on arrival", async () => {
+    const placed = createState("adult", "judah");
+    placed.placementComplete = true;
+    placed.placement = { cycle: 1, tier: "foundation", earned: 1, possible: 13, stage: "Seed" };
+    writeLocalState(placed, window.localStorage);
+    window.localStorage.setItem(RETURN_PATH_KEY, "/challenge/ab12cd34");
+    nav.reset("/results");
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root?.render(createElement(ResultsClient, { questions: [], lines: [] }));
+    });
+    await flush();
+    expect(nav.replaces).toContain("/challenge/ab12cd34");
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBe("/challenge/ab12cd34");
+    clearReturnPathIfArrived("/challenge/ab12cd34");
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBeNull();
+    clearReturnPathIfArrived("/results");
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBeNull();
   });
 
   it("keeps the query string for a shared play link", async () => {

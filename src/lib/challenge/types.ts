@@ -38,6 +38,8 @@ export type ChallengeAsk = {
   choices: { id: string; text: string }[];
   index: number;
   total: number;
+  /** NKJV references to prefetch. Not shown until a miss, and never the correct choice. */
+  refs: string[];
 };
 
 export type ChallengeGrade = {
@@ -58,6 +60,12 @@ export type ChallengeBoardEntry = {
   createdAt: string;
 };
 
+export type ChallengePlayed = {
+  correctFirstTry: number;
+  questionCount: number;
+  elapsedMs: number;
+};
+
 export type ChallengeOpenResult =
   | {
       status: "ready";
@@ -66,6 +74,10 @@ export type ChallengeOpenResult =
       questionCount: number;
       asks: ChallengeAsk[];
       board: ChallengeBoardEntry[];
+      /** This player's saved score, without a user id. Null when they have not posted. */
+      played: ChallengePlayed | null;
+      /** Local preview only. A normal link does not set this. */
+      postedAs?: string | null;
       /** Local preview opens on the scoreboard. A normal link starts at question 1. */
       boardFirst: boolean;
     }

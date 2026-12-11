@@ -3,6 +3,12 @@ import type { Question } from "@/lib/game/types";
 import { isChallengeQuestion } from "./select";
 import type { ChallengeAnswer, ChallengeAsk, ChallengeGrade } from "./types";
 
+function nkjvRefs(question: Question): string[] {
+  return question.teaching.verses
+    .filter((verse) => verse.translation === "NKJV" && verse.ref.trim().length > 0)
+    .map((verse) => verse.ref.trim());
+}
+
 /** One shared wording, so every player sees the same prompt. Age is not sent. */
 export function toChallengeAsk(question: Question, index: number, total: number): ChallengeAsk {
   return {
@@ -11,18 +17,16 @@ export function toChallengeAsk(question: Question, index: number, total: number)
     choices: question.choices.map((choice) => ({ id: choice.id, text: choice.text })),
     index,
     total,
+    refs: nkjvRefs(question),
   };
 }
 
 /** Right or not, plus NKJV references. The correct choice text is not included. */
 export function gradeChallengeChoice(question: Question, choiceId: string): ChallengeGrade | null {
   if (!question.choices.some((choice) => choice.id === choiceId)) return null;
-  const refs = question.teaching.verses
-    .filter((verse) => verse.translation === "NKJV" && verse.ref.trim().length > 0)
-    .map((verse) => verse.ref.trim());
   return {
     correct: choiceId === question.answer,
-    refs,
+    refs: nkjvRefs(question),
   };
 }
 

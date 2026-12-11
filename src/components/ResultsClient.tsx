@@ -10,6 +10,7 @@ import { STARTING_REASSURANCE } from "@/lib/copy";
 import { pickMascotLine } from "@/lib/game";
 import { currentSection } from "@/lib/game/progression";
 import { MASCOTS, type MascotLine, type Question } from "@/lib/game/types";
+import { readReturnPath } from "@/lib/onboarding-return";
 import { useProfile } from "@/lib/use-profile";
 
 export function ResultsClient({ questions, lines }: { questions: Question[]; lines: MascotLine[] }) {
@@ -20,6 +21,10 @@ export function ResultsClient({ questions, lines }: { questions: Question[]; lin
     if (!ready) return;
     if (!state) router.replace("/profile");
     else if (!state.placementComplete || !state.placement) router.replace("/placement");
+    else {
+      const next = readReturnPath();
+      if (next) router.replace(next);
+    }
   }, [ready, state, router]);
 
   if (!ready || !state?.placement) return null;

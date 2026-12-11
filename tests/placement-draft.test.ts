@@ -302,8 +302,9 @@ describe("placement screen resume", () => {
     });
     await wait(550);
     expect(window.localStorage.getItem(PLACEMENT_DRAFT_KEY)).toBeNull();
-    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBeNull();
+    expect(window.localStorage.getItem(RETURN_PATH_KEY)).toBe("/song/1");
     expect(push).toHaveBeenCalledWith("/song/1");
+    expect(push.mock.calls.some((call) => call[0] === "/results")).toBe(false);
 
     act(() => root?.unmount());
     root = null;
