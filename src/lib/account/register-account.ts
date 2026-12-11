@@ -1,6 +1,7 @@
 import { loadState } from "../storage";
 import { accountBirth, birthDateIso } from "./age-gate";
 import { PASSWORD_RULE, passwordMeetsRule, signupErrorMessage, USERNAME_TAKEN } from "./auth-errors";
+import { savePlayerState } from "./repository";
 import { carryGuestProgress, clearPendingCarry, rememberPendingCarry } from "./session";
 import { createProfileForNewAccount, isUsernameAvailable, signUpWithPassword } from "./supabase";
 import { validateUsername } from "./username";
@@ -45,6 +46,12 @@ export async function registerWithPassword(input: {
   }
 
   const birthDate = birthDateIso(readyBirth.birth);
+  if (username && typeof window !== "undefined") {
+    const local = loadState();
+    if (local && local.ageGroup !== "child" && local.username !== username) {
+      savePlayerState({ ...local, username });
+    }
+  }
   rememberPendingCarry(email);
   let signedUp = false;
   try {

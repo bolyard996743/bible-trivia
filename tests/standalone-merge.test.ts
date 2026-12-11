@@ -119,7 +119,7 @@ import { AccountScreen } from "@/components/AccountScreen";
 import { HomeClient } from "@/components/HomeClient";
 import { createSupabasePlayerRepository } from "@/lib/account/supabase-db";
 import { createLocalPlayerRepository, setPlayerRepository } from "@/lib/account/repository";
-import { getMergeOffer, resetAccountCarryForTests, settleSignedInPlayer } from "@/lib/account/session";
+import { acceptMerge, getMergeOffer, resetAccountCarryForTests, settleSignedInPlayer } from "@/lib/account/session";
 import { emptyProgress } from "@/lib/game/progression";
 import { createState, readLocalState, writeLocalState, type StoredState } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
@@ -356,6 +356,54 @@ describe("Home Screen sign-in keeps cloud placement", () => {
     expect(view.querySelector("[data-testid=merge-progress]")).toBeNull();
     expect(getMergeOffer()).toBeNull();
     expect(readLocalState(window.localStorage)?.placementComplete).toBe(true);
+  });
+
+  it("keeps the account username and does not offer Merge progress again after a merge and a reload", async () => {
+    const remoteRepo = createSupabasePlayerRepository(harness.client, "user-1");
+    const remote = placedCloud();
+    remote.username = "Player1Test";
+    await remoteRepo.save(remote);
+    const local = createState("adult", "hunter");
+    local.progress = { ...local.progress, missCounts: { "q-local": 1 } };
+    writeLocalState(local, window.localStorage);
+
+    await act(async () => {
+      await settleSignedInPlayer("user-1");
+    });
+    expect(getMergeOffer()).not.toBeNull();
+    expect(readLocalState(window.localStorage)?.username).toBe("Player1Test");
+
+    await act(async () => {
+      await acceptMerge();
+    });
+    expect(getMergeOffer()).toBeNull();
+    expect(readLocalState(window.localStorage)?.username).toBe("Player1Test");
+    expect(readLocalState(window.localStorage)?.progress.missCounts?.["q-local"]).toBe(1);
+    expect(cloudProfile()?.username).toBe("Player1Test");
+
+    resetAccountCarryForTests();
+    await act(async () => {
+      await settleSignedInPlayer("user-1");
+    });
+    expect(getMergeOffer()).toBeNull();
+    expect(readLocalState(window.localStorage)?.username).toBe("Player1Test");
+  });
+
+  it("does not offer Merge progress when the device already matches the account", async () => {
+    const remoteRepo = createSupabasePlayerRepository(harness.client, "user-1");
+    const remote = placedCloud();
+    remote.username = "Player2Test";
+    await remoteRepo.save(remote);
+    writeLocalState({ ...remote, mascot: "hunter" }, window.localStorage);
+    const view = mount(createElement(AccountScreen));
+    await flush();
+    await act(async () => {
+      await settleSignedInPlayer("user-1");
+    });
+    await flush();
+    expect(view.querySelector("[data-testid=merge-progress]")).toBeNull();
+    expect(getMergeOffer()).toBeNull();
+    expect(readLocalState(window.localStorage)?.username).toBe("Player2Test");
   });
 
   it("does not upload a child device over a finished account", async () => {

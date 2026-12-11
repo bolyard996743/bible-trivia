@@ -2,6 +2,8 @@ import type { ChallengeBoardEntry } from "./types";
 
 /** Local screenshot code. It is not a live challenge. */
 export const CHALLENGE_PREVIEW_CODE = "family01";
+/** Local screenshot of a saved result. It is not a live challenge. */
+export const CHALLENGE_REPLAY_CODE = "replay01";
 
 /**
  * Sample scores for a localhost screenshot.

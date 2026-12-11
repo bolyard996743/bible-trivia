@@ -130,6 +130,30 @@ export async function profileForScoreboard(userId: string): Promise<{ username?:
   return profile.data;
 }
 
+/** This player's score only. The user id is not returned. */
+export async function playedChallengeForUser(
+  challengeId: string,
+  userId: string,
+): Promise<{ correctFirstTry: number; questionCount: number; elapsedMs: number } | null> {
+  const client = getServiceRoleClient();
+  if (!client) return null;
+  const row = await client
+    .from("group_challenge_entries")
+    .select("correct_first_try, question_count, elapsed_ms")
+    .eq("challenge_id", challengeId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (row.error || !row.data) return null;
+  const data = row.data as { correct_first_try?: unknown; question_count?: unknown; elapsed_ms?: unknown };
+  const correct = data.correct_first_try;
+  const total = data.question_count;
+  const elapsed = data.elapsed_ms;
+  if (typeof correct !== "number" || typeof total !== "number" || typeof elapsed !== "number") return null;
+  if (!Number.isInteger(correct) || !Number.isInteger(total) || !Number.isInteger(elapsed)) return null;
+  if (correct < 0 || total < 1 || correct > total || elapsed < 0) return null;
+  return { correctFirstTry: correct, questionCount: total, elapsedMs: elapsed };
+}
+
 export async function insertChallengeEntry(input: {
   challengeId: string;
   userId: string;

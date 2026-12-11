@@ -145,6 +145,7 @@ export function PlacementClient({
       difficultyLabel={markers.difficulty}
       goalSource="placement"
       onContinue={({ firstAttemptCorrect, missCount }) => {
+        if (finishing.current) return;
         const nextAttempts = [
           ...session.attempts,
           { questionId: question.id, tier: question.tier, firstAttemptCorrect },
@@ -159,8 +160,8 @@ export function PlacementClient({
           });
           return;
         }
-        const result = scorePlacement(nextAttempts);
         finishing.current = true;
+        const result = scorePlacement(nextAttempts);
         const storage = browserStorage();
         if (storage) clearPlacementDraft(storage);
         const placementIds = nextAttempts.map((attempt) => attempt.questionId);

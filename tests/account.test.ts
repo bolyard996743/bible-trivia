@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { stateWithBirthAge } from "@/lib/account/age-gate";
-import { mergeAccountProgress, mergeLadderProgress } from "@/lib/account/merge";
+import { deviceProgressNeedsMerge, mergeAccountProgress, mergeLadderProgress } from "@/lib/account/merge";
 import { withGuide } from "@/lib/account/player-progress";
 import { badgeEarned } from "@/lib/game/badges";
 import { canOfferAccount, showCreateAccountLink } from "@/lib/account/policy";
@@ -132,6 +132,25 @@ describe("merge", () => {
     expect(merged.state?.progress.streak).toBe(3);
     expect(merged.state?.progress.stage).toBe("Sprout");
     expect(merged.state?.mascot).toBe("judah");
+  });
+
+  it("keeps the account username when the device copy does not have one", () => {
+    const local = state("adult", { masteredIds: ["a"], streak: 1, bestStreak: 1 });
+    const remote = state("adult", { masteredIds: ["b"], streak: 2, bestStreak: 2 });
+    remote.username = "Player1Test";
+    const merged = mergeAccountProgress(local, remote);
+    expect(merged.state?.username).toBe("Player1Test");
+    expect(merged.state?.progress.masteredIds.sort()).toEqual(["a", "b"]);
+  });
+
+  it("asks to merge only when this device still has something the account does not", () => {
+    const remote = state("adult", { masteredIds: ["q-cloud"], streak: 4, bestStreak: 6 });
+    const same = state("adult", { masteredIds: ["q-cloud"], streak: 4, bestStreak: 6 });
+    expect(deviceProgressNeedsMerge(same, remote)).toBe(false);
+    const extra = state("adult", { masteredIds: ["q-cloud"], missCounts: { "q-local": 1 }, streak: 4, bestStreak: 6 });
+    expect(deviceProgressNeedsMerge(extra, remote)).toBe(true);
+    expect(deviceProgressNeedsMerge(extra, null)).toBe(true);
+    expect(deviceProgressNeedsMerge(createState("adult", "judah"), remote)).toBe(false);
   });
 
   it("does not upload a child's device", () => {

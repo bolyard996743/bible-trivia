@@ -8,6 +8,7 @@ import { mergeDailyRecords, normalizeDailyBadges, type DailyBadgeRecord, type Da
 import { mergeVerseStreaks } from "../play/verse-streak";
 import type { StoredState } from "../storage";
 import { isAccountAge } from "./policy";
+import { validateUsername } from "./username";
 
 export type MergeResult = {
   state: StoredState | null;
@@ -108,6 +109,16 @@ function mergeMarks(localMarks: VerseMark[], remoteMarks: VerseMark[]): VerseMar
   return [...byId.values()];
 }
 
+/** The account name wins. A device name is kept only when the account has none. */
+export function keptUsername(...candidates: Array<string | undefined>): string | undefined {
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    const parsed = validateUsername(candidate);
+    if (parsed.ok) return parsed.username;
+  }
+  return undefined;
+}
+
 function choosePlacement(local: StoredState, remote: StoredState): StoredState["placement"] {
   if (!local.placement) return remote.placement;
   if (!remote.placement) return local.placement;
@@ -160,6 +171,7 @@ export function mergeAccountProgress(
   const dailyChallenge = laterChallenge(local.dailyChallenge, remote.dailyChallenge);
   const dailyBadges = unionDailyBadges(local.dailyBadges, remote.dailyBadges);
   const verseStreak = mergeVerseStreaks(local.verseStreak, remote.verseStreak);
+  const username = keptUsername(remote.username, local.username);
 
   const state: StoredState = {
     version: 1,
@@ -180,6 +192,7 @@ export function mergeAccountProgress(
     ...(dailyChallenge ? { dailyChallenge } : {}),
     ...(dailyBadges ? { dailyBadges } : {}),
     ...(verseStreak ? { verseStreak } : {}),
+    ...(username ? { username } : {}),
   };
 
   return {
@@ -192,6 +205,40 @@ export function mergeAccountProgress(
     marks: mergeMarks(localMarks, remoteMarks),
     upload: true,
   };
+}
+
+/**
+ * True when this device still has learned progress the account does not.
+ * A finished merge, or a device that only copied the account, is false.
+ * Points are left out: they are not written back on the profile row.
+ */
+export function deviceProgressNeedsMerge(
+  local: StoredState | null,
+  remote: StoredState | null,
+  localMarks: VerseMark[] = [],
+  remoteMarks: VerseMark[] = [],
+): boolean {
+  if (!local || !hasDeviceProgress(local, localMarks)) return false;
+  if (!remote) return true;
+  for (const mark of localMarks) {
+    const match = remoteMarks.find((item) => item.id === mark.id);
+    if (!match || mark.updatedAt > match.updatedAt) return true;
+  }
+  const remoteMastered = new Set(remote.progress.masteredIds ?? []);
+  if ((local.progress.masteredIds ?? []).some((id) => !remoteMastered.has(id))) return true;
+  for (const [id, count] of Object.entries(local.progress.missCounts ?? {})) {
+    if (count > (remote.progress.missCounts?.[id] ?? 0)) return true;
+  }
+  if ((local.progress.streak ?? 0) > (remote.progress.streak ?? 0)) return true;
+  if ((local.progress.bestStreak ?? 0) > (remote.progress.bestStreak ?? 0)) return true;
+  if (local.placementComplete && !remote.placementComplete) return true;
+  if (local.placement && !remote.placement) return true;
+  if (local.placement && remote.placement) {
+    const localRank = pathScore(local.placement.cycle, local.placement.tier) * 1000 + local.placement.earned;
+    const remoteRank = pathScore(remote.placement.cycle, remote.placement.tier) * 1000 + remote.placement.earned;
+    if (localRank > remoteRank) return true;
+  }
+  return pathScore(local.progress.cycle, local.progress.tier) > pathScore(remote.progress.cycle, remote.progress.tier);
 }
 
 export function hasDeviceProgress(state: StoredState | null, marks: VerseMark[]): boolean {

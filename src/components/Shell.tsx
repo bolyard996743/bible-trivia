@@ -21,7 +21,7 @@ import {
 import { loadAgeGate, loadDeviceBirthDate } from "@/lib/account/age-gate";
 import { useAgeGate } from "@/lib/account/use-access";
 import { useProfile } from "@/lib/use-profile";
-import { rememberReturnPath, routeSkipsOnboardingRedirect } from "@/lib/onboarding-return";
+import { clearReturnPathIfArrived, rememberReturnPath, routeSkipsOnboardingRedirect } from "@/lib/onboarding-return";
 import { skipsAgeGate } from "@/lib/shell-routes";
 import { seasonFor } from "@/lib/season";
 import { useSeasonNow } from "@/lib/use-season";
@@ -54,22 +54,25 @@ function OnboardingRedirect() {
   const params = useSearchParams();
   const router = useRouter();
   const gate = useAgeGate();
+  const { state, ready: profileReady } = useProfile();
   const search = params.toString();
 
   useEffect(() => {
-    if (!gate.ready || gate.value) return;
-    if (loadAgeGate() || loadDeviceBirthDate()) return;
-    if (hasConfirmationArrival()) return;
+    if (!gate.ready) return;
     const livePath = window.location.pathname || pathname;
     const liveSearch = window.location.search || "";
     const hookSearch = search ? `?${search}` : "";
     // Client navigations update the hook and the address bar separately.
     // Wait until they match so a confirmed=1 query is not missed.
     if (livePath !== pathname || liveSearch !== hookSearch) return;
+    const placed = Boolean(profileReady && state?.placementComplete);
+    const target = hookSearch ? `${pathname}${hookSearch}` : pathname;
+    if (!placed && !routeSkipsOnboardingRedirect(pathname, search)) rememberReturnPath(target);
+    if (placed) clearReturnPathIfArrived(pathname, search);
+    if (gate.value || loadAgeGate() || loadDeviceBirthDate() || hasConfirmationArrival()) return;
     if (routeSkipsOnboardingRedirect(pathname, search)) return;
-    rememberReturnPath(hookSearch ? `${pathname}${hookSearch}` : pathname);
     router.replace("/");
-  }, [gate.ready, gate.value, pathname, router, search]);
+  }, [gate.ready, gate.value, pathname, profileReady, router, search, state?.placementComplete]);
 
   return null;
 }

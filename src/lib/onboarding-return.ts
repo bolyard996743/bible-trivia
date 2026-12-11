@@ -15,6 +15,19 @@ function bucket(): LocalBucket | null {
   }
 }
 
+function sessionBucket(): LocalBucket | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+function isBrowserBucket(storage: LocalBucket | null): boolean {
+  return typeof window !== "undefined" && storage === window.localStorage;
+}
+
 /**
  * Same-origin relative path only.
  * Accepts `/song/1` and `/play?badge=foo`.
@@ -52,7 +65,7 @@ export function routeSkipsOnboardingRedirect(pathname: string, search = ""): boo
   return new URLSearchParams(raw).get("confirmed") === "1";
 }
 
-export function readReturnPath(storage: LocalBucket = bucket() ?? emptyBucket): string | null {
+function readStoredPath(storage: LocalBucket): string | null {
   let raw: string | null = null;
   try {
     raw = storage.getItem(RETURN_PATH_KEY);
@@ -64,6 +77,15 @@ export function readReturnPath(storage: LocalBucket = bucket() ?? emptyBucket): 
   return next;
 }
 
+export function readReturnPath(storage: LocalBucket = bucket() ?? emptyBucket): string | null {
+  const direct = readStoredPath(storage);
+  if (direct) return direct;
+  if (!isBrowserBucket(storage)) return null;
+  const session = sessionBucket();
+  if (!session || session === storage) return null;
+  return readStoredPath(session);
+}
+
 const emptyBucket: LocalBucket = { getItem: () => null };
 
 export function rememberReturnPath(value: string, storage: LocalBucket | null = bucket()): void {
@@ -73,6 +95,7 @@ export function rememberReturnPath(value: string, storage: LocalBucket | null = 
   try {
     if (readReturnPath(storage)) return;
     storage.setItem?.(RETURN_PATH_KEY, next);
+    if (isBrowserBucket(storage)) sessionBucket()?.setItem?.(RETURN_PATH_KEY, next);
   } catch {
     // A blocked write still lets onboarding continue on the welcome page.
   }
@@ -85,6 +108,21 @@ export function clearReturnPath(storage: LocalBucket | null = bucket()): void {
   } catch {
     // Ignore blocked storage.
   }
+  if (!isBrowserBucket(storage)) return;
+  try {
+    sessionBucket()?.removeItem?.(RETURN_PATH_KEY);
+  } catch {
+    // Ignore blocked storage.
+  }
+}
+
+/** Drop the saved target once a placed player is standing on it. */
+export function clearReturnPathIfArrived(pathname: string, search = ""): void {
+  const saved = readReturnPath();
+  if (!saved) return;
+  const query = search ? (search.startsWith("?") ? search : `?${search}`) : "";
+  const here = `${pathname}${query}`;
+  if (saved === here || saved === pathname) clearReturnPath();
 }
 
 /** Reads and clears the saved target. Later visits must not be sent there again. */
@@ -98,8 +136,10 @@ export function consumeReturnPath(storage: LocalBucket | null = bucket()): strin
 /**
  * After placement, or after a returning player signs in already placed,
  * open the deep link they started on. Otherwise keep the normal next page.
+ * The target stays stored until they arrive, so a stop on the results page
+ * can still continue to the same link.
  */
 export function pathAfterOnboarding(placementComplete: boolean, fallback: string, storage?: LocalBucket): string {
   if (!placementComplete) return fallback;
-  return consumeReturnPath(storage ?? bucket()) ?? fallback;
+  return readReturnPath(storage ?? bucket() ?? emptyBucket) ?? fallback;
 }

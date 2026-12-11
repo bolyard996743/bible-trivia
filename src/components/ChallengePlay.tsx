@@ -8,7 +8,7 @@ import { FetchedPassage } from "@/components/FetchedPassage";
 import { PromptText } from "@/components/PromptText";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import { prefetchPassages } from "@/lib/bible/passage-client";
-import { canPostChallengeScore, elapsedBetween } from "@/lib/challenge/board";
+import { elapsedBetween, publicUsername, scoreboardProfile } from "@/lib/challenge/board";
 import {
   ALREADY_LISTED,
   CHALLENGE_MISSING,
@@ -17,12 +17,16 @@ import {
   MISS_HEADING,
   MISS_NOTE,
   challengeShareText,
+  isChallengeCode,
   postedLine,
 } from "@/lib/challenge/copy";
+import { readLocalChallengeResult, writeLocalChallengeResult } from "@/lib/challenge/local-result";
+import { readOwnScoreboardProfile, syncUsernameToDevice } from "@/lib/challenge/poster";
 import type { ChallengeAnswer, ChallengeBoardEntry, ChallengeGrade, ChallengeOpenResult, ChallengeSubmitResult } from "@/lib/challenge/types";
 import { matchTypography } from "@/lib/game/typography";
 import { getSupabaseBrowserClient } from "@/lib/account/supabase";
 import { useAgeGate, useSignedIn } from "@/lib/account/use-access";
+import { rememberReturnPath } from "@/lib/onboarding-return";
 import { useProfile } from "@/lib/use-profile";
 import { gradeChallengeAction, openChallengeAction, submitChallengeAction } from "@/app/challenge/actions";
 
@@ -31,10 +35,10 @@ type Phase =
   | { name: "problem"; message: string }
   | { name: "ask"; index: number }
   | { name: "feedback"; index: number; correct: boolean; refs: string[]; last: boolean }
-  | { name: "done"; correct: number; elapsed: number; posted: boolean; note: string | null; hidePrivate: boolean };
+  | { name: "done"; correct: number; elapsed: number; total: number; posted: boolean; note: string | null; hidePrivate: boolean };
 
 export type ChallengePorts = {
-  open: (code: string) => Promise<ChallengeOpenResult>;
+  open: (code: string, accessToken?: string | null) => Promise<ChallengeOpenResult>;
   grade: (code: string, questionId: string, choiceId: string) => Promise<ChallengeGrade | null>;
   submit: (input: {
     code: string;
@@ -60,6 +64,13 @@ async function currentToken(): Promise<string | null> {
   return session.data.session?.access_token ?? null;
 }
 
+function refsForPhase(opened: ChallengeOpenResult | null, phase: Phase): string {
+  if (!opened || opened.status !== "ready") return "";
+  if (phase.name === "feedback") return phase.refs.join("\n");
+  if (phase.name !== "ask") return "";
+  return (opened.asks[phase.index]?.refs ?? []).join("\n");
+}
+
 export function ChallengePlay({ code, ports = defaultPorts }: { code: string; ports?: ChallengePorts }) {
   const router = useRouter();
   const { state, ready } = useProfile();
@@ -74,6 +85,7 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
   const correctRef = useRef(0);
   const answersRef = useRef<ChallengeAnswer[]>([]);
   const finishing = useRef(false);
+  const roundStarted = useRef(false);
   const viewer = useRef({ under13: false, signedIn: false, username: null as string | null });
   viewer.current = {
     under13: Boolean(gate.value?.under13),
@@ -82,36 +94,59 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
   };
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !gate.ready) return;
+    if (state?.placementComplete) return;
+    if (isChallengeCode(code)) rememberReturnPath(`/challenge/${code}`);
     if (!state) router.replace("/profile");
-    else if (!state.placementComplete) router.replace("/placement");
-  }, [ready, state, router]);
+    else router.replace("/placement");
+  }, [code, gate.ready, ready, router, state]);
 
   useEffect(() => {
+    if (!auth.ready || !gate.ready) return;
     let active = true;
-    void ports
-      .open(code)
-      .then((result) => {
-        if (!active) return;
-        setOpened(result);
-        if (result.status === "ready") setBoard(result.board);
-      })
-      .catch(() => {
-        if (active) setOpened({ status: "unavailable", message: "Please try again in a little while." });
-      });
+    const under13 = Boolean(gate.value?.under13);
+    const signedIn = Boolean(auth.email);
+    void (async () => {
+      const token = !under13 && signedIn ? await currentToken() : null;
+      const result = await ports.open(code, token);
+      if (!active) return;
+      setOpened(result);
+      if (result.status === "ready") setBoard(result.board);
+    })().catch(() => {
+      if (active) setOpened({ status: "unavailable", message: "Please try again in a little while." });
+    });
     return () => {
       active = false;
     };
-  }, [code, ports]);
+  }, [auth.email, auth.ready, code, gate.ready, gate.value?.under13, ports]);
 
   useEffect(() => {
-    if (!opened) return;
+    if (!opened || !auth.ready || !gate.ready || roundStarted.current) return;
+    roundStarted.current = true;
     if (opened.status !== "ready") {
       setPhase({ name: "problem", message: opened.message });
       return;
     }
+    const under13 = Boolean(gate.value?.under13);
+    const signedIn = Boolean(auth.email);
+    const local = !signedIn || under13 ? readLocalChallengeResult(code) : null;
+    const prior = opened.played ?? local;
+    if (prior) {
+      const posted = Boolean(opened.played) && signedIn && !under13;
+      const note = opened.postedAs ? postedLine(opened.postedAs) : null;
+      setPhase({
+        name: "done",
+        correct: prior.correctFirstTry,
+        elapsed: prior.elapsedMs,
+        total: prior.questionCount,
+        posted: posted || Boolean(opened.postedAs),
+        note,
+        hidePrivate: posted || Boolean(opened.postedAs),
+      });
+      return;
+    }
     if (opened.boardFirst) {
-      setPhase({ name: "done", correct: 0, elapsed: 0, posted: false, note: null, hidePrivate: true });
+      setPhase({ name: "done", correct: 0, elapsed: 0, total: opened.questionCount, posted: false, note: null, hidePrivate: true });
       return;
     }
     if (opened.asks.length === 0) {
@@ -119,12 +154,13 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
       return;
     }
     setPhase({ name: "ask", index: 0 });
-  }, [opened]);
+  }, [auth.email, auth.ready, code, gate.ready, gate.value?.under13, opened]);
 
+  const askRefs = refsForPhase(opened, phase);
   useEffect(() => {
-    if (phase.name !== "feedback") return;
-    prefetchPassages(phase.refs);
-  }, [phase]);
+    if (!askRefs) return;
+    prefetchPassages(askRefs.split("\n").filter((ref) => ref.length > 0));
+  }, [askRefs]);
 
   if (!ready || !state?.placementComplete || !gate.ready || !auth.ready) return <p className="text-lg text-ink-soft">Opening…</p>;
   if (phase.name === "ask" && phase.index === 0 && startedAt.current == null) startedAt.current = Date.now();
@@ -155,32 +191,48 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
     const elapsed = elapsedRef.current;
     const correct = correctRef.current;
     const current = viewer.current;
-    const post = canPostChallengeScore({
-      under13: current.under13,
-      signedIn: current.signedIn,
-      username: current.username,
-    });
     let note: string | null = null;
     let posted = false;
     let nextBoard = board;
-    if (!current.under13 && post) {
-      const token = await currentToken();
-      const result = await ports.submit({
-        code,
-        answers: answersRef.current,
+    let name = publicUsername(current.username);
+    const privatePlay = current.under13 || !current.signedIn;
+    if (privatePlay) {
+      writeLocalChallengeResult(code, {
+        correctFirstTry: correct,
+        questionCount: readyChallenge.questionCount,
         elapsedMs: elapsed,
-        accessToken: token,
       });
-      nextBoard = result.board;
-      posted = result.posted;
-      if (result.reason === "duplicate") note = ALREADY_LISTED;
-      else if (result.posted && current.username) note = postedLine(current.username);
+    } else {
+      const profileRead = readOwnScoreboardProfile();
+      const tokenRead = currentToken();
+      const server = await profileRead;
+      const allowed = server ? scoreboardProfile(server) : null;
+      if (allowed?.ok) {
+        name = allowed.username;
+        syncUsernameToDevice(allowed.username);
+      }
+      // A missing read still submits. The server regrades and applies the profile gate.
+      // A profile that is a child, or has no allowed username, does not.
+      if (!allowed || allowed.ok) {
+        const token = await tokenRead;
+        const result = await ports.submit({
+          code,
+          answers: answersRef.current,
+          elapsedMs: elapsed,
+          accessToken: token,
+        });
+        nextBoard = result.board;
+        posted = result.posted;
+        if (result.reason === "duplicate") note = ALREADY_LISTED;
+        else if (result.posted && name) note = postedLine(name);
+      }
     }
     setBoard(nextBoard);
     setPhase({
       name: "done",
       correct,
       elapsed,
+      total: readyChallenge.questionCount,
       posted,
       note,
       hidePrivate: posted,
@@ -249,7 +301,7 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
               <h2 className="text-2xl font-semibold text-grove-deep">{MISS_HEADING}</h2>
               <div className="grid min-w-0 gap-3">
                 {phase.refs.map((ref) => (
-                  <FetchedPassage key={ref} reference={ref} />
+                  <FetchedPassage key={ref} reference={ref} quiet />
                 ))}
               </div>
               <p className="text-lg text-ink">{MISS_NOTE}</p>
@@ -275,7 +327,7 @@ export function ChallengePlay({ code, ports = defaultPorts }: { code: string; po
           privateResult={
             phase.hidePrivate
               ? null
-              : { correctFirstTry: phase.correct, questionCount: readyChallenge.questionCount, elapsedMs: phase.elapsed }
+              : { correctFirstTry: phase.correct, questionCount: phase.total, elapsedMs: phase.elapsed }
           }
           shareText={shareText}
           postedNote={phase.note}

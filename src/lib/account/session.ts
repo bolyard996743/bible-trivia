@@ -1,7 +1,7 @@
 import { createVerseMarkStore, VERSE_MARKS_KEY } from "../bible/marks";
 import { BADGE_SEEN_KEY } from "../game/badge-seen";
 import { PLACEMENT_DRAFT_KEY } from "../game/placement-draft";
-import { RETURN_PATH_KEY } from "../onboarding-return";
+import { clearReturnPath, RETURN_PATH_KEY } from "../onboarding-return";
 import { legacyProgressKeys, STORAGE_KEY, type LocalBucket, type StoredState } from "../storage";
 import {
   accountBirth,
@@ -13,7 +13,7 @@ import {
   stateWithBirthAge,
   writeAgeGate,
 } from "./age-gate";
-import { hasDeviceProgress, mergeAccountProgress } from "./merge";
+import { deviceProgressNeedsMerge, hasDeviceProgress, keptUsername, mergeAccountProgress } from "./merge";
 import { canOfferAccount } from "./policy";
 import {
   createLocalPlayerRepository,
@@ -28,6 +28,7 @@ import { createProfileForNewAccount, getSupabaseBrowserClient, isSupabaseConfigu
 
 const DECLINED_KEY = "bible-trivia-merge-declined";
 const PENDING_CARRY_KEY = "bible-trivia-pending-carry-email";
+const MERGED_USER_KEY = "bible-trivia-merged-user";
 
 const carriedUsers = new Set<string>();
 const settling = new Map<string, Promise<void>>();
@@ -86,11 +87,13 @@ export function clearStoredProgress(storage: LocalBucket): void {
     BADGE_SEEN_KEY,
     DECLINED_KEY,
     PENDING_CARRY_KEY,
+    MERGED_USER_KEY,
     PLACEMENT_DRAFT_KEY,
     RETURN_PATH_KEY,
     ...legacyProgressKeys(storage),
   ]);
   for (const key of keys) storage.removeItem?.(key);
+  clearReturnPath(storage);
 }
 
 /** Drops guest progress on this device so it cannot attach to another account. */
@@ -105,6 +108,27 @@ export function discardLocalProgress(): void {
 function declinedUser(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(DECLINED_KEY);
+}
+
+function mergedUser(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(MERGED_USER_KEY);
+}
+
+function rememberMergedUser(userId: string): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(MERGED_USER_KEY, userId);
+}
+
+function usernameFrom(value: unknown): string | undefined {
+  return typeof value === "string" ? keptUsername(value) : undefined;
+}
+
+function withDeviceUsername(state: StoredState, ...candidates: Array<string | undefined>): StoredState {
+  if (state.ageGroup === "child") return state;
+  const username = keptUsername(...candidates, state.username);
+  if (!username || state.username === username) return state;
+  return { ...state, username };
 }
 
 function localMarks() {
@@ -200,6 +224,7 @@ async function commitMerge(userId: string, local: StoredState, remoteState: Stor
   if (!removalStill(generation)) return;
   window.localStorage.removeItem(DECLINED_KEY);
   carriedUsers.add(userId);
+  rememberMergedUser(userId);
   clearPendingCarry();
   offer = null;
   setPlayerRepository(
@@ -213,19 +238,21 @@ async function commitMerge(userId: string, local: StoredState, remoteState: Stor
 
 async function saveBirthThenCarry(userId: string, local: StoredState, remoteState: StoredState | null): Promise<void> {
   const birth = accountBirth();
+  let named = local;
   if (birth) {
     const client = getSupabaseBrowserClient();
     const user = client ? (await client.auth.getUser()).data.user : null;
     const metaName = user?.user_metadata?.username;
-    const username = local.username || (typeof metaName === "string" ? metaName : "");
+    const username = usernameFrom(named.username) || usernameFrom(metaName) || "";
+    named = withDeviceUsername(named, username);
     await createProfileForNewAccount({
       username,
       ageGroup: birth.age,
       birthDate: birthDateIso(birth.birth),
-      mascot: local.mascot,
+      mascot: named.mascot,
     });
   }
-  await commitMerge(userId, local, remoteState);
+  await commitMerge(userId, named, remoteState);
 }
 
 export async function acceptMerge(): Promise<void> {
@@ -268,7 +295,23 @@ async function adoptSession(userId: string) {
   }
   const client = getSupabaseBrowserClient();
   if (!client || !removalStill(generation)) return;
-  if (carriedUsers.has(userId)) {
+  if (carriedUsers.has(userId) || mergedUser() === userId) {
+    let named = local;
+    if (named && !named.username) {
+      try {
+        const saved = await createSupabasePlayerRepository(client, userId).load();
+        const user = (await client.auth.getUser()).data.user;
+        const meta = typeof user?.user_metadata?.username === "string" ? user.user_metadata.username : undefined;
+        named = withDeviceUsername(named, usernameFrom(saved?.username), usernameFrom(meta));
+        if (named.username && named.username !== local?.username) {
+          await localRepo.save(named);
+          publishDisplayedProfile(named);
+        }
+      } catch {
+        // The scoreboard can still read the account name from the server.
+      }
+    }
+    if (!removalStill(generation)) return;
     offer = null;
     setPlayerRepository(createSyncingRepository(localRepo, createSupabasePlayerRepository(client, userId), true));
     notify();
@@ -334,9 +377,44 @@ async function adoptSession(userId: string) {
     notify();
     return;
   }
-  const shouldOffer = Boolean(local && playedHere && declinedUser() !== userId);
+  let remoteMarks: Awaited<ReturnType<typeof remoteRepo.loadMarks>> = [];
+  if (playedHere && remote && !remoteUnreadable) {
+    try {
+      remoteMarks = await remoteRepo.loadMarks();
+    } catch {
+      remoteMarks = [];
+    }
+  }
+  if (!removalStill(generation)) return;
+  const needsMerge = deviceProgressNeedsMerge(local, remoteUnreadable ? null : remote, marks, remoteMarks);
+  const shouldOffer = Boolean(local && playedHere && needsMerge && declinedUser() !== userId);
+  if (local && playedHere && !needsMerge && !remoteUnreadable && declinedUser() !== userId) {
+    const named = withDeviceUsername(local, usernameFrom(remote?.username));
+    if (named.username && named.username !== local.username) {
+      await localRepo.save(named);
+      publishDisplayedProfile(named);
+    }
+    if (!removalStill(generation)) return;
+    offer = null;
+    setPlayerRepository(createSyncingRepository(localRepo, remoteRepo, true));
+    notify();
+    return;
+  }
   if (shouldOffer && local) {
-    offer = { userId, local, remote };
+    let meta: string | undefined;
+    try {
+      const user = (await client.auth.getUser()).data.user;
+      meta = typeof user?.user_metadata?.username === "string" ? user.user_metadata.username : undefined;
+    } catch {
+      meta = undefined;
+    }
+    const named = withDeviceUsername(local, usernameFrom(remote?.username), usernameFrom(meta));
+    if (named.username && named.username !== local.username) {
+      await localRepo.save(named);
+      publishDisplayedProfile(named);
+    }
+    if (!removalStill(generation)) return;
+    offer = { userId, local: named, remote };
     setPlayerRepository(localRepo);
     notify();
     return;

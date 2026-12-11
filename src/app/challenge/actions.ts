@@ -8,10 +8,11 @@ import {
   isChallengeCode,
 } from "@/lib/challenge/copy";
 import { asksForIds, gradeChallengeChoice, regradeChallenge } from "@/lib/challenge/grade";
-import { CHALLENGE_PREVIEW_CODE, PREVIEW_BOARD, challengePreviewAllowed } from "@/lib/challenge/preview";
+import { CHALLENGE_PREVIEW_CODE, CHALLENGE_REPLAY_CODE, PREVIEW_BOARD, challengePreviewAllowed } from "@/lib/challenge/preview";
 import { buildChallengeDraft, parseCreateInput } from "@/lib/challenge/select";
 import {
   insertChallengeEntry,
+  playedChallengeForUser,
   profileForScoreboard,
   readGroupChallenge,
   saveNewChallenge,
@@ -21,19 +22,27 @@ import type {
   ChallengeAnswer,
   ChallengeGrade,
   ChallengeOpenResult,
+  ChallengePlayed,
   ChallengeSubmitResult,
   CreateChallengeResult,
 } from "@/lib/challenge/types";
 
-function previewOpen(): ChallengeOpenResult {
+function previewCode(code: string): boolean {
+  return challengePreviewAllowed() && (code === CHALLENGE_PREVIEW_CODE || code === CHALLENGE_REPLAY_CODE);
+}
+
+function previewOpen(code: string): ChallengeOpenResult {
+  const replay = code === CHALLENGE_REPLAY_CODE;
   return {
     status: "ready",
-    code: CHALLENGE_PREVIEW_CODE,
+    code,
     label: "Mixed Scripture",
     questionCount: 5,
     asks: [],
     board: sortChallengeEntries(PREVIEW_BOARD),
-    boardFirst: true,
+    played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000 },
+    postedAs: replay ? null : "Caleb",
+    boardFirst: !replay,
   };
 }
 
@@ -53,14 +62,19 @@ export async function createChallengeAction(input: unknown): Promise<CreateChall
   };
 }
 
-export async function openChallengeAction(code: string): Promise<ChallengeOpenResult> {
+export async function openChallengeAction(code: string, accessToken?: string | null): Promise<ChallengeOpenResult> {
   if (!isChallengeCode(code)) return { status: "missing", message: CHALLENGE_MISSING };
-  if (challengePreviewAllowed() && code === CHALLENGE_PREVIEW_CODE) return previewOpen();
+  if (previewCode(code)) return previewOpen(code);
   const loaded = await readGroupChallenge(code);
   if (!loaded.available) return { status: "unavailable", message: CHALLENGE_UNAVAILABLE };
   if (!loaded.challenge) return { status: "missing", message: CHALLENGE_MISSING };
   const asks = asksForIds(loadCatalog().questions, loaded.challenge.questionIds);
   if (!asks || asks.length === 0) return { status: "missing", message: CHALLENGE_MISSING };
+  let played: ChallengePlayed | null = null;
+  if (accessToken) {
+    const userId = await userIdForToken(accessToken);
+    if (userId) played = await playedChallengeForUser(loaded.challenge.id, userId);
+  }
   return {
     status: "ready",
     code,
@@ -68,13 +82,14 @@ export async function openChallengeAction(code: string): Promise<ChallengeOpenRe
     questionCount: asks.length,
     asks,
     board: loaded.board,
+    played,
     boardFirst: false,
   };
 }
 
 export async function gradeChallengeAction(code: string, questionId: string, choiceId: string): Promise<ChallengeGrade | null> {
   if (!isChallengeCode(code) || typeof questionId !== "string" || typeof choiceId !== "string") return null;
-  if (challengePreviewAllowed() && code === CHALLENGE_PREVIEW_CODE) return null;
+  if (previewCode(code)) return null;
   const loaded = await readGroupChallenge(code);
   if (!loaded.available || !loaded.challenge) return null;
   if (!loaded.challenge.questionIds.includes(questionId)) return null;
@@ -93,7 +108,7 @@ export async function submitChallengeAction(input: {
 }): Promise<ChallengeSubmitResult> {
   const empty: ChallengeSubmitResult = { posted: false, reason: "invalid", correctFirstTry: null, board: [] };
   if (!input || !isChallengeCode(input.code) || !Array.isArray(input.answers)) return empty;
-  if (challengePreviewAllowed() && input.code === CHALLENGE_PREVIEW_CODE) {
+  if (previewCode(input.code)) {
     return { posted: false, reason: "unavailable", correctFirstTry: null, board: sortChallengeEntries(PREVIEW_BOARD) };
   }
   const loaded = await readGroupChallenge(input.code);

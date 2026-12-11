@@ -7,7 +7,8 @@ import { createLocalPlayerRepository, setPlayerRepository } from "@/lib/account/
 import { PREVIEW_BOARD } from "@/lib/challenge/preview";
 import { formatChallengeScore } from "@/lib/challenge/board";
 import type { ChallengeAsk, ChallengePickerOptions, CreateChallengeInput } from "@/lib/challenge/types";
-import { createState, writeLocalState, type StoredState } from "@/lib/storage";
+import { readLocalChallengeResult, writeLocalChallengeResult } from "@/lib/challenge/local-result";
+import { createState, readLocalState, writeLocalState, type StoredState } from "@/lib/storage";
 
 const push = vi.hoisted(() => vi.fn());
 const replace = vi.hoisted(() => vi.fn());
@@ -15,7 +16,11 @@ const authHolder = vi.hoisted(() => ({
   configured: false,
   email: null as string | null,
   token: null as string | null,
+  userId: null as string | null,
+  profile: null as { username: string | null; age_group: string } | null,
 }));
+
+const passageCache = vi.hoisted(() => new Map<string, unknown>());
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: { href: string; children?: ReactNode }) =>
@@ -37,12 +42,22 @@ vi.mock("@/lib/account/supabase", () => ({
             getSession: async () => ({
               data: {
                 session: authHolder.token
-                  ? { access_token: authHolder.token, user: { email: authHolder.email } }
+                  ? {
+                      access_token: authHolder.token,
+                      user: { id: authHolder.userId ?? "user-1", email: authHolder.email },
+                    }
                   : null,
               },
             }),
             onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
           },
+          from: () => ({
+            select: () => ({
+              eq: () => ({
+                maybeSingle: async () => ({ data: authHolder.profile, error: null }),
+              }),
+            }),
+          }),
         }
       : null,
 }));
@@ -55,21 +70,25 @@ vi.mock("@/app/challenge/actions", () => ({
 }));
 
 vi.mock("@/lib/bible/passage-client", () => ({
-  prefetchPassages: () => {},
-  peekPassage: () => null,
-  loadPassageCached: async (ref: string) => ({
-    ok: true,
-    data: {
-      ref,
-      bookId: "GEN",
-      chapter: 1,
-      verseStart: 1,
-      verseEnd: 1,
-      copyright: "NKJV",
-      fumsToken: null,
-      verses: [{ bookId: "GEN", chapter: 1, verse: 1, text: "In the beginning God created the heavens and the earth." }],
-    },
-  }),
+  prefetchPassages: (refs: string[]) => {
+    for (const ref of refs) {
+      passageCache.set(ref, {
+        ref,
+        bookId: "GEN",
+        chapter: 1,
+        verseStart: 1,
+        verseEnd: 1,
+        copyright: "NKJV",
+        fumsToken: null,
+        verses: [{ bookId: "GEN", chapter: 1, verse: 1, text: "In the beginning God created the heavens and the earth." }],
+      });
+    }
+  },
+  peekPassage: (ref: string) => passageCache.get(ref) ?? null,
+  loadPassageCached: async (ref: string) => {
+    const data = passageCache.get(ref);
+    return data ? { ok: true as const, data } : { ok: false as const, message: "That verse isn't open yet." };
+  },
 }));
 
 import { ChallengeBoard } from "@/components/ChallengeBoard";
@@ -142,6 +161,7 @@ const ask: ChallengeAsk = {
   ],
   index: 0,
   total: 1,
+  refs: ["Genesis 1:1"],
 };
 
 beforeEach(() => {
@@ -152,6 +172,9 @@ beforeEach(() => {
   authHolder.configured = false;
   authHolder.email = null;
   authHolder.token = null;
+  authHolder.userId = null;
+  authHolder.profile = null;
+  passageCache.clear();
   setPlayerRepository(createLocalPlayerRepository(window.localStorage));
 });
 
@@ -217,6 +240,7 @@ describe("challenge play privacy", () => {
     questionCount: 1,
     asks: [ask],
     board: PREVIEW_BOARD,
+    played: null,
     boardFirst: false,
   }));
 
@@ -246,9 +270,15 @@ describe("challenge play privacy", () => {
         ports: { open, grade, submit },
       }),
     );
+    await flush();
+    expect(view.querySelector("[data-testid=challenge-ask]")).not.toBeNull();
+    expect(view.textContent).not.toContain("Opening this verse…");
+    expect(view.textContent).not.toContain("In the beginning God created the heavens and the earth.");
     await answer(view, "b");
     expect(view.querySelector("[data-testid=challenge-miss]")).not.toBeNull();
     expect(view.textContent).toContain("Here is the verse");
+    expect(view.textContent).toContain("In the beginning God created the heavens and the earth.");
+    expect(view.textContent).not.toContain("Opening this verse…");
     expect(view.textContent).not.toContain("CorrectChoiceToken");
     expect(view.textContent).not.toMatch(/the answer is/i);
     await finish(view);
@@ -306,6 +336,106 @@ describe("challenge play privacy", () => {
     expect(view.textContent).toContain("Your score is on the list as Caleb.");
     expect(view.textContent).not.toContain(SECRET_EMAIL);
     expect(view.querySelector("[data-testid=challenge-private]")).toBeNull();
+  });
+
+  it("posts a signed-in 13+ score from the server profile when the device has no username", async () => {
+    authHolder.configured = true;
+    authHolder.email = SECRET_EMAIL;
+    authHolder.token = "secret-token";
+    authHolder.userId = "user-player1";
+    authHolder.profile = { username: "Player1Test", age_group: "adult" };
+    place("adult");
+    const submit = vi.fn(async () => ({
+      posted: true as const,
+      reason: "posted" as const,
+      correctFirstTry: 1,
+      board: [{ username: "Player1Test", correctFirstTry: 1, questionCount: 1, elapsedMs: 1200, createdAt: "2026-12-11T12:00:00.000Z" }],
+    }));
+    const grade = vi.fn(async () => ({ correct: true, refs: ["Genesis 1:1"] }));
+    const view = mount(createElement(ChallengePlay, { code: "ab12cd34", ports: { open, grade, submit } }));
+    await answer(view, "a");
+    await finish(view);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(view.textContent).toContain("Your score is on the list as Player1Test.");
+    expect(view.textContent).toContain("Player1Test");
+    expect(view.textContent).not.toContain(SECRET_EMAIL);
+    expect(view.textContent).not.toContain("user-player1");
+    expect(readLocalState(window.localStorage)?.username).toBe("Player1Test");
+    expect(view.querySelector("[data-testid=challenge-private]")).toBeNull();
+  });
+
+  it("does not post when the server profile is a child or has no username", async () => {
+    authHolder.configured = true;
+    authHolder.email = SECRET_EMAIL;
+    authHolder.token = "secret-token";
+    authHolder.userId = "user-player1";
+    authHolder.profile = { username: null, age_group: "adult" };
+    place("adult", "LocalOnly");
+    const submit = vi.fn();
+    const grade = vi.fn(async () => ({ correct: true, refs: ["Genesis 1:1"] }));
+    const view = mount(createElement(ChallengePlay, { code: "ab12cd34", ports: { open, grade, submit } }));
+    await answer(view, "a");
+    await finish(view);
+    expect(submit).not.toHaveBeenCalled();
+
+    act(() => root?.unmount());
+    root = null;
+    document.body.innerHTML = "";
+    authHolder.profile = { username: "KidName", age_group: "child" };
+    const again = mount(createElement(ChallengePlay, { code: "ab12cd34", ports: { open, grade, submit } }));
+    await answer(again, "a");
+    await finish(again);
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it("shows a saved guest result and the board instead of question 1", async () => {
+    place("adult");
+    writeLocalChallengeResult("ab12cd34", { correctFirstTry: 3, questionCount: 5, elapsedMs: 134_000 }, window.localStorage);
+    const submit = vi.fn();
+    const view = mount(createElement(ChallengePlay, { code: "ab12cd34", ports: { open, grade: vi.fn(), submit } }));
+    await flush();
+    expect(view.querySelector("[data-testid=challenge-ask]")).toBeNull();
+    expect(view.textContent).not.toContain("Question 1 of");
+    expect(view.querySelector("[data-testid=challenge-private-score]")?.textContent).toContain("3/5");
+    expect(view.textContent).toContain("Caleb");
+    expect(view.textContent).toContain("4/5 · 2m 14s");
+    expect(submit).not.toHaveBeenCalled();
+    expect(readLocalChallengeResult("ab12cd34", window.localStorage)?.correctFirstTry).toBe(3);
+  });
+
+  it("shows a signed-in server entry and the board instead of restarting", async () => {
+    authHolder.configured = true;
+    authHolder.email = SECRET_EMAIL;
+    authHolder.token = "secret-token";
+    authHolder.userId = "user-player1";
+    authHolder.profile = { username: "Player1Test", age_group: "adult" };
+    place("adult");
+    const playedOpen = vi.fn(async () => ({
+      status: "ready" as const,
+      code: "ab12cd34",
+      label: "Mixed Scripture",
+      questionCount: 5,
+      asks: [ask],
+      board: [
+        ...PREVIEW_BOARD,
+        { username: "Player1Test", correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000, createdAt: "2026-12-11T12:00:00.000Z" },
+      ],
+      played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000 },
+      boardFirst: false,
+    }));
+    const submit = vi.fn();
+    const view = mount(
+      createElement(ChallengePlay, { code: "ab12cd34", ports: { open: playedOpen, grade: vi.fn(), submit } }),
+    );
+    await flush();
+    expect(playedOpen).toHaveBeenCalledWith("ab12cd34", "secret-token");
+    expect(view.querySelector("[data-testid=challenge-ask]")).toBeNull();
+    expect(view.textContent).not.toContain("Question 1 of");
+    expect(view.textContent).toContain("Player1Test");
+    expect(view.textContent).toContain("4/5 · 2m 14s");
+    expect(view.querySelector("[data-testid=challenge-private]")).toBeNull();
+    expect(submit).not.toHaveBeenCalled();
+    expect(view.textContent).not.toContain(SECRET_EMAIL);
   });
 });
 
