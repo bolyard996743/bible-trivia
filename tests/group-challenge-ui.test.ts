@@ -470,6 +470,47 @@ describe("challenge play privacy", () => {
     expect(view.textContent).not.toContain(SECRET_EMAIL);
     expect(view.textContent).not.toContain("user-player1");
   });
+
+  it("shows a hidden player's own score when the shared list leaves them off", async () => {
+    authHolder.configured = true;
+    authHolder.email = SECRET_EMAIL;
+    authHolder.token = "secret-token";
+    authHolder.userId = "user-hidden";
+    authHolder.profile = { username: "HiddenOne", age_group: "adult" };
+    place("adult", "HiddenOne");
+    const playedOpen = vi.fn(async () => ({
+      status: "ready" as const,
+      code: "ab12cd34",
+      label: "Mixed Scripture",
+      questionCount: 5,
+      asks: [ask],
+      board: [
+        {
+          username: "VisibleOne",
+          correctFirstTry: 5,
+          questionCount: 5,
+          elapsedMs: 100_000,
+          createdAt: "2026-12-11T12:00:00.000Z",
+        },
+      ],
+      played: { correctFirstTry: 4, questionCount: 5, elapsedMs: 134_000, username: "HiddenOne" },
+      boardFirst: false,
+    }));
+    const view = mount(
+      createElement(ChallengePlay, { code: "ab12cd34", ports: { open: playedOpen, grade: vi.fn(), submit: vi.fn() } }),
+    );
+    await flush();
+    expect(view.querySelector("[data-testid=challenge-ask]")).toBeNull();
+    const note = view.querySelector("[data-testid=challenge-posted-note]")?.textContent ?? "";
+    expect(note).toContain("Your score is on the list as HiddenOne.");
+    expect(note).toContain("4/5 · 2m 14s");
+    const rows = [...view.querySelectorAll("[data-testid=challenge-row]")].map((row) => row.textContent ?? "");
+    expect(rows.join("\n")).toContain("VisibleOne");
+    expect(rows.join("\n")).not.toContain("HiddenOne");
+    expect(view.querySelector("[data-testid=challenge-private]")).toBeNull();
+    expect(view.textContent).not.toContain(SECRET_EMAIL);
+    expect(view.textContent).not.toContain("user-hidden");
+  });
 });
 
 describe("challenge scoreboard view", () => {
